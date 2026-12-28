@@ -7,9 +7,45 @@
 <meta name="theme-color" content="#171A20">
 <meta name="robots" content="noindex">
 <title>TASTE ON — 새 주소로 이동</title>
-<meta http-equiv="refresh" content="0; url=https://tasteon-kr.github.io/">
 <link rel="canonical" href="https://tasteon-kr.github.io/">
-<script>location.replace('https://tasteon-kr.github.io/' + location.search + location.hash);</script>
+<script>
+(function () {
+  var NEW_URL = 'https://tasteon-kr.github.io/' + location.search + location.hash;
+  var moved = false;
+  function go() {
+    if (moved) return;
+    moved = true;
+    location.replace(NEW_URL);
+  }
+  // 구 서비스워커 전부 해제 + 캐시 저장소 전부 삭제 후 새 주소로 이동
+  var jobs = [];
+  try {
+    if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+      jobs.push(navigator.serviceWorker.getRegistrations().then(function (regs) {
+        return Promise.all(regs.map(function (reg) {
+          return reg.unregister().catch(function () {});
+        }));
+      }).catch(function () {}));
+    }
+  } catch (e) {}
+  try {
+    if (window.caches && caches.keys) {
+      jobs.push(caches.keys().then(function (keys) {
+        return Promise.all(keys.map(function (key) {
+          return caches.delete(key).catch(function () {});
+        }));
+      }).catch(function () {}));
+    }
+  } catch (e) {}
+  // 정리가 끝나면 즉시 이동, 늦어져도 1.5초 뒤에는 이동
+  var timer = setTimeout(go, 1500);
+  Promise.all(jobs).then(function () {
+    clearTimeout(timer);
+    go();
+  });
+})();
+</script>
+<meta http-equiv="refresh" content="2; url=https://tasteon-kr.github.io/">
 <style>
   :root { --bg:#ffffff; --fg:#171a20; --sub:#5c6370; --line:#e5e7eb; --btn:#171a20; --btn-fg:#ffffff; }
   @media (prefers-color-scheme: dark) {

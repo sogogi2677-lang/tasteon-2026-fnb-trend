@@ -1,79 +1,64 @@
-/* TASTE ON · v7.1 최소 서비스워커
-   - 오프라인 셸(HTML·manifest·아이콘)만 캐시한다.
-   - DB·인증·트렌드 등 외부 API 응답은 절대 캐시하지 않는다(항상 네트워크). */
-const CACHE_NAME = "tasteon-shell-v71";
-const SHELL = [
-  "./",
-  "./index.html",
-  "./manifest.json",
-  "./icon-192.png",
-  "./icon-512.png",
-  "./apple-touch-icon.png"
-];
+/* TASTE ON · 구 주소 킬스위치 서비스워커
+   - 구 주소 https://sogogi2677-lang.github.io/tasteon-2026-fnb-trend/ 에 남아 있던
+     옛 서비스워커와 캐시를 영구히 제거한다.
+   - 새 주소: https://tasteon-kr.github.io/
+   - 이 워커는 아무것도 캐시하지 않으며, 활성화되는 즉시 스스로 등록을 해제한다. */
+const NEW_HOME = 'https://tasteon-kr.github.io/';
 
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(SHELL))
-      .then(() => self.skipWaiting())
-  );
+// 설치: 대기 없이 바로 활성화
+self.addEventListener('install', () => {
+  self.skipWaiting();
 });
 
-self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+// 활성화: 모든 캐시 삭제 → 등록 해제 → 열린 모든 창을 새 주소로 이동
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    // 1) 이 origin 의 모든 Cache Storage 삭제
+    try {
+      const keys = await caches.keys();
+      await Promise.all(keys.map((key) => caches.delete(key)));
+    } catch (err) {}
+
+    // 2) 열려 있는 모든 client 창 수집
+    let clientList = [];
+    try {
+      clientList = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    } catch (err) {}
+
+    // 3) 서비스워커 등록 해제
+    try {
+      await self.registration.unregister();
+    } catch (err) {}
+
+    // 4) 열려 있는 모든 창을 새 주소로 이동
+    await Promise.all(clientList.map((client) => {
+      try {
+        return client.navigate(NEW_HOME).catch(() => {});
+      } catch (err) {
+        return Promise.resolve();
+      }
+    }));
+  })());
 });
 
-function isDbRequest(url) {
-  // Supabase REST/Auth/Storage 또는 /api/ 경로는 캐시 금지
-  if (/\/(rest|auth|functions|storage|realtime)\/v1\//.test(url.pathname)) return true;
-  if (/\/api\//.test(url.pathname)) return true;
-  if (url.hostname.indexOf("supabase") >= 0) return true;
-  return false;
-}
-
-self.addEventListener("fetch", (event) => {
+// 요청 처리: 캐시 스토리지를 전혀 쓰지 않는다.
+// HTML/내비게이션 요청은 항상 네트워크로 통과하고, 네트워크 오류 시 새 주소로 302 리다이렉트.
+self.addEventListener('fetch', (event) => {
   const req = event.request;
-  if (req.method !== "GET") return;
+  if (req.method !== 'GET') return;
+
   let url;
   try { url = new URL(req.url); } catch (err) { return; }
-  if (url.origin !== self.location.origin) return; // 외부 응답은 가로채지 않음(캐시 0)
-  if (isDbRequest(url)) return;                    // DB 응답은 캐시하지 않음
+  if (url.origin !== self.location.origin) return;
 
-  // 페이지 이동: 네트워크 우선 → 오프라인일 때만 캐시된 셸
-  if (req.mode === "navigate") {
-    event.respondWith(
-      fetch(req)
-        .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put("./index.html", copy)).catch(() => {});
-          }
-          return res;
-        })
-        .catch(() => caches.match("./index.html").then((hit) => hit || caches.match("./")))
-    );
-    return;
-  }
+  const accept = req.headers.get('accept') || '';
+  const isHtml = req.mode === 'navigate'
+    || accept.indexOf('text/html') >= 0
+    || /\/$|\.html?$/i.test(url.pathname);
 
-  // 셸 정적 파일만 캐시 우선
-  const path = url.pathname;
-  const isShell = SHELL.some((item) => {
-    const name = item.replace(/^\.\//, "");
-    if (!name) return false;
-    return path === "/" + name || path.endsWith("/" + name);
-  });
-  if (!isShell) return;
+  if (!isHtml) return; // 그 외 정적 파일 등은 기본 네트워크 처리로 통과
+
   event.respondWith(
-    caches.match(req).then((hit) => hit || fetch(req).then((res) => {
-      if (res && res.ok) {
-        const copy = res.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
-      }
-      return res;
-    }))
+    fetch(req).catch(() => Response.redirect(NEW_HOME, 302))
   );
 });
