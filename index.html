@@ -841,8 +841,8 @@
    · 제품 DB 비로그인: GET /rest/v1/products → RLS 최신 20건 미리보기 + 로그인 안내
    · 제품 DB 로그인 회원: POST rpc/search_products_v2 (요청당 최대 50건 · 서버 검색/필터/정렬)
    · 브랜드 비교: rpc/get_brand_stats · 중복 검사: rpc/get_term_stats · Lab: 관리자 JWT 전용 테이블 */
-const REALTIME_LOCAL = {"updated_at":"2026-12-28T10:27:12+00:00","top_news_keywords":[{"keyword":"커피","count":16},{"keyword":"품절","count":10},{"keyword":"CU","count":8},{"keyword":"빵","count":8},{"keyword":"GS25","count":7},{"keyword":"대란","count":7},{"keyword":"딸기","count":7},{"keyword":"버터","count":7},{"keyword":"라면","count":6},{"keyword":"세븐일레븐","count":6},{"keyword":"케이크","count":5}],"news_articles_count":264,"google_trends_kr_count":10};
-const DATA_META = {"builtAt":"2026-12-28T20:36:32+09:00","tz":"Asia/Seoul","updatedLabel":"2026.12.28 15:52 KST","scopeLine":"수록 제품 4,533건 (2026년 집중 · 이전 출시품 일부 포함)","trendsUpdatedLabel":"2026.12.28 19:27 KST","trendsShort":"2026.12.28 19:27 KST 갱신","trendsWindow":"최근 7일","trendsArticles":264,"trendsKeywords":11,"products":4533};
+const REALTIME_LOCAL = {"updated_at":"2026-12-28T11:40:17+00:00","top_news_keywords":[{"keyword":"커피","count":14},{"keyword":"품절","count":11},{"keyword":"CU","count":8},{"keyword":"대란","count":8},{"keyword":"빵","count":8},{"keyword":"GS25","count":7},{"keyword":"딸기","count":7},{"keyword":"버터","count":7},{"keyword":"세븐일레븐","count":6},{"keyword":"치킨","count":5},{"keyword":"케이크","count":5},{"keyword":"투썸","count":5}],"news_articles_count":261,"google_trends_kr_count":10};
+const DATA_META = {"builtAt":"2026-12-28T21:33:57+09:00","tz":"Asia/Seoul","updatedLabel":"2026.12.28 15:52 KST","scopeLine":"수록 제품 4,533건 (2026년 집중 · 이전 출시품 일부 포함)","trendsUpdatedLabel":"2026.12.28 20:40 KST","trendsShort":"2026.12.28 20:40 KST 갱신","trendsWindow":"최근 7일","trendsArticles":261,"trendsKeywords":12,"products":4533};
 let STATS = null;
 let STATS_ERR = "";
 let PREVIEW = [];
@@ -855,9 +855,9 @@ let DB_REQ = 0;
 let LAST_DB_PAYLOAD = null;
 let BRAND_MONTH = new Map();
 let SCRAP_FETCHED = {};
-/* v8.2: 비회원 30건 미리보기(search_products_preview) 상태 */
+/* v8.2: 비회원 미리보기(search_products_preview) 상태 — v8.5: 최대 50건 */
 let PV_ITEMS = [], PV_TOTAL = 0, PV_LOADING = false, PV_ERR = "", PV_ACTIVE = false, PV_RPC_OK = true, PV_SEQ = 0;
-const PV_LIMIT = 30;
+const PV_LIMIT = 50;
 
 function sbToken(auth) { return (auth && isAuthed() && AUTH.session) ? AUTH.session.access_token : AUTH_CFG.key; }
 function sbHeaders(token) {
@@ -981,7 +981,7 @@ function anTrackSearch(q, total, source) {
   if (!total) trackEvent("search_zero_result", { q: cq });
 }
 
-/* 비회원 30건 미리보기 — search_products_v2 와 같은 필터 payload, 서버가 항상 상위 30건만 반환 */
+/* 비회원 미리보기 — search_products_v2 와 같은 필터 payload, 서버는 상위 PV_LIMIT(50)건까지 반환 (v8.5) */
 function mapPreviewRow(r) {
   const rel = String(r.release_date || "");
   const isDay = /^\d{4}-\d{2}-\d{2}$/.test(rel);
@@ -1001,6 +1001,15 @@ function mapPreviewRow(r) {
     original_release: "", trend_date: "", is_reissue_or_prior_year: false, needs_review: false, review_flags: []
   };
 }
+/* v8.5: 퍼지 폴백 품질 가드 — 2글자 이하 짧은 단어(선식·곤약 등)·연도(2027 등) 쿼리는 퍼지 오구제 방지를 위해 생략 */
+function fuzzyAllowed(q) {
+  const s = String(q == null ? "" : q).trim().toLowerCase();
+  if (!s) return false;
+  if (/(?:19|20)\d{2}/.test(s)) return false;
+  const toks = s.split(/\s+/).filter(Boolean);
+  if (!toks.length) return false;
+  return !toks.some(t => t.length <= 2);
+}
 function previewPayload() {
   const p = dbPayload(0, PV_LIMIT);
   if (!isFiltered() && (state.sort === "date_asc" || !state.sort)) p.p_sort = "recent";
@@ -1019,8 +1028,8 @@ async function previewFetch() {
   const meta = { q: qNow.toLowerCase(), alias: false, fuzzy: false };
   let used = payload;
   const totalOf = (x) => (x && x.ok && x.data && typeof x.data === "object") ? Number(x.data.total != null ? x.data.total : x.data.total_count) || 0 : -1;
-  /* v8.4: 비회원도 정확 0건이면 1회 퍼지 폴백 — 단, 연도(2027 등) 쿼리는 제외 */
-  if (totalOf(r) === 0 && payload.p_q && !state.exact && !/(?:19|20)\d{2}/.test(payload.p_q)) {
+  /* v8.4: 비회원도 정확 0건이면 1회 퍼지 폴백 · v8.5: 2글자 이하 짧은 단어(선식·곤약 등)와 연도(2027 등) 쿼리는 제외 */
+  if (totalOf(r) === 0 && payload.p_q && !state.exact && fuzzyAllowed(payload.p_q)) {
     const p2 = Object.assign({}, payload); delete p2.p_q_groups; p2.p_fuzzy = true;
     const r2 = await sbRpc("search_products_preview", p2, false);
     if (seq !== PV_SEQ) return;
@@ -2239,19 +2248,31 @@ function dbGateHTML() {
     `<p class="gate-desc">이메일 1초 로그인(비밀번호 없음 · Google 1초 로그인)이면 수록 제품 ${fmt((STATS && STATS.total_products) || 4533)}건을 서버에서 검색·정렬·필터하고 CSV로 내려받을 수 있어요.</p>` +
     `<button type="button" class="btn btn-accent gate-btn" data-authopen="1">1초 로그인하고 전체 보기 →</button></article>`;
 }
+/* v8.5: 잠금 카드는 미리보기(최대 50건)보다 결과가 많을 때(total > 50)만 표시 */
 function dbPreviewGateHTML(total, shown) {
   const rest = Math.max(0, total - shown);
-  const title = rest > 0
-    ? `나머지 ${fmt(rest)}건과 CSV 다운로드는 무료 가입(카카오·Google 1초) 후 바로 열려요`
-    : `CSV 다운로드와 전체 검색은 무료 가입(카카오·Google 1초) 후 바로 열려요`;
+  const title = `나머지 ${fmt(rest)}건과 CSV 다운로드는 무료 가입(카카오·Google 1초) 후 바로 열려요`;
   return `<article class="gate-card" id="loginGateCard"><div class="gate-kicker">MEMBERS · 무료</div>` +
     `<h3 class="gate-title">${title}</h3>` +
-    `<p class="gate-desc">무료 가입하면 총 ${fmt(total)}건 전체를 검색·필터·정렬하고 CSV로 내려받을 수 있어요. 카카오·Google 1초 로그인 또는 이메일 링크.</p>` +
+    `<p class="gate-desc">무료 미리보기 최대 50건 · 무료 가입하면 총 ${fmt(total)}건 전체를 검색·필터·정렬하고 CSV로 내려받을 수 있어요. 카카오·Google 1초 로그인 또는 이메일 링크.</p>` +
     `<button type="button" class="btn btn-accent gate-btn" data-authopen="preview">무료 가입하고 전체 보기 →</button></article>`;
+}
+/* v8.5: 0건 빈 상태 전용 안내 — 2027 연도(수록 범위 밖) · 해외(국내만 수록) */
+function emptyQueryNotice(q) {
+  const s = String(q == null ? "" : q).trim();
+  if (!s) return "";
+  if (/2027/.test(s)) {
+    return `<div class="empty-notice" id="emptyYearNotice"><strong>2027년 자료는 1월 2일부터 자동 수집됩니다</strong><span>지금은 2026년 수록 제품만 검색됩니다. 2027 시즌 일정은 캘린더에서 먼저 확인해 보세요.</span><div><button type="button" class="btn btn-dark" data-gocal="1">캘린더 보기 →</button></div></div>`;
+  }
+  if (/패밀리\s*마트|패밀리마트|로손|lawson|family\s*mart|일본\s*편의점|대만\s*편의점|해외/.test(s.toLowerCase())) {
+    return `<div class="empty-notice" id="emptyOverseasNotice"><strong>국내 제품만 수록 · 해외 선행 데이터는 준비 중</strong><span>일본·대만 편의점 선행 데이터는 준비 중이에요. 지금은 국내 브랜드 신제품만 검색됩니다.</span></div>`;
+  }
+  return "";
 }
 function dbEmptyHTML() {
   const recs = recommendQueries(state.q);
-  return `<div class="empty" id="emptyState"><b>조건에 맞는 제품이 없습니다</b>필터를 초기화하거나 다른 키워드·월을 골라 보세요.<div class="empty-reco" id="emptyReco">${recs.length ? `<span class="reco-label">혹시 이 검색어인가요?</span>` + recs.map(x => `<button type="button" class="reco-chip" data-emptyq="${esc(x)}">${esc(x)}</button>`).join("") : ""}</div><button type="button" class="btn btn-dark" data-reset="1">필터 초기화</button></div>`;
+  const notice = emptyQueryNotice(state.q);
+  return `<div class="empty" id="emptyState"><b>조건에 맞는 제품이 없습니다</b>필터를 초기화하거나 다른 키워드·월을 골라 보세요.${notice}<div class="empty-reco" id="emptyReco">${recs.length ? `<span class="reco-label">혹시 이 검색어인가요?</span>` + recs.map(x => `<button type="button" class="reco-chip" data-emptyq="${esc(x)}">${esc(x)}</button>`).join("") : ""}</div><button type="button" class="btn btn-dark" data-reset="1">필터 초기화</button></div>`;
 }
 function makeCSV(list) {
   const head = ["ID","출시일","월","카테고리","브랜드","제품명","가격","핵심키워드","성과/하이라이트","특징","IP콜라보","19세이상","출처URL"];
@@ -2302,7 +2323,7 @@ function renderGrid() {
   }
   const auth = isAuthed();
   const filteredNow = isFiltered();
-  const pvMode = !auth && PV_RPC_OK;                      /* v8.2 비회원 30건 미리보기 RPC 모드 */
+  const pvMode = !auth && PV_RPC_OK;                      /* v8.2 비회원 미리보기 RPC 모드 — v8.5 최대 50건 */
   let list = [], total = 0, gate = false, loading = false, pvErr = false, previewList = false;
   if (!auth) {
     if (pvMode) {
@@ -2325,7 +2346,7 @@ function renderGrid() {
     else if (!auth && !list.length) grid.innerHTML = `<div class="db-state db-err">최신 미리보기를 불러오지 못했어요. <button type="button" class="btn" data-dbretry="1">다시 시도</button></div>`;
     else if (auth && DB_ERR) grid.innerHTML = `<div class="db-state db-err">${esc(DB_ERR)} <button type="button" class="btn" data-dbretry="1">다시 시도</button></div>`;
     else if (auth && !list.length) grid.innerHTML = dbEmptyHTML();
-    else grid.innerHTML = list.map(cardHTML).join("") + (auth ? "" : (previewList ? dbPreviewGateHTML(total, list.length) : dbGateHTML()));
+    else grid.innerHTML = list.map(cardHTML).join("") + (auth ? "" : (previewList ? (total > list.length ? dbPreviewGateHTML(total, list.length) : "") : dbGateHTML()));
     grid.hidden = isTable;
   }
   if (tw) {
@@ -2452,7 +2473,7 @@ let dbTimer = null, pvTimer = null;
 function scheduleDbFetch() {
   clearTimeout(dbTimer); clearTimeout(pvTimer);
   if (!isAuthed()) {
-    /* v8.2: 비회원은 로그인 모달로 막지 않고 search_products_preview 로 30건 미리보기 */
+    /* v8.2: 비회원은 로그인 모달로 막지 않고 search_products_preview 로 미리보기 (v8.5 최대 50건) */
     if (PV_RPC_OK) {
       PV_LOADING = true; PV_ERR = "";
       pvTimer = setTimeout(() => { previewFetch(); }, 60);
@@ -2476,7 +2497,7 @@ async function dbFetch(append) {
   let res = await searchV2(payload);
   let meta = { q: state.q.trim().toLowerCase(), alias: false, fuzzy: false };
   const q = state.q.trim();
-  if (res && res.total === 0 && q && !state.exact) {
+  if (res && res.total === 0 && q && !state.exact && fuzzyAllowed(q)) {
     const p2 = dbPayload(append ? DATA.length : 0, PAGE); delete p2.p_q_groups; p2.p_fuzzy = true;
     const res2 = await searchV2(p2);
     if (res2 && res2.total > 0) { res = res2; meta.fuzzy = true; LAST_DB_PAYLOAD = p2; }
@@ -3657,6 +3678,7 @@ let LAST_SEARCH_META = { q: "", alias: false, fuzzy: false };
 
 /* ---------- 5) 별칭 사전 오타 검색 ---------- */
 /* v8.4: 메가커피↔메가MGC커피 · 세븐일레븐↔7-ELEVEN · 노슈가↔제로 · 피스타치요↔피스타치오 추가 · 호지차를 말차 그룹에서 분리(오탐 0) */
+/* v8.5: 컵라면↔라면·사발면·용기면 · 과자↔스낵 · 시니어↔고령·실버 · 혼술↔간편안주 · 버블티↔밀크티 · 써브웨이↔서브웨이 추가 */
 const ALIAS_GROUPS = [
   ["말차", "말챠", "마차", "말차라떼", "matcha", "녹차"],
   ["호지차", "호지"],
@@ -3673,7 +3695,13 @@ const ALIAS_GROUPS = [
   ["프로틴", "단백질"],
   ["메가커피", "메가MGC커피", "메가MGC", "메가엠지씨커피", "메가엠지씨", "megacoffee"],
   ["세븐일레븐", "세븐", "7-ELEVEN", "7eleven", "7-eleven", "seveneleven"],
-  ["피스타치오", "피스타치요", "피스타치아", "pistachio"]
+  ["피스타치오", "피스타치요", "피스타치아", "pistachio"],
+  ["컵라면", "라면", "사발면", "용기면"],
+  ["과자", "스낵"],
+  ["시니어", "고령", "실버"],
+  ["혼술", "간편안주"],
+  ["버블티", "밀크티"],
+  ["써브웨이", "서브웨이"]
 ];
 const ALIAS_MAP = {};
 ALIAS_GROUPS.forEach(g => g.forEach(t => { ALIAS_MAP[String(t).toLowerCase()] = g; }));
