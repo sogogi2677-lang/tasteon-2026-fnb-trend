@@ -41,7 +41,7 @@
       <div class="sh-right">
         <div class="year-chips" role="group" aria-label="연도 선택">
           <button type="button" class="year-chip active" data-year="2026" aria-pressed="true">2026</button>
-          <button type="button" class="year-chip" data-year="2027" aria-pressed="false" title="2027 데이터는 2027년 1월부터 쌓입니다"><span class="yc-long">2027 예정</span><span class="yc-short">2027</span></button>
+          <button type="button" class="year-chip" data-year="2027" aria-pressed="false" aria-label="2027 예정" title="2027 데이터는 2027년 1월부터 쌓입니다"><span class="yc-long" aria-hidden="true">2027 예정</span><span class="yc-short" aria-hidden="true">2027</span></button>
         </div>
         <button type="button" class="theme-toggle" id="themeToggle" aria-label="다크 모드로 전환" aria-pressed="false"><span class="tt-ico" aria-hidden="true">☾</span><span class="tt-txt">다크</span></button>
         <button type="button" class="head-report" id="headReportBtn" aria-label="제보 · 문의 접수">제보</button>
@@ -191,7 +191,7 @@
       </article>
       <article class="chart-card">
         <div class="chart-head"><h3 class="chart-title">브랜드별 출시 TOP 20</h3><button type="button" class="png-btn" data-png="brandrank" aria-label="브랜드별 출시 TOP 20 차트 PNG 저장">PNG 저장</button></div>
-        <p class="chart-note">막대 색은 브랜드 대표 카테고리, 우측 배지는 11월 대비 12월 순위 변동입니다. 막대를 누르면 그 브랜드만 필터됩니다.<span class="m-only"> 모바일에서는 TOP 10까지 표시합니다.</span></p>
+        <p class="chart-note">막대 색은 브랜드 대표 카테고리, 우측 배지는 11월 대비 12월 순위 변동입니다. 막대를 누르면 그 브랜드만 필터됩니다.</p>
         <div id="brandRank"></div>
       </article>
       <article class="chart-card">
@@ -275,27 +275,27 @@
             <text x="0" y="236" font-size="11" font-weight="500" fill="#8E8E8E">네이버 데이터랩 7일 이동평균 검색지수가 정점의 1/10까지 내려가기까지의 기간 (2026)</text>
           </g>
         </svg>
-        <svg class="life-svg life-svg-m" viewBox="0 0 360 250" role="img" aria-label="유행 수명 단축: 탕후루 8개월, 두바이 초콜릿 3개월, 두쫀쿠 1개월 반, 버터떡 1개월">
+        <svg class="life-svg life-svg-m" viewBox="0 0 360 260" role="img" aria-label="유행 수명 단축: 탕후루 8개월, 두바이 초콜릿 3개월, 두쫀쿠 1개월 반, 버터떡 1개월">
           <g font-family="Pretendard, -apple-system, sans-serif" font-weight="600" fill="#171A20">
-            <text x="0" y="23" font-size="11.5">탕후루 <tspan font-size="10" font-weight="500" fill="#8E8E8E">2023</tspan></text>
-            <rect class="life-bar lb-0" x="96" y="8" width="220" height="22" rx="5"></rect>
-            <text x="322" y="24" font-size="11" font-weight="600">8개월</text>
+            <text x="0" y="24" font-size="12.5">탕후루 <tspan font-size="11.5" font-weight="500" fill="#8E8E8E">2023</tspan></text>
+            <rect class="life-bar lb-0" x="112" y="8" width="204" height="22" rx="5"></rect>
+            <text x="322" y="24" font-size="12" font-weight="600">8개월</text>
 
-            <text x="0" y="77" font-size="11.5">두바이 초콜릿 <tspan font-size="10" font-weight="500" fill="#8E8E8E">2024</tspan></text>
-            <rect class="life-bar lb-1" x="96" y="62" width="82.5" height="22" rx="5"></rect>
-            <text x="184.5" y="78" font-size="11" font-weight="600">3개월</text>
+            <text x="0" y="78" font-size="12.5">두바이 초콜릿 <tspan font-size="11.5" font-weight="500" fill="#8E8E8E">2024</tspan></text>
+            <rect class="life-bar lb-1" x="112" y="62" width="76.5" height="22" rx="5"></rect>
+            <text x="194.5" y="78" font-size="12" font-weight="600">3개월</text>
 
-            <text x="0" y="131" font-size="11.5">두쫀쿠 <tspan font-size="10" font-weight="500" fill="#8E8E8E">2026</tspan></text>
-            <rect class="life-bar lb-2" x="96" y="116" width="41.25" height="22" rx="5"></rect>
-            <text x="143.25" y="132" font-size="11" font-weight="700">1개월 반</text>
+            <text x="0" y="132" font-size="12.5">두쫀쿠 <tspan font-size="11.5" font-weight="500" fill="#8E8E8E">2026</tspan></text>
+            <rect class="life-bar lb-2" x="112" y="116" width="38.25" height="22" rx="5"></rect>
+            <text x="156.25" y="132" font-size="12" font-weight="700">1개월 반</text>
 
-            <text x="0" y="185" font-size="11.5">버터떡 <tspan font-size="10" font-weight="500" fill="#8E8E8E">2026</tspan></text>
-            <rect class="life-bar lb-3" x="96" y="170" width="27.5" height="22" rx="5"></rect>
-            <text x="129.5" y="186" font-size="11" font-weight="700">1개월</text>
+            <text x="0" y="186" font-size="12.5">버터떡 <tspan font-size="11.5" font-weight="500" fill="#8E8E8E">2026</tspan></text>
+            <rect class="life-bar lb-3" x="112" y="170" width="25.5" height="22" rx="5"></rect>
+            <text x="143.5" y="186" font-size="12" font-weight="700">1개월</text>
 
             <line x1="0" y1="206" x2="360" y2="206" stroke="#E5E5E5" stroke-width="1"></line>
-            <text x="0" y="224" font-size="10.5" font-weight="500" fill="#8E8E8E">네이버 데이터랩 7일 이동평균 검색지수가 정점의 1/10까지</text>
-            <text x="0" y="240" font-size="10.5" font-weight="500" fill="#8E8E8E">내려가기까지의 기간 (2026)</text>
+            <text x="0" y="224" font-size="12" font-weight="500" fill="#8E8E8E">네이버 데이터랩 7일 이동평균 검색지수가 정점의 1/10까지</text>
+            <text x="0" y="242" font-size="12" font-weight="500" fill="#8E8E8E">내려가기까지의 기간 (2026)</text>
           </g>
         </svg>
         <div class="life-foot">
@@ -842,7 +842,7 @@
    · 제품 DB 로그인 회원: POST rpc/search_products_v2 (요청당 최대 50건 · 서버 검색/필터/정렬)
    · 브랜드 비교: rpc/get_brand_stats · 중복 검사: rpc/get_term_stats · Lab: 관리자 JWT 전용 테이블 */
 const REALTIME_LOCAL = {"updated_at":"2026-12-28T10:27:12+00:00","top_news_keywords":[{"keyword":"커피","count":16},{"keyword":"품절","count":10},{"keyword":"CU","count":8},{"keyword":"빵","count":8},{"keyword":"GS25","count":7},{"keyword":"대란","count":7},{"keyword":"딸기","count":7},{"keyword":"버터","count":7},{"keyword":"라면","count":6},{"keyword":"세븐일레븐","count":6},{"keyword":"케이크","count":5}],"news_articles_count":264,"google_trends_kr_count":10};
-const DATA_META = {"builtAt":"2026-12-28T19:46:16+09:00","tz":"Asia/Seoul","updatedLabel":"2026.12.28 15:52 KST","scopeLine":"수록 제품 4,533건 (2026년 집중 · 이전 출시품 일부 포함)","trendsUpdatedLabel":"2026.12.28 19:27 KST","trendsShort":"2026.12.28 19:27 KST 갱신","trendsWindow":"최근 7일","trendsArticles":264,"trendsKeywords":11,"products":4533};
+const DATA_META = {"builtAt":"2026-12-28T19:52:46+09:00","tz":"Asia/Seoul","updatedLabel":"2026.12.28 15:52 KST","scopeLine":"수록 제품 4,533건 (2026년 집중 · 이전 출시품 일부 포함)","trendsUpdatedLabel":"2026.12.28 19:27 KST","trendsShort":"2026.12.28 19:27 KST 갱신","trendsWindow":"최근 7일","trendsArticles":264,"trendsKeywords":11,"products":4533};
 let STATS = null;
 let STATS_ERR = "";
 let PREVIEW = [];
@@ -1344,7 +1344,7 @@ function renderTrend() {
     });
     const on = state.month === mi + 1;
     s += `<g class="tr-col" data-tm="${mi+1}" tabindex="0" role="button" aria-label="${mi+1}월 ${totals[mi]}건, 월 필터"><rect x="${(padL + mi*colW).toFixed(1)}" y="${padT}" width="${colW.toFixed(1)}" height="${ih}" fill="transparent"></rect>`;
-    s += `<text x="${(padL + mi*colW + colW/2).toFixed(1)}" y="${H-10}" text-anchor="middle" class="tr-month${on?" on":""}">${mi+1}월</text></g>`;
+    s += `<text x="${(padL + mi*colW + colW/2).toFixed(1)}" y="${H-10}" text-anchor="middle" class="tr-month${on?" on":""}">${compact ? (mi+1) : (mi+1)+"월"}</text></g>`;
   });
   s += `</svg>`;
   $("#trendChart").innerHTML = s;
@@ -1423,8 +1423,8 @@ function renderBars() {
   const compact = isCompactChart();
   const counts = STATS.by_keyword || {};
   const max = Math.max(...KW.map(k => counts[k] || 0), 1);
-  const W = compact ? 360 : 560, rowH = compact ? 33 : 40, H = KW.length * rowH + 4;
-  const BX = compact ? 92 : 118, BW = compact ? 214 : 350, CX = compact ? 356 : 552, TY = compact ? 21 : 25, BH = compact ? 18 : 20, BY = compact ? 7 : 10;
+  const W = compact ? 360 : 560, rowH = 40, H = KW.length * rowH + 4;
+  const BX = compact ? 92 : 118, BW = compact ? 214 : 350, CX = compact ? 356 : 552, TY = 25, BH = 20, BY = 10;
   let s = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="키워드별 수록 제품 건수 가로 막대 차트">`;
   const ROT = chartTheme().rot;
   KW_META.forEach((meta, i) => {
@@ -1471,10 +1471,10 @@ function renderBrandRank() {
   const compact = isCompactChart();
   const list = compact ? TOP_BRANDS.slice(0, 10) : TOP_BRANDS;
   const max = list.length ? list[0][1] : 1;
-  const W = compact ? 360 : 560, rowH = compact ? 31 : 29, H = list.length * rowH + 4;
+  const W = compact ? 360 : 560, rowH = compact ? 40 : 29, H = list.length * rowH + 4;
   const BAR_X = compact ? 166 : 138, BAR_MAX = compact ? 160 : 360, COUNT_X = compact ? 356 : 552;
   const DELTA_X = compact ? 162 : 134, NAME_X = compact ? 30 : 26, MEDAL_X = compact ? 4 : 0;
-  const TY = compact ? 20 : 19, BH = compact ? 15 : 16, BY = compact ? 8 : 7;
+  const TY = compact ? 25 : 19, BH = compact ? 16 : 16, BY = compact ? 12 : 7;
   const TC = chartTheme().cat;
   let s = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="브랜드별 출시 제품 수 ${compact ? "TOP 10" : "TOP 20"} 가로 막대 차트">`;
   list.forEach(([name, c], i) => {
@@ -1494,7 +1494,11 @@ function renderBrandRank() {
     </g>`;
   });
   s += `</svg>`;
-  $("#brandRank").innerHTML = s;
+  const host = $("#brandRank");
+  const card = host && host.closest ? host.closest(".chart-card") : null;
+  const ttl = card && card.querySelector ? card.querySelector(".chart-title") : null;
+  if (ttl) ttl.textContent = compact ? "브랜드별 출시 TOP 10" : "브랜드별 출시 TOP 20";
+  if (host) host.innerHTML = s;
 }
 
 /* ---------------- price distribution SVG ----------------
@@ -1504,9 +1508,9 @@ function renderPriceDist() {
   const compact = isCompactChart();
   const max = Math.max(...PRICE_BUCKETS.map(b => PRICE_COUNTS[b] || 0), 1);
   const total = STATS.total_products || 1;
-  const W = compact ? 360 : 560, rowH = compact ? 30 : 34, H = PRICE_BUCKETS.length * rowH + 4;
+  const W = compact ? 360 : 560, rowH = compact ? 40 : 34, H = PRICE_BUCKETS.length * rowH + 4;
   const BAR_X = compact ? 94 : 128, BAR_MAX = compact ? 172 : 296, COUNT_X = compact ? 356 : 556;
-  const TY = compact ? 20 : 22, BY = compact ? 8 : 9, BH = compact ? 16 : 18;
+  const TY = compact ? 23 : 22, BY = compact ? 11 : 9, BH = 18;
   let s = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="가격대별 제품 수 분포 가로 막대 차트">`;
   const TP = chartTheme().price;
   PRICE_BUCKETS.forEach((b, i) => {
@@ -1616,7 +1620,7 @@ async function renderCompare() {
     const ha = va / max * ih, hb = vb / max * ih;
     s += `<rect x="${xa.toFixed(1)}" y="${(padT + ih - ha).toFixed(1)}" width="${bw.toFixed(1)}" height="${ha.toFixed(1)}" rx="2" fill="${TH.cmpA}"><title>${esc(CMP.a)} ${i+1}월 ${va}건</title></rect>`;
     s += `<rect x="${xb.toFixed(1)}" y="${(padT + ih - hb).toFixed(1)}" width="${bw.toFixed(1)}" height="${hb.toFixed(1)}" rx="2" fill="${TH.cmpB}"><title>${esc(CMP.b)} ${i+1}월 ${vb}건</title></rect>`;
-    s += `<text x="${cx.toFixed(1)}" y="${H-9}" text-anchor="middle" class="tr-month">${i+1}월</text>`;
+    s += `<text x="${cx.toFixed(1)}" y="${H-9}" text-anchor="middle" class="tr-month">${compact ? (i+1) : (i+1)+"월"}</text>`;
   });
   s += `</svg>`;
   const ch = $("#cmpChart"); if (ch) ch.innerHTML = s;
@@ -2835,6 +2839,7 @@ function setTab(tab, opts) {
   else if (tab === "report") { renderMonthlyReport(); applyRepTab(); }
   else if (tab === "calendar") renderCalendar();
   else if (tab === "lab") { renderLab(); if (isLabAdmin() && !LAB.loaded && !LAB.loading) loadLabRadar(false); if (isLabAdmin()) loadLabOps(false); }
+  else if (tab === "charts") updateSwipeFades();
   if (tabChanged) {
     if (tab === "calendar") trackEvent("feature_use", { feature: "calendar" });
     else if (tab === "charts") trackEvent("feature_use", { feature: "analytics" });
@@ -4610,26 +4615,32 @@ function bind() {
 
 /* ---------- v8.3: 스와이프 매트릭스 페이드 + 차트 폭(≤600px) 전환 재렌더 ---------- */
 let CHART_COMPACT_LAST = null;
-function bindV83() {
+function updateSwipeFades() {
   ["#heatWrap", "#gapWrap"].forEach(function(sel) {
     const wrap = $(sel); if (!wrap) return;
     const sc = wrap.querySelector ? wrap.querySelector(".hm-scroll,.gap-scroll") : null;
-    if (!sc || !sc.addEventListener) return;
-    const upd = function() {
-      try {
-        const atEnd = sc.scrollWidth <= sc.clientWidth + 2 || (sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 2);
-        if (wrap.classList) wrap.classList.toggle("at-end", !!atEnd);
-      } catch (err) {}
-    };
-    sc.addEventListener("scroll", upd);
-    upd();
+    if (!sc) return;
+    try {
+      const shown = sc.clientWidth > 0;
+      const scrollable = shown && sc.scrollWidth > sc.clientWidth + 2;
+      const atEnd = !scrollable || (sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 2);
+      if (wrap.classList) wrap.classList.toggle("at-end", !!atEnd);
+    } catch (err) {}
   });
+}
+function bindV83() {
+  ["#heatmap", "#gapMatrix"].forEach(function(sel) {
+    const sc = $(sel); if (!sc || !sc.addEventListener) return;
+    sc.addEventListener("scroll", updateSwipeFades);
+  });
+  updateSwipeFades();
   if (typeof window !== "undefined" && window.addEventListener) {
     window.addEventListener("resize", function() {
       const c = isCompactChart();
-      if (c === CHART_COMPACT_LAST) return;
+      if (c === CHART_COMPACT_LAST) { updateSwipeFades(); return; }
       CHART_COMPACT_LAST = c;
       if (STATS) { renderTrend(); renderBars(); renderBrandRank(); renderPriceDist(); renderPulse(); renderCompare(); renderHeatmap(); }
+      updateSwipeFades();
     });
   }
 }
@@ -4749,6 +4760,7 @@ async function boot() {
   renderMonthlyReport();
   applyTabVisibility();
   applyRepTab();
+  updateSwipeFades();
   bind();
   bindV80();
   CHART_COMPACT_LAST = isCompactChart();
