@@ -1,7 +1,7 @@
-/* TASTE ON · v7.1 최소 서비스워커
+/* TASTE ON · v7.2 최소 서비스워커
    - 오프라인 셸(HTML·manifest·아이콘)만 캐시한다.
    - DB·인증·트렌드 등 외부 API 응답은 절대 캐시하지 않는다(항상 네트워크). */
-const CACHE_NAME = "tasteon-shell-v71";
+const CACHE_NAME = "tasteon-shell-v72";
 const SHELL = [
   "./",
   "./index.html",
