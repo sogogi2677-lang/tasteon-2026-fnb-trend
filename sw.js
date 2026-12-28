@@ -1,0 +1,79 @@
+/* TASTE ON · v7.1 최소 서비스워커
+   - 오프라인 셸(HTML·manifest·아이콘)만 캐시한다.
+   - DB·인증·트렌드 등 외부 API 응답은 절대 캐시하지 않는다(항상 네트워크). */
+const CACHE_NAME = "tasteon-shell-v71";
+const SHELL = [
+  "./",
+  "./index.html",
+  "./manifest.json",
+  "./icon-192.png",
+  "./icon-512.png",
+  "./apple-touch-icon.png"
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(SHELL))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+function isDbRequest(url) {
+  // Supabase REST/Auth/Storage 또는 /api/ 경로는 캐시 금지
+  if (/\/(rest|auth|functions|storage|realtime)\/v1\//.test(url.pathname)) return true;
+  if (/\/api\//.test(url.pathname)) return true;
+  if (url.hostname.indexOf("supabase") >= 0) return true;
+  return false;
+}
+
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET") return;
+  let url;
+  try { url = new URL(req.url); } catch (err) { return; }
+  if (url.origin !== self.location.origin) return; // 외부 응답은 가로채지 않음(캐시 0)
+  if (isDbRequest(url)) return;                    // DB 응답은 캐시하지 않음
+
+  // 페이지 이동: 네트워크 우선 → 오프라인일 때만 캐시된 셸
+  if (req.mode === "navigate") {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put("./index.html", copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => caches.match("./index.html").then((hit) => hit || caches.match("./")))
+    );
+    return;
+  }
+
+  // 셸 정적 파일만 캐시 우선
+  const path = url.pathname;
+  const isShell = SHELL.some((item) => {
+    const name = item.replace(/^\.\//, "");
+    if (!name) return false;
+    return path === "/" + name || path.endsWith("/" + name);
+  });
+  if (!isShell) return;
+  event.respondWith(
+    caches.match(req).then((hit) => hit || fetch(req).then((res) => {
+      if (res && res.ok) {
+        const copy = res.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
+      }
+      return res;
+    }))
+  );
+});
