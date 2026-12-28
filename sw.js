@@ -1,6 +1,7 @@
 /* TASTE ON · v8.2 최소 서비스워커 — 오프라인 셸(HTML·CSS·manifest·아이콘)만 캐시, Supabase 응답 캐시 0
    - 오프라인 셸(HTML·manifest·아이콘)만 캐시한다.
    - DB·인증·트렌드 등 외부 API 응답은 절대 캐시하지 않는다(항상 네트워크). */
+/* v8.6: PC DB 첫 화면 접기 + 검색 관련도순 정렬 + 0건 주제 제보 버튼 (v8.6b 컴팩트 간격 반영) */
 const CACHE_NAME = "tasteon-shell-v86";
 const SHELL = [
   "./",
