@@ -779,6 +779,175 @@ body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-varia
   .auth-user{max-width:92px}
 }
 
+/* ---------- v6.2: 차트 항목별 컬러 업그레이드 + 3종 테마 스위처 ---------- */
+/* 1) 개요 — KPI 하단 ↔ 섹션 제목 호흡 */
+.hero-slim + .section{margin-top:48px}
+.hero-search + .section{margin-top:48px}
+/* 2) 유행 수명 차트 막대 — 테마별 컬러 */
+.life-bar{fill:#CBD5E1}
+body.ct-multi .life-bar.lb-0{fill:#475569}
+body.ct-multi .life-bar.lb-1{fill:#0284C7}
+body.ct-multi .life-bar.lb-2{fill:#FE5200}
+body.ct-multi .life-bar.lb-3{fill:#7C3AED}
+body.ct-mono .life-bar.lb-0{fill:#D5D6D8}
+body.ct-mono .life-bar.lb-1{fill:#9DA0A6}
+body.ct-mono .life-bar.lb-2{fill:#5C5E62}
+body.ct-mono .life-bar.lb-3{fill:#171A20}
+body.ct-soft .life-bar.lb-0{fill:#A78BFA}
+body.ct-soft .life-bar.lb-1{fill:#60A5FA}
+body.ct-soft .life-bar.lb-2{fill:#F97316}
+body.ct-soft .life-bar.lb-3{fill:#2DD4BF}
+/* 3) 히트맵 범례 그라디언트 — 테마별 */
+body.ct-multi .hm-key .sw{background:linear-gradient(90deg,#FFF1EB,#FDBA74,#FE5200,#9A3412)}
+body.ct-mono .hm-key .sw{background:linear-gradient(90deg,#F4F4F4,#D5D6D8,#8E9298,#171A20)}
+body.ct-soft .hm-key .sw{background:linear-gradient(90deg,#FFFFFF,#FFE4D6,#FDBA8C,#F97316)}
+.hm-cell{font-weight:600}
+/* 4) 차트 테마 스위처 (분석 탭 상단) */
+.chart-theme-bar{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin:-4px 0 18px}
+.ct-label{font-size:11.5px;font-weight:600;color:#5C5E62;letter-spacing:.01em}
+.ct-switch{display:inline-flex;gap:3px;padding:3px;background:#fff;border:1px solid var(--line);border-radius:6px}
+.ct-btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:0;border-radius:4px;background:transparent;color:#5C5E62;font-size:12.5px;font-weight:600;white-space:nowrap;transition:background .12s,color .12s}
+.ct-btn:hover{background:#F4F4F4;color:#171A20}
+.ct-btn.active{background:#171A20;color:#fff}
+.ct-swatch{display:inline-flex;gap:2px;align-items:center}
+.ct-swatch i{display:inline-block;width:5px;height:5px;border-radius:50%}
+/* 5) 제품 DB 표 — 출시일 96 · 가격 104 + 한글 단어 중간 줄바꿈 방지 */
+.db-table{min-width:1044px}
+.db-table thead th:nth-child(2){width:96px}
+.db-table thead th:nth-child(6){width:104px}
+.db-table td.t-date,.db-table td.t-price{word-break:keep-all}
+.db-table thead th button{white-space:nowrap}
+/* 6) 차트 PNG 저장 버튼 */
+.chart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.png-btn{flex:0 0 auto;min-height:40px;padding:0 11px;border:1px solid #D0D1D2;border-radius:4px;background:#fff;font-size:11.5px;font-weight:600;color:#393C41;white-space:nowrap}
+.png-btn:hover{border-color:#171A20;color:#171A20}
+/* 7) 브랜드 순위 변동 배지 */
+.rank-row .bar-label{font-size:11.5px}
+.rank-delta{font-family:var(--font-num);font-size:9.5px;font-weight:700}
+.rank-delta.up{fill:#059669}
+.rank-delta.down{fill:#E11D48}
+.rank-delta.new{fill:#2563EB}
+.rank-delta.flat{fill:#B0B3B8;font-weight:500}
+.rk-badge{display:inline-block;margin-left:5px;padding:1px 5px;border-radius:4px;font-family:var(--font-num);font-size:10px;font-weight:700;background:#fff;border:1px solid #E5E5E5}
+.rk-badge.up{color:#059669}
+.rk-badge.down{color:#E11D48}
+.rk-badge.new{color:#2563EB}
+.rk-badge.flat{color:#8E8E8E;font-weight:500}
+
+/* ---------- v7: 실무 킬러 기능 8종 ---------- */
+/* 1) 개요 통합 검색 */
+.hero-search{margin:26px 0 0}
+.hs-box{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #D0D1D2;border-radius:8px;padding:6px 6px 6px 14px}
+.hs-box:focus-within{border-color:#171A20;box-shadow:0 0 0 1px #171A20}
+.hs-ico{width:18px;height:18px;color:#171A20;flex:0 0 auto}
+.hs-input{flex:1 1 auto;min-width:0;height:44px;border:0;outline:none;background:transparent;font-size:15px;font-weight:500}
+.hs-input::placeholder{color:#8E8E8E}
+.hs-btn{min-height:44px;padding:0 18px;border:0;border-radius:4px;background:#171A20;color:#fff;font-size:13px;font-weight:600;white-space:nowrap}
+.hs-btn:hover{background:#000}
+.hs-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.hs-chips .lbl{font-size:11px;font-weight:600;color:#8E8E8E;margin-right:2px}
+.hs-chip{min-height:40px;padding:0 11px;border:1px solid #E5E5E5;border-radius:999px;background:#fff;font-size:12px;font-weight:500;color:#393C41}
+.hs-chip:hover{border-color:#171A20;color:#171A20}
+/* 2) 분석 탭 서브 섹션 (사계절 레이더 · 빈자리 · IP) */
+.sub-sec{margin:34px 0 0}
+.sub-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.sub-head h3{font-family:var(--font-head);font-weight:700;font-size:clamp(17px,2vw,21px);letter-spacing:-.02em;margin:0}
+.sub-head .sub-note{font-size:11.5px;color:#5C5E62}
+.sz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:900px){.sz-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.sz-card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 15px 14px;min-width:0}
+.sz-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.sz-name{font-family:var(--font-head);font-weight:700;font-size:17px;letter-spacing:-.02em}
+.sz-month{font-size:11px;font-weight:600;color:#8E8E8E;white-space:nowrap}
+.sz-total{font-size:11.5px;color:#5C5E62;margin:3px 0 10px}
+.sz-chips{display:flex;flex-wrap:wrap;gap:6px}
+.sz-chip{display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:0 11px;border:1px solid #E5E5E5;border-radius:6px;background:#fff;font-size:12px;font-weight:600;color:#171A20}
+.sz-chip b{font-family:var(--font-num);font-weight:600;color:#8E8E8E;font-size:11px}
+.sz-chip:hover{border-color:#171A20}
+.sz-chip .sz-dot{width:6px;height:6px;border-radius:50%;display:inline-block}
+/* 3) 빈자리 틈새 조합 매트릭스 */
+.gap-scroll{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px}
+.gap-grid{display:grid;grid-template-columns:112px repeat(10,minmax(52px,1fr));gap:4px;min-width:660px;align-items:stretch}
+.gap-colhead{font-size:11px;font-weight:600;color:#5C5E62;text-align:center;padding:2px 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gap-rowhead{display:flex;align-items:center;font-size:11.5px;font-weight:600;color:#171A20;padding:0 2px;line-height:1.25}
+.gap-cell{min-height:40px;border:1px solid #EDEDED;border-radius:4px;background:#F4F4F4;font-size:12px;font-weight:600;color:#C4C6C9;display:flex;align-items:center;justify-content:center;padding:0;font-family:var(--font-num)}
+.gap-cell.some{color:#171A20;background:#fff;border-color:#E5E5E5}
+.gap-cell.niche{background:#FFF3EC;border-color:#FE5200;color:#C2410C;font-weight:700}
+.gap-cell.niche:hover{background:#FE5200;color:#fff}
+.gap-cell:hover{border-color:#171A20}
+.gap-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:11px;color:#5C5E62;align-items:center}
+.gap-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+/* 4) IP 콜라보 궁합 랭킹 */
+.ip-card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 18px 16px}
+.ip-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
+@media(min-width:760px){.ip-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ip-kpi{background:#F4F4F4;border:1px solid #E5E5E5;border-radius:6px;padding:10px 12px;min-width:0}
+.ip-kpi .k{font-size:11px;font-weight:600;color:#5C5E62}
+.ip-kpi .v{font-family:var(--font-num);font-weight:600;font-size:20px;letter-spacing:-.02em}
+.ip-kpi .v small{font-size:11px;font-weight:500;color:#5C5E62;margin-left:2px}
+.ip-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:860px){.ip-cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ip-col h4{font-size:12px;font-weight:700;margin:0 0 8px;color:#171A20}
+.ip-bar-row{display:grid;grid-template-columns:minmax(0,96px) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:11.5px;padding:3px 0}
+.ip-bar-name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ip-bar-track{display:block;height:9px;background:#EDEDED;border-radius:99px;overflow:hidden}
+.ip-bar-fill{display:block;height:100%;border-radius:99px}
+.ip-bar-n{font-family:var(--font-num);font-size:11px;font-weight:600;color:#5C5E62;white-space:nowrap}
+.ip-months{display:flex;align-items:flex-end;gap:3px;height:78px;padding-top:4px}
+.ip-m{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;min-width:0}
+.ip-m i{display:block;width:100%;border-radius:2px 2px 0 0;min-height:2px}
+.ip-m span{font-size:9px;color:#8E8E8E;line-height:1}
+.ip-note{font-size:11px;color:#5C5E62;margin:8px 0 0}
+/* 5) 시즌 D-Day */
+.sd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:700px){.sd-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1080px){.sd-grid{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.sd-card{display:flex;flex-direction:column;gap:3px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:13px 13px 11px;min-width:0;text-align:left;cursor:pointer}
+.sd-card:hover{border-color:#171A20}
+.sd-dday{align-self:flex-start;font-family:var(--font-num);font-size:11px;font-weight:700;color:#fff;background:#171A20;border-radius:4px;padding:2px 7px}
+.sd-dday.soon{background:#FE5200}
+.sd-name{font-family:var(--font-head);font-weight:700;font-size:14px;letter-spacing:-.01em;margin-top:4px}
+.sd-date{font-size:11px;color:#8E8E8E}
+.sd-hits{margin-top:6px;padding-top:7px;border-top:1px solid #E5E5E5;font-size:11px;line-height:1.5;color:#5C5E62;word-break:keep-all}
+.sd-hits b{display:block;color:#171A20;font-weight:600}
+/* 6) 유사 신제품 중복 검사기 */
+.dupe-card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 16px 14px;margin:0 0 14px}
+.dupe-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.dupe-head b{font-family:var(--font-head);font-size:15px;font-weight:700;letter-spacing:-.01em}
+.dupe-head span{font-size:11.5px;color:#5C5E62}
+.dupe-row{display:flex;gap:8px}
+.dupe-input{flex:1 1 auto;min-width:0}
+.dupe-row .btn{min-height:44px;white-space:nowrap}
+.dupe-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dupe-chip{min-height:40px;padding:0 11px;border:1px solid #E5E5E5;border-radius:999px;background:#fff;font-size:12px;font-weight:500;color:#393C41}
+.dupe-chip:hover{border-color:#171A20}
+.dupe-result{margin-top:10px}
+.dupe-hint{font-size:12px;color:#8E8E8E;margin:0}
+.dupe-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:760px){.dupe-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1080px){.dupe-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.dupe-stat{background:#F4F4F4;border:1px solid #E5E5E5;border-radius:6px;padding:9px 11px;min-width:0}
+.dupe-stat .k{font-size:10.5px;font-weight:600;color:#5C5E62}
+.dupe-stat .v{font-family:var(--font-num);font-size:15px;font-weight:600;letter-spacing:-.02em;word-break:keep-all;line-height:1.35}
+.dupe-stat .v small{font-size:10.5px;font-weight:500;color:#5C5E62;margin-left:2px}
+.dupe-actions{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+/* 7) 푸터 제보·협업 링크 */
+.foot-link{color:#171A20;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.foot-link:hover{color:#FE5200}
+
+@media (max-width:600px){
+  .chart-theme-bar{justify-content:flex-start;margin:-2px 0 14px}
+  .ct-switch{width:100%}
+  .ct-btn{flex:1 1 0;justify-content:center;padding:0 6px;font-size:12px}
+  .hero-search{margin:16px 0 0}
+  .hs-input{font-size:14px}
+  .chart-head{gap:6px}
+  .png-btn{padding:0 9px}
+  .sz-grid{gap:8px}
+  .sd-grid{gap:8px}
+  .dupe-grid{gap:6px}
+}
+
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{transition:none !important}
@@ -829,6 +998,15 @@ body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-varia
       </div>
     </header>
 
+    <section class="hero-search" aria-label="통합 검색">
+      <form class="hs-box" id="heroSearchForm" role="search">
+        <svg class="hs-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input class="hs-input" id="heroSearchInput" type="search" autocomplete="off" placeholder="신제품 · 브랜드 · 키워드 검색 — 예: 우베, 초당옥수수, 소금빵" aria-label="통합 검색">
+        <button type="submit" class="hs-btn" id="heroSearchBtn">검색</button>
+      </form>
+      <div class="hs-chips" id="heroSearchChips"></div>
+    </section>
+
     <section class="section" aria-labelledby="t-trendcards">
       <div class="sec-head">
         <h2 id="t-trendcards">2026 핵심 트렌드 4</h2>
@@ -843,6 +1021,14 @@ body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-varia
       </div>
       <div class="month-strip" id="monthTabs" role="tablist" aria-label="월 선택"></div>
       <div class="month-note" id="monthNote"></div>
+    </section>
+
+    <section class="section" id="seasonDday" aria-labelledby="t-sd">
+      <div class="sec-head">
+        <h2 id="t-sd">2027 시즌 D-Day · 작년 히트 공식</h2>
+        <span class="idx">오늘 기준 자동 계산 · <b>2026 실측</b></span>
+      </div>
+      <div class="sd-grid" id="sdGrid"></div>
     </section>
 
     <section class="section" aria-labelledby="t-quick">
@@ -864,9 +1050,13 @@ body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-varia
       <h2>분석</h2>
       <p>차트를 누르면 제품 DB로 이동하며 같은 조건이 바로 적용됩니다.</p>
     </div>
+    <div class="chart-theme-bar" id="chartThemeBar">
+      <span class="ct-label" id="chartThemeLabel">차트 테마</span>
+      <div class="ct-switch" id="chartThemeSwitch" role="group" aria-labelledby="chartThemeLabel"></div>
+    </div>
     <div class="charts-grid">
       <article class="chart-card chart-wide">
-        <h3 class="chart-title">카테고리 × 월 출시 추이</h3>
+        <div class="chart-head"><h3 class="chart-title">카테고리 × 월 출시 추이</h3><button type="button" class="png-btn" data-png="trend" aria-label="카테고리 × 월 출시 추이 차트 PNG 저장">PNG 저장</button></div>
         <p class="chart-note">막대에 올리면 월별 구성 툴팁. 범례는 카테고리, 막대는 월로 필터됩니다.</p>
         <div class="chart-legend" id="trendLegend"></div>
         <div id="trendChart"></div>
@@ -878,27 +1068,52 @@ body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-varia
         <div class="hm-key"><span>0</span><span class="sw"></span><span id="hmMax"></span></div>
       </article>
       <article class="chart-card">
-        <h3 class="chart-title">키워드별 수록 제품 수</h3>
+        <div class="chart-head"><h3 class="chart-title">키워드별 수록 제품 수</h3><button type="button" class="png-btn" data-png="kwbars" aria-label="키워드별 수록 제품 수 차트 PNG 저장">PNG 저장</button></div>
         <p class="chart-note">키워드는 여러 개를 함께 고를 수 있습니다(모두 포함).</p>
         <div id="kwBars"></div>
       </article>
       <article class="chart-card">
-        <h3 class="chart-title">카테고리 분포</h3>
+        <div class="chart-head"><h3 class="chart-title">카테고리 분포</h3><button type="button" class="png-btn" data-png="donut" aria-label="카테고리 분포 도넛 차트 PNG 저장">PNG 저장</button></div>
         <p class="chart-note">조각이나 범례를 눌러 필터합니다.</p>
         <div id="donut"></div>
         <div class="legend" id="donutLegend"></div>
       </article>
       <article class="chart-card">
-        <h3 class="chart-title">브랜드별 출시 TOP 20</h3>
-        <p class="chart-note">막대를 누르면 그 브랜드만 필터됩니다.</p>
+        <div class="chart-head"><h3 class="chart-title">브랜드별 출시 TOP 20</h3><button type="button" class="png-btn" data-png="brandrank" aria-label="브랜드별 출시 TOP 20 차트 PNG 저장">PNG 저장</button></div>
+        <p class="chart-note">막대 색은 브랜드 대표 카테고리, 우측 배지는 11월 대비 12월 순위 변동입니다. 막대를 누르면 그 브랜드만 필터됩니다.</p>
         <div id="brandRank"></div>
       </article>
       <article class="chart-card">
-        <h3 class="chart-title">가격대 분포</h3>
+        <div class="chart-head"><h3 class="chart-title">가격대 분포</h3><button type="button" class="png-btn" data-png="pricedist" aria-label="가격대 분포 차트 PNG 저장">PNG 저장</button></div>
         <p class="chart-note">구간을 누르면 그 가격대만 필터됩니다. 미표기는 가격 미공개 항목입니다.</p>
         <div id="priceDist"></div>
       </article>
     </div>
+
+    <section class="sub-sec" id="seasonRadar" aria-labelledby="t-season">
+      <div class="sub-head">
+        <h3 id="t-season">사계절 식재료 · 맛 레이더</h3>
+        <span class="sub-note">3,065건 제품명·특징 실측 집계 · 칩을 누르면 계절 필터 + 검색 적용</span>
+      </div>
+      <div class="sz-grid" id="seasonCards"></div>
+    </section>
+
+    <section class="sub-sec" id="gapFinder" aria-labelledby="t-gap">
+      <div class="sub-head">
+        <h3 id="t-gap">빈자리(블루오션) 틈새 조합 탐색기</h3>
+        <span class="sub-note">카테고리 × 식재료 교차 건수 · 0~2건 틈새 강조 · 칸을 누르면 제품 DB로 확인</span>
+      </div>
+      <div class="gap-scroll" id="gapMatrix"></div>
+      <div class="gap-legend"><span><i style="background:#FFF3EC;border:1px solid #FE5200"></i>틈새 (0~2건)</span><span id="gapCount"></span></div>
+    </section>
+
+    <section class="sub-sec" id="ipRank" aria-labelledby="t-ip">
+      <div class="sub-head">
+        <h3 id="t-ip">IP 콜라보 궁합 랭킹</h3>
+        <span class="sub-note">IP·캐릭터·엔터 콜라보 태그 제품 실측</span>
+      </div>
+      <div class="ip-card" id="ipCard"></div>
+    </section>
 
     <section class="section" id="compare" aria-labelledby="t-compare" style="margin-top:34px">
       <div class="sec-head">
@@ -914,7 +1129,7 @@ body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-varia
       </div>
       <div class="cmp-card">
         <div class="cmp-stats" id="cmpStats"></div>
-        <h3 class="cmp-sub">월별 출시 건수 비교</h3>
+        <div class="chart-head"><h3 class="cmp-sub">월별 출시 건수 비교</h3><button type="button" class="png-btn" data-png="compare" aria-label="브랜드 비교 월별 차트 PNG 저장">PNG 저장</button></div>
         <div class="cmp-chart" id="cmpChart"></div>
         <div class="cmp-legend" id="cmpLegend"></div>
       </div>
@@ -929,19 +1144,19 @@ body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-varia
         <svg viewBox="0 0 600 246" role="img" aria-label="유행 수명 단축: 탕후루 8개월, 두바이 초콜릿 3개월, 두쫀쿠 1개월 반, 버터떡 1개월">
           <g font-family="Pretendard, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#171A20">
             <text x="0" y="32">탕후루 <tspan font-family="Pretendard, -apple-system, sans-serif" font-size="10" font-weight="500" fill="#8E8E8E">2023</tspan></text>
-            <rect x="112" y="12" width="380" height="24" rx="6" fill="#D5D6D8"></rect>
+            <rect class="life-bar lb-0" x="112" y="12" width="380" height="24" rx="6"></rect>
             <text x="500" y="29" font-family="Pretendard, -apple-system, sans-serif" font-size="11.5" font-weight="600">8개월</text>
 
             <text x="0" y="88">두바이 초콜릿 <tspan font-family="Pretendard, -apple-system, sans-serif" font-size="10" font-weight="500" fill="#8E8E8E">2024</tspan></text>
-            <rect x="112" y="68" width="142.5" height="24" rx="6" fill="#9DA0A6"></rect>
+            <rect class="life-bar lb-1" x="112" y="68" width="142.5" height="24" rx="6"></rect>
             <text x="262.5" y="85" font-family="Pretendard, -apple-system, sans-serif" font-size="11.5" font-weight="600">3개월</text>
 
             <text x="0" y="144">두쫀쿠 <tspan font-family="Pretendard, -apple-system, sans-serif" font-size="10" font-weight="500" fill="#8E8E8E">2026</tspan></text>
-            <rect x="112" y="124" width="71.25" height="24" rx="6" fill="#171A20"></rect>
+            <rect class="life-bar lb-2" x="112" y="124" width="71.25" height="24" rx="6"></rect>
             <text x="191.25" y="141" font-family="Pretendard, -apple-system, sans-serif" font-size="11.5" font-weight="700">1개월 반</text>
 
             <text x="0" y="200">버터떡 <tspan font-family="Pretendard, -apple-system, sans-serif" font-size="10" font-weight="500" fill="#8E8E8E">2026</tspan></text>
-            <rect x="112" y="180" width="47.5" height="24" rx="6" fill="#171A20"></rect>
+            <rect class="life-bar lb-3" x="112" y="180" width="47.5" height="24" rx="6"></rect>
             <text x="167.5" y="197" font-family="Pretendard, -apple-system, sans-serif" font-size="11.5" font-weight="700">1개월</text>
 
             <line x1="0" y1="218" x2="600" y2="218" stroke="#E5E5E5" stroke-width="1"></line>
@@ -961,6 +1176,16 @@ body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-varia
     <div class="panel-head">
       <h2>제품 DB</h2>
       <p>검색·카테고리·키워드·브랜드·가격대로 좁혀 보고, 프리셋과 ★로 실무에 바로 쓰는 목록만 추립니다.</p>
+    </div>
+
+    <div class="dupe-card" id="dupeCard">
+      <div class="dupe-head"><b>유사 신제품 중복 검사</b><span>키워드·제품명을 넣으면 2026년 유사 제품 수 · 중앙값 가격 · 최다 채널 · 대표 브랜드를 즉시 진단합니다</span></div>
+      <div class="dupe-row">
+        <input class="input dupe-input" id="dupeInput" type="search" autocomplete="off" placeholder="예: 우베, 초당옥수수, 소금빵" aria-label="유사 신제품 검사 키워드">
+        <button class="btn btn-dark" id="dupeBtn" type="button">검사</button>
+      </div>
+      <div class="dupe-chips" id="dupeChips"></div>
+      <div class="dupe-result" id="dupeResult" aria-live="polite"><p class="dupe-hint">키워드나 제품명을 입력하고 검사(또는 Enter)를 누르면 바로 진단합니다.</p></div>
     </div>
 
     <div class="filter-card">
@@ -4338,7 +4563,7 @@ body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-varia
     <h2>데이터 출처 &amp; 수집 기준 고지</h2>
     <p><span class="strong">기준</span> — 기업 공식 발표 · 보도자료 · 언론 보도 등 공개 자료 기반 (지속 업데이트)</p>
     <p><span class="strong">가격 · 표기</span> — 출시 당시 공개가 기준이며 매장·행사에 따라 다를 수 있습니다. 주류는 <span class="strong">19세 이상</span> 표기.</p>
-    <p><span class="strong">문의</span> — 신제품 제보 · 데이터 협업 <span class="strong">@tasteon.kr</span></p>
+    <p><span class="strong">문의</span> — 신제품 제보 · 데이터 협업 <span class="strong">@tasteon.kr</span> · <a class="foot-link" href="https://www.instagram.com/tasteon.kr/" target="_blank" rel="noopener">신제품 제보 · 협업 문의 ↗</a></p>
   </div>
 </footer>
 
@@ -4428,7 +4653,73 @@ const KW_META = [
 const KW = KW_META.map(k => k.full);
 const KW_INDEX = Object.fromEntries(KW.map((k,i) => [k,i]));
 const CATS = ["편의점","카페·베이커리","QSR·외식","식품·제과·빙과·음료"];
-const CAT_COLOR = {"편의점":"#171A20","카페·베이커리":"#5C5E62","QSR·외식":"#9DA0A6","식품·제과·빙과·음료":"#D5D6D8"};
+/* ---------------- 차트 컬러 테마 (멀티 · 모노 · 소프트) ----------------
+   UI 프레임(헤더·탭·카드·표·버튼)은 차콜+순백 그대로, 데이터 차트만 항목별 컬러로.
+   선택값은 localStorage(tasteon_chart_theme_v1)에 저장되어 재방문 시에도 유지된다. */
+const CHART_THEME_KEY = "tasteon_chart_theme_v1";
+const CHART_THEME_META = [
+  { id:"multi", label:"멀티", hint:"항목별 컬러 팔레트 (기본)" },
+  { id:"mono", label:"모노", hint:"차콜 모노크롬" },
+  { id:"soft", label:"소프트", hint:"부드러운 매트 파스텔 · 발표용" }
+];
+const CHART_THEMES = {
+  multi: {
+    cat: {"편의점":"#FE5200","카페·베이커리":"#2563EB","QSR·외식":"#0F766E","식품·제과·빙과·음료":"#7C3AED"},
+    cmpA:"#FE5200", cmpB:"#2563EB",
+    price: {"1~2천":"#0F766E","2~3천":"#2563EB","3~5천":"#FE5200","5천~1만":"#7C3AED","1만+":"#171A20","미표기":"#CBD5E1"},
+    heat: ["#FFF1EB","#FDBA74","#FE5200","#9A3412"],
+    rot: ["#FE5200","#2563EB","#0F766E","#7C3AED","#E11D48","#0284C7","#059669","#475569"]
+  },
+  mono: {
+    cat: {"편의점":"#171A20","카페·베이커리":"#5C5E62","QSR·외식":"#9DA0A6","식품·제과·빙과·음료":"#D5D6D8"},
+    cmpA:"#171A20", cmpB:"#8E9298",
+    price: {"1~2천":"#D5D6D8","2~3천":"#9DA0A6","3~5천":"#5C5E62","5천~1만":"#171A20","1만+":"#0A0A0A","미표기":"#CBD5E1"},
+    heat: ["#F4F4F4","#D5D6D8","#8E9298","#171A20"],
+    rot: ["#171A20"]
+  },
+  soft: {
+    cat: {"편의점":"#F97316","카페·베이커리":"#60A5FA","QSR·외식":"#2DD4BF","식품·제과·빙과·음료":"#A78BFA"},
+    cmpA:"#F97316", cmpB:"#60A5FA",
+    price: {"1~2천":"#2DD4BF","2~3천":"#60A5FA","3~5천":"#F97316","5천~1만":"#A78BFA","1만+":"#475569","미표기":"#CBD5E1"},
+    heat: ["#FFFFFF","#FFE4D6","#FDBA8C","#F97316"],
+    rot: ["#F97316","#60A5FA","#2DD4BF","#A78BFA"]
+  }
+};
+let CHART_THEME = "multi";
+function chartTheme(id) { return CHART_THEMES[id || CHART_THEME] || CHART_THEMES.multi; }
+function chartThemeRead() {
+  try {
+    if (typeof localStorage === "undefined" || !localStorage.getItem) return "multi";
+    const v = localStorage.getItem(CHART_THEME_KEY);
+    return (v && CHART_THEMES[v]) ? v : "multi";
+  } catch (err) { return "multi"; }
+}
+function chartThemeSave(id) {
+  try { if (typeof localStorage !== "undefined" && localStorage.setItem) localStorage.setItem(CHART_THEME_KEY, id); } catch (err) {}
+}
+function chartThemeBody() {
+  try {
+    if (typeof document === "undefined" || !document.body || !document.body.classList) return;
+    Object.keys(CHART_THEMES).forEach(k => document.body.classList.remove("ct-" + k));
+    document.body.classList.add("ct-" + CHART_THEME);
+  } catch (err) {}
+}
+function hexToRgb(h) { const n = parseInt(String(h || "#000000").slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function hexMix(a, b, t) {
+  const A = hexToRgb(a), B = hexToRgb(b);
+  const c = [0, 1, 2].map(i => Math.round(A[i] + (B[i] - A[i]) * t));
+  return "#" + c.map(v => (v < 16 ? "0" : "") + v.toString(16).toUpperCase()).join("");
+}
+function heatBg(t) {
+  const st = chartTheme().heat, x = Math.max(0, Math.min(1, t)) * (st.length - 1);
+  const i = Math.min(st.length - 2, Math.floor(x));
+  return hexMix(st[i], st[i + 1], x - i);
+}
+function relLum(hex) {
+  const c = hexToRgb(hex).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+}
+function heatFg(hex) { return relLum(hex) < 0.2 ? "#FFFFFF" : "#171A20"; }
 const MONTH_TAG = [null,"두쫀쿠","두바이·IP","버터떡","우베","우베·핑구","말차·무한도전","트러플·두툼새우","민음사·진주고추","리센느·모찌","피자설기·빅아치","리센느·트러플","머랭롤"];
 const MONTH_SUMMARY = {
   1:"두쫀쿠 최고조 — CU 두바이식 쫀득 쿠키·두바이 쫀득 찹쌀떡이 연간 히트상품이 되고, 스타벅스·투썸·파리바게뜨·설빙이 두바이 디저트를 쏟아냈다. 말차·플레이브 협업도 동시다발.",
@@ -4448,7 +4739,7 @@ const PAGE = 36;
 const TABS = ["overview","charts","db","scraps","report"];
 const REP_TABS = ["annual","monthly","upcoming"];
 const SORT_VALUES = ["date_asc","date_desc","price_asc","price_desc","brand","category","name"];
-const state = { tab:"overview", repTab:"annual", month:null, keywords:[], category:null, brand:"", price:null, q:"", sort:"date_asc", view:"card", limit:PAGE, preset:null, noAlcohol:false };
+const state = { tab:"overview", repTab:"annual", month:null, keywords:[], category:null, brand:"", price:null, q:"", season:null, sort:"date_asc", view:"card", limit:PAGE, preset:null, noAlcohol:false };
 const PRICE_BUCKETS = ["1~2천","2~3천","3~5천","5천~1만","1만+","미표기"];
 const PRICE_BUCKET_LABEL = {"1~2천":"1~2천 원","2~3천":"2~3천 원","3~5천":"3~5천 원","5천~1만":"5천~1만 원","1만+":"1만 원 이상","미표기":"미표기 (미공개)"};
 const $ = (s) => document.querySelector(s);
@@ -4460,7 +4751,7 @@ let searchTimer = null;
 let toastTimer = null;
 let TREND_COUNTS = null;
 
-DATA.forEach((p, i) => { p._i = i; p._hay = [p.name, p.brand, p.category, p.keywords.join(" "), p.desc, p.highlight, p.ip, p.price, p.dateLabel].join(" ").toLowerCase(); });
+DATA.forEach((p, i) => { p._i = i; p._hay = [p.name, p.brand, p.category, p.keywords.join(" "), p.desc, p.highlight, p.ip, p.price, p.dateLabel].join(" ").toLowerCase(); p._ck = [p.name, p.desc, p.highlight, p.ip].join(" ").toLowerCase(); });
 const DATA_IDS = new Set(DATA.map(p => p.id));
 
 function kwCounts(list) {
@@ -4483,6 +4774,14 @@ function priceBucket(p){ const n = priceNum(p); if(n === null) return "미표기
 const PRICE_COUNTS = Object.fromEntries(PRICE_BUCKETS.map(b => [b, 0]));
 DATA.forEach(p => { PRICE_COUNTS[priceBucket(p.price)]++; });
 const TOP_BRANDS = Array.from(BRAND_COUNTS.entries()).sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0], "ko")).slice(0, 20);
+/* 브랜드별 대표 카테고리 (TOP 20 막대 색상 = 대표 카테고리 컬러) */
+const BRAND_MAIN_CAT = (() => {
+  const m = new Map();
+  DATA.forEach(p => { let o = m.get(p.brand); if (!o) { o = {}; m.set(p.brand, o); } o[p.category] = (o[p.category] || 0) + 1; });
+  const out = new Map();
+  m.forEach((o, b) => { let best = CATS[0], n = -1; CATS.forEach(c => { if ((o[c] || 0) > n) { n = o[c] || 0; best = c; } }); out.set(b, best); });
+  return out;
+})();
 
 /* 브랜드 2곳 비교 기본값 (CU vs GS25) */
 const CMP_DEFAULT = { a: ALL_BRANDS.indexOf("CU") >= 0 ? "CU" : ALL_BRANDS[0], b: ALL_BRANDS.indexOf("GS25") >= 0 ? "GS25" : (ALL_BRANDS[1] || ALL_BRANDS[0]) };
@@ -4610,6 +4909,7 @@ function trendData() {
 function renderTrend() {
   const counts = trendData();
   TREND_COUNTS = counts;
+  const TC = chartTheme().cat;
   const totals = counts.map(o => CATS.reduce((s,c) => s + o[c], 0));
   const max = Math.max(...totals, 1);
   const W = 720, H = 270, padL = 42, padR = 10, padT = 12, padB = 30;
@@ -4627,7 +4927,7 @@ function renderTrend() {
     CATS.forEach(c => {
       const v = o[c]; if (!v) return;
       const h = v / max * ih; y -= h;
-      s += `<rect class="tr-seg" data-tm="${mi+1}" data-tc="${esc(c)}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${CAT_COLOR[c]}"/>`;
+      s += `<rect class="tr-seg" data-tm="${mi+1}" data-tc="${esc(c)}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${TC[c]}"/>`;
     });
     const on = state.month === mi + 1;
     s += `<g class="tr-col" data-tm="${mi+1}" tabindex="0" role="button" aria-label="${mi+1}월 ${totals[mi]}건, 월 필터"><rect x="${(padL + mi*colW).toFixed(1)}" y="${padT}" width="${colW.toFixed(1)}" height="${ih}" fill="transparent"></rect>`;
@@ -4635,12 +4935,13 @@ function renderTrend() {
   });
   s += `</svg>`;
   $("#trendChart").innerHTML = s;
-  $("#trendLegend").innerHTML = CATS.map(c => `<button type="button" class="lg-item${state.category===c?" active":""}" data-trendcat="${esc(c)}" aria-pressed="${state.category===c}"><i style="background:${CAT_COLOR[c]}"></i>${esc(c)}</button>`).join("");
+  $("#trendLegend").innerHTML = CATS.map(c => `<button type="button" class="lg-item${state.category===c?" active":""}" data-trendcat="${esc(c)}" aria-pressed="${state.category===c}"><i style="background:${TC[c]}"></i>${esc(c)}</button>`).join("");
 }
 function trendTipHtml(m) {
   const o = TREND_COUNTS[m-1];
   const total = CATS.reduce((s,c) => s + o[c], 0);
-  return `<b>${m}월 · ${fmt(total)}건</b>` + CATS.slice().sort((a,b)=>o[b]-o[a]).map(c => `<div class="row"><span><i style="background:${CAT_COLOR[c]}"></i>${esc(c)}</span><span>${fmt(o[c])}건</span></div>`).join("");
+  const TC = chartTheme().cat;
+  return `<b>${m}월 · ${fmt(total)}건</b>` + CATS.slice().sort((a,b)=>o[b]-o[a]).map(c => `<div class="row"><span><i style="background:${TC[c]}"></i>${esc(c)}</span><span>${fmt(o[c])}건</span></div>`).join("");
 }
 function bindTrendTip() {
   const chart = $("#trendChart");
@@ -4679,9 +4980,9 @@ function renderHeatmap() {
         h += `<button type="button" class="hm-cell zero" disabled aria-label="${m+1}월 ${esc(meta.full)} 0건">·</button>`;
       } else {
         const t = Math.pow(c / HEAT_MAX, 0.55);
-        const a = (0.14 + 0.72 * t).toFixed(3);
+        const bg = heatBg(t), fg = heatFg(bg);
         const active = state.month === m+1 && state.keywords.includes(meta.full);
-        h += `<button type="button" class="hm-cell${active?" active":""}" style="--a:${a}" data-hm="${m+1}|${ki}" aria-pressed="${active}" title="${m+1}월 × ${esc(meta.full)} — ${c}건" aria-label="${m+1}월 ${esc(meta.full)} ${c}건">${c}</button>`;
+        h += `<button type="button" class="hm-cell${active?" active":""}" style="background:${bg};color:${fg}" data-hm="${m+1}|${ki}" aria-pressed="${active}" title="${m+1}월 × ${esc(meta.full)} — ${c}건" aria-label="${m+1}월 ${esc(meta.full)} ${c}건">${c}</button>`;
       }
     }
   });
@@ -4708,14 +5009,16 @@ function renderBars() {
   const max = Math.max(...KW.map(k => counts[k]));
   const W = 560, rowH = 40, H = KW.length * rowH + 4;
   let s = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="키워드별 수록 제품 건수 가로 막대 차트">`;
+  const ROT = chartTheme().rot;
   KW_META.forEach((meta, i) => {
     const y = i * rowH, c = counts[meta.full], active = state.keywords.includes(meta.full);
     const w = max ? Math.max(4, (c / max) * 350) : 4;
+    const col = active ? "var(--accent)" : ROT[i % ROT.length];
     s += `<g class="bar-row${active?" active":""}" data-kw="${esc(meta.full)}" tabindex="0" role="button" aria-pressed="${active}" aria-label="${esc(meta.full)} ${c}건, 필터 적용">
       <rect x="0" y="${y}" width="${W}" height="${rowH}" fill="transparent"></rect>
       <text x="0" y="${y+25}" class="bar-label">${esc(meta.short)}</text>
       <rect class="bar-track" x="118" y="${y+10}" width="350" height="20" rx="6"></rect>
-      <rect class="bar-fill" x="118" y="${y+10}" width="${w.toFixed(1)}" height="20" rx="6"></rect>
+      <rect class="bar-fill" x="118" y="${y+10}" width="${w.toFixed(1)}" height="20" rx="6" style="fill:${col}"></rect>
       <text x="552" y="${y+25}" text-anchor="end" class="bar-count">${c}</text>
     </g>`;
   });
@@ -4727,10 +5030,11 @@ function renderBars() {
 function renderDonut() {
   const total = DATA.length, R = 72, C = 2 * Math.PI * R, cx = 120, cy = 120;
   let off = 0;
+  const TC = chartTheme().cat;
   let s = `<svg viewBox="0 0 240 240" role="group" aria-label="카테고리별 분포 도넛 차트">`;
   CATS.forEach(cat => {
     const c = CAT_COUNTS[cat], len = C * c / total, active = state.category === cat;
-    s += `<circle class="donut-seg" data-cat="${esc(cat)}" cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${CAT_COLOR[cat]}" stroke-width="${active?34:28}" stroke-dasharray="${len.toFixed(2)} ${(C-len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})" tabindex="0" role="button" aria-pressed="${active}" aria-label="${esc(cat)} ${c}건"><title>${esc(cat)} ${c}건 (${(c/total*100).toFixed(1)}%)</title></circle>`;
+    s += `<circle class="donut-seg" data-cat="${esc(cat)}" cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${TC[cat]}" stroke-width="${active?34:28}" stroke-dasharray="${len.toFixed(2)} ${(C-len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})" tabindex="0" role="button" aria-pressed="${active}" aria-label="${esc(cat)} ${c}건"><title>${esc(cat)} ${c}건 (${(c/total*100).toFixed(1)}%)</title></circle>`;
     off += len;
   });
   s += `<text x="120" y="116" text-anchor="middle" class="donut-total">${fmt(total)}</text><text x="120" y="136" text-anchor="middle" class="donut-sub">건 · 2026 DB</text></svg>`;
@@ -4738,7 +5042,7 @@ function renderDonut() {
   $("#donutLegend").innerHTML = CATS.map(cat => {
     const c = CAT_COUNTS[cat], pct = (c / total * 100).toFixed(1), active = state.category === cat;
     return `<button type="button" class="legend-row${active?" active":""}" data-cat="${esc(cat)}" aria-pressed="${active}">
-      <span class="legend-swatch" style="background:${CAT_COLOR[cat]}"></span>
+      <span class="legend-swatch" style="background:${TC[cat]}"></span>
       <span class="legend-name">${esc(cat)}</span>
       <span class="legend-count">${c}<span class="legend-pct"> · ${pct}%</span></span>
     </button>`;
@@ -4746,19 +5050,26 @@ function renderDonut() {
 }
 
 /* ---------------- brand top 20 ranking SVG ---------------- */
+/* 막대 최대 폭 360px(트랙 138→498), 카운트 라벨 우측 정렬 x=552 → 최장 숫자(742)도 30px+ 여백 (라벨 붙음 0) */
 function renderBrandRank() {
   const max = TOP_BRANDS.length ? TOP_BRANDS[0][1] : 1;
   const W = 560, rowH = 29, H = TOP_BRANDS.length * rowH + 4;
+  const BAR_MAX = 360;
+  const TC = chartTheme().cat;
   let s = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="브랜드별 출시 제품 수 TOP 20 가로 막대 차트">`;
   TOP_BRANDS.forEach(([name, c], i) => {
     const y = i * rowH, active = state.brand === name;
-    const w = Math.max(3, (c / max) * 392);
-    s += `<g class="bar-row rank-row${active?" active":""}" data-rankbrand="${esc(name)}" tabindex="0" role="button" aria-pressed="${active}" aria-label="${esc(name)} ${c}건, 브랜드 필터 적용">
+    const w = Math.max(3, (c / max) * BAR_MAX);
+    const col = active ? "var(--accent)" : TC[BRAND_MAIN_CAT.get(name) || CATS[0]];
+    const dl = rankDelta(name);
+    const dAttr = dl ? `${dl.text}` : "–";
+    s += `<g class="bar-row rank-row${active?" active":""}" data-rankbrand="${esc(name)}" data-rankcat="${esc(BRAND_MAIN_CAT.get(name) || CATS[0])}" tabindex="0" role="button" aria-pressed="${active}" aria-label="${esc(name)} ${c}건, 12월 순위 변동 ${esc(dAttr)}, 브랜드 필터 적용">
       <rect x="0" y="${y}" width="${W}" height="${rowH}" fill="transparent"></rect>
       <text x="0" y="${y+19}" class="rank-medal">${String(i+1).padStart(2,"0")}</text>
       <text x="26" y="${y+19}" class="bar-label">${esc(name)}</text>
-      <rect class="bar-track" x="138" y="${y+7}" width="392" height="16" rx="5"></rect>
-      <rect class="bar-fill" x="138" y="${y+7}" width="${w.toFixed(1)}" height="16" rx="5"></rect>
+      <text x="134" y="${y+19}" text-anchor="end" class="rank-delta ${dl ? dl.dir : "flat"}">${esc(dAttr)}</text>
+      <rect class="bar-track" x="138" y="${y+7}" width="${BAR_MAX}" height="16" rx="5"></rect>
+      <rect class="bar-fill" x="138" y="${y+7}" width="${w.toFixed(1)}" height="16" rx="5" style="fill:${col}"></rect>
       <text x="552" y="${y+19}" text-anchor="end" class="bar-count">${c}</text>
     </g>`;
   });
@@ -4774,15 +5085,17 @@ function renderPriceDist() {
   const W = 560, rowH = 34, H = PRICE_BUCKETS.length * rowH + 4;
   const BAR_X = 128, BAR_MAX = 296, COUNT_X = 556;
   let s = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="가격대별 제품 수 분포 가로 막대 차트">`;
+  const TP = chartTheme().price;
   PRICE_BUCKETS.forEach((b, i) => {
     const y = i * rowH, c = PRICE_COUNTS[b], active = state.price === b;
     const w = max ? Math.max(3, (c / max) * BAR_MAX) : 3;
     const pct = (c / total * 100).toFixed(1);
+    const col = active ? "var(--accent)" : (TP[b] || "#CBD5E1");
     s += `<g class="bar-row price-row${active?" active":""}" data-pricebucket="${esc(b)}" tabindex="0" role="button" aria-pressed="${active}" aria-label="${esc(PRICE_BUCKET_LABEL[b])} ${c}건, 가격대 필터 적용">
       <rect x="0" y="${y}" width="${W}" height="${rowH}" fill="transparent"></rect>
       <text x="0" y="${y+22}" class="bar-label">${esc(PRICE_BUCKET_LABEL[b])}</text>
       <rect class="bar-track" x="${BAR_X}" y="${y+9}" width="${BAR_MAX}" height="18" rx="5"></rect>
-      <rect class="bar-fill" x="${BAR_X}" y="${y+9}" width="${w.toFixed(1)}" height="18" rx="5"></rect>
+      <rect class="bar-fill" x="${BAR_X}" y="${y+9}" width="${w.toFixed(1)}" height="18" rx="5" style="fill:${col}"></rect>
       <text x="${COUNT_X}" y="${y+22}" text-anchor="end" class="bar-count">${c} <tspan class="price-pct">· ${pct}%</tspan></text>
     </g>`;
   });
@@ -4819,9 +5132,11 @@ function brandStats(brand) {
   return { brand: brand, total: list.length, priced: prices.length, median: median(prices), avg: avg, monthly: monthly, topKw: topKw, cats: cats, highlight: hl, age19: a19 };
 }
 function cmpColHtml(s, side) {
+  const th = chartTheme();
+  const sc = side === "a" ? th.cmpA : th.cmpB;
   const topKwMax = s.topKw.length ? s.topKw[0][1] : 1;
-  const kwRows = s.topKw.map(([k, n]) => `<div class="cmp-kw-row"><span class="cmp-kw-name">${esc(KW_META[KW_INDEX[k]] ? KW_META[KW_INDEX[k]].short : k)}</span><span class="cmp-bar-track"><span class="cmp-bar-fill" style="width:${(n/topKwMax*100).toFixed(1)}%"></span></span><span class="cmp-kw-n">${fmt(n)}</span></div>`).join("") || `<div class="cmp-kw-row"><span class="cmp-kw-name">-</span><span class="cmp-bar-track"></span><span class="cmp-kw-n">0</span></div>`;
-  const catRows = s.cats.map(c => `<div class="cmp-cat-row"><span class="cmp-cat-name">${esc(c.cat)}</span><span class="cmp-bar-track"><span class="cmp-bar-fill" style="width:${c.pct}%"></span></span><span class="cmp-kw-n">${c.pct}% <em>(${fmt(c.n)})</em></span></div>`).join("");
+  const kwRows = s.topKw.map(([k, n]) => `<div class="cmp-kw-row"><span class="cmp-kw-name">${esc(KW_META[KW_INDEX[k]] ? KW_META[KW_INDEX[k]].short : k)}</span><span class="cmp-bar-track"><span class="cmp-bar-fill" style="width:${(n/topKwMax*100).toFixed(1)}%;background:${sc}"></span></span><span class="cmp-kw-n">${fmt(n)}</span></div>`).join("") || `<div class="cmp-kw-row"><span class="cmp-kw-name">-</span><span class="cmp-bar-track"></span><span class="cmp-kw-n">0</span></div>`;
+  const catRows = s.cats.map(c => `<div class="cmp-cat-row"><span class="cmp-cat-name">${esc(c.cat)}</span><span class="cmp-bar-track"><span class="cmp-bar-fill" style="width:${c.pct}%;background:${sc}"></span></span><span class="cmp-kw-n">${c.pct}% <em>(${fmt(c.n)})</em></span></div>`).join("");
   return `<div class="cmp-col ${side}">
     <button type="button" class="cmp-brand-btn" data-cmpjump="${esc(s.brand)}" title="${esc(s.brand)} 제품만 보려면 클릭">${esc(s.brand)} <span class="go">제품 보기 →</span></button>
     <div class="cmp-kpis">
@@ -4849,6 +5164,7 @@ function renderCompare() {
   const box = $("#cmpStats"); if (box) box.innerHTML = cmpColHtml(a, "a") + cmpColHtml(b, "b");
   const W = 720, H = 220, padL = 34, padR = 8, padT = 10, padB = 28;
   const iw = W - padL - padR, ih = H - padT - padB, colW = iw / 12;
+  const TH = chartTheme();
   const max = Math.max(1, ...a.monthly, ...b.monthly);
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="월별 출시 건수 비교 차트">`;
   for (let g = 0; g <= 4; g++) {
@@ -4862,13 +5178,309 @@ function renderCompare() {
     const cx = padL + i * colW + colW / 2;
     const xa = cx - bw - gap / 2, xb = cx + gap / 2;
     const ha = va / max * ih, hb = vb / max * ih;
-    s += `<rect x="${xa.toFixed(1)}" y="${(padT + ih - ha).toFixed(1)}" width="${bw.toFixed(1)}" height="${ha.toFixed(1)}" rx="2" fill="#171A20"><title>${esc(CMP.a)} ${i+1}월 ${va}건</title></rect>`;
-    s += `<rect x="${xb.toFixed(1)}" y="${(padT + ih - hb).toFixed(1)}" width="${bw.toFixed(1)}" height="${hb.toFixed(1)}" rx="2" fill="#9DA0A6"><title>${esc(CMP.b)} ${i+1}월 ${vb}건</title></rect>`;
+    s += `<rect x="${xa.toFixed(1)}" y="${(padT + ih - ha).toFixed(1)}" width="${bw.toFixed(1)}" height="${ha.toFixed(1)}" rx="2" fill="${TH.cmpA}"><title>${esc(CMP.a)} ${i+1}월 ${va}건</title></rect>`;
+    s += `<rect x="${xb.toFixed(1)}" y="${(padT + ih - hb).toFixed(1)}" width="${bw.toFixed(1)}" height="${hb.toFixed(1)}" rx="2" fill="${TH.cmpB}"><title>${esc(CMP.b)} ${i+1}월 ${vb}건</title></rect>`;
     s += `<text x="${cx.toFixed(1)}" y="${H-9}" text-anchor="middle" class="tr-month">${i+1}월</text>`;
   });
   s += `</svg>`;
   const ch = $("#cmpChart"); if (ch) ch.innerHTML = s;
-  const lg = $("#cmpLegend"); if (lg) lg.innerHTML = `<span><i style="background:#171A20"></i>${esc(CMP.a)}</span><span><i style="background:#9DA0A6"></i>${esc(CMP.b)}</span>`;
+  const lg = $("#cmpLegend"); if (lg) lg.innerHTML = `<span><i style="background:${TH.cmpA}"></i>${esc(CMP.a)}</span><span><i style="background:${TH.cmpB}"></i>${esc(CMP.b)}</span>`;
+}
+
+/* ---------------- 차트 테마 스위처 (멀티 · 모노 · 소프트) ---------------- */
+function renderChartThemeSwitch() {
+  const box = $("#chartThemeSwitch"); if (!box) return;
+  box.innerHTML = CHART_THEME_META.map(t => {
+    const on = CHART_THEME === t.id, th = CHART_THEMES[t.id];
+    const dots = CATS.map(c => `<i style="background:${th.cat[c]}"></i>`).join("");
+    return `<button type="button" class="ct-btn${on ? " active" : ""}" data-ctheme="${t.id}" aria-pressed="${on ? "true" : "false"}" title="${esc(t.hint)}"><span class="ct-swatch" aria-hidden="true">${dots}</span>${esc(t.label)}</button>`;
+  }).join("");
+}
+function setChartTheme(id) {
+  if (!CHART_THEMES[id]) return;
+  CHART_THEME = id;
+  chartThemeSave(id);
+  chartThemeBody();
+  renderChartThemeSwitch();
+  renderTrend();
+  renderHeatmap();
+  renderBars();
+  renderDonut();
+  renderBrandRank();
+  renderPriceDist();
+  renderCompare();
+  renderSeasonRadar();
+  renderIpRank();
+  const meta = CHART_THEME_META.filter(t => t.id === id)[0];
+  toast(`차트 테마 · ${meta ? meta.label : id}`);
+}
+
+/* ================= v7: 실무 킬러 기능 8종 ================= */
+/* 1) 개요 통합 검색 */
+const HERO_QUICK = ["우베", "초당옥수수", "소금빵", "두쫀쿠", "버터떡", "말차", "피스타치오", "대파"];
+function renderHeroSearchChips() {
+  const box = $("#heroSearchChips"); if (!box) return;
+  box.innerHTML = `<span class="lbl">인기 검색</span>` + HERO_QUICK.map(q => `<button type="button" class="hs-chip" data-heroq="${esc(q)}">${esc(q)}</button>`).join("");
+}
+function applyHeroSearch(v, focusDb) {
+  const q = String(v == null ? "" : v).trim();
+  const hi = $("#heroSearchInput"); if (hi && hi.value !== q) hi.value = q;
+  const inp = $("#searchInput"); if (inp) inp.value = q;
+  setState({ q: q, month:null, keywords:[], category:null, brand:"", price:null, preset:null, noAlcohol:false, season:null, view:"card" }, { tab:"db" });
+  if (focusDb) { const si = $("#searchInput"); if (si && si.focus) si.focus(); }
+}
+
+/* 2) 사계절 식재료·맛 레이더 — 제품명·특징(_ck)에서 실측 집계 */
+const SEASON_META = [
+  { id:"spring", label:"봄", months:[3,4,5], note:"3—5월" },
+  { id:"summer", label:"여름", months:[6,7,8], note:"6—8월" },
+  { id:"autumn", label:"가을", months:[9,10,11], note:"9—11월" },
+  { id:"winter", label:"겨울", months:[12,1,2], note:"12—2월" }
+];
+const SEASON_MONTHS = Object.fromEntries(SEASON_META.map(s => [s.id, s.months]));
+const SEASON_LABEL = Object.fromEntries(SEASON_META.map(s => [s.id, s.label]));
+const INGREDIENT_TERMS = ["딸기","벚꽃","말차","쑥","유자","우베","버터떡","망고","수박","복숭아","초당옥수수","옥수수","레몬","민트","밤","고구마","단호박","사과","무화과","트러플","흑임자","피스타치오","대파","초코","카다이프","뱅쇼","어묵","호빵","호지차","녹차","인절미","모찌","찹쌀","블루베리","체리","자두","멜론","키위","오렌지","코코넛","황치즈","마늘","감귤","한라봉","인삼","흑당","명란","요거트","바나나","단팥","팥","자몽","아보카도","생강","계피"];
+function ckCount(term, list) {
+  const t = String(term).toLowerCase(); let n = 0;
+  for (let i = 0; i < list.length; i++) { if ((list[i]._ck || "").indexOf(t) >= 0) n++; }
+  return n;
+}
+function seasonalTop(sid) {
+  const months = SEASON_MONTHS[sid] || [];
+  const list = DATA.filter(p => months.indexOf(p.month) >= 0);
+  const arr = INGREDIENT_TERMS.map(t => ({ term: t, n: ckCount(t, list) })).filter(x => x.n > 0);
+  arr.sort((a, b) => b.n - a.n || a.term.localeCompare(b.term, "ko"));
+  return { list: list, top: arr.slice(0, 8) };
+}
+function renderSeasonRadar() {
+  const box = $("#seasonCards"); if (!box) return;
+  const ROT = chartTheme().rot;
+  box.innerHTML = SEASON_META.map((s, si) => {
+    const r = seasonalTop(s.id);
+    const chips = r.top.map((x, i) => `<button type="button" class="sz-chip" data-season="${s.id}" data-ing="${esc(x.term)}" aria-label="${s.label} ${esc(x.term)} ${x.n}건 보기"><i class="sz-dot" style="background:${ROT[(si * 2 + i) % ROT.length]}"></i>${esc(x.term)}<b>${fmt(x.n)}</b></button>`).join("");
+    return `<article class="sz-card">
+      <div class="sz-top"><span class="sz-name">${s.label}</span><span class="sz-month">${s.note}</span></div>
+      <p class="sz-total">2026년 ${s.note} 제품 ${fmt(r.list.length)}건 · 상위 식재료·맛 ${r.top.length}개</p>
+      <div class="sz-chips">${chips}</div>
+    </article>`;
+  }).join("");
+}
+
+/* 3) 빈자리(블루오션) 틈새 조합 탐색기 */
+const GAP_TERMS = ["딸기","말차","카다이프","피스타치오","우베","흑임자","트러플","버터떡","초당옥수수","대파"];
+function gapCounts() {
+  const out = {};
+  CATS.forEach(c => { out[c] = {}; });
+  DATA.forEach(p => {
+    const row = out[p.category]; if (!row) return;
+    GAP_TERMS.forEach(t => { if ((p._ck || "").indexOf(t.toLowerCase()) >= 0) row[t] = (row[t] || 0) + 1; });
+  });
+  return out;
+}
+function renderGapMatrix() {
+  const box = $("#gapMatrix"); if (!box) return;
+  const g = gapCounts();
+  let niche = 0;
+  let h = `<div class="gap-grid" role="grid" aria-label="카테고리 × 식재료 빈자리 매트릭스"><div class="gap-corner" role="columnheader"></div>` + GAP_TERMS.map(t => `<div class="gap-colhead" role="columnheader">${esc(t)}</div>`).join("");
+  CATS.forEach(c => {
+    h += `<div class="gap-rowhead" role="rowheader">${esc(c)}</div>`;
+    GAP_TERMS.forEach(t => {
+      const n = (g[c] && g[c][t]) || 0;
+      const isNiche = n <= 2; if (isNiche) niche++;
+      h += `<button type="button" class="gap-cell ${isNiche ? "niche" : (n ? "some" : "")}" data-gapcat="${esc(c)}" data-gafterm="${esc(t)}" aria-label="${esc(c)} × ${esc(t)} ${n}건, 제품 DB로 확인" title="${esc(c)} × ${esc(t)} — ${n}건">${n}</button>`;
+    });
+  });
+  h += `</div>`;
+  box.innerHTML = h;
+  const gc = $("#gapCount"); if (gc) gc.textContent = `전체 ${CATS.length * GAP_TERMS.length}개 조합 중 틈새 ${niche}개 (0~2건)`;
+}
+
+/* 4) IP 콜라보 궁합 랭킹 */
+const IP_KEYWORD = "IP·캐릭터·엔터 콜라보";
+function ipCollabStats() {
+  const list = DATA.filter(p => p.keywords.indexOf(IP_KEYWORD) >= 0);
+  const cats = CATS.map(c => ({ c: c, n: list.filter(p => p.category === c).length }));
+  const bc = new Map(); list.forEach(p => bc.set(p.brand, (bc.get(p.brand) || 0) + 1));
+  const brands = Array.from(bc.entries()).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ko")).slice(0, 5);
+  const monthly = Array.from({ length: 12 }, (_, i) => list.filter(p => p.month === i + 1).length);
+  const prices = list.map(p => priceNum(p.price)).filter(n => n !== null);
+  const peakMonth = monthly.indexOf(Math.max(...monthly)) + 1;
+  return { total: list.length, cats: cats, brands: brands, monthly: monthly, brandCount: bc.size, median: median(prices), peakMonth: peakMonth };
+}
+function renderIpRank() {
+  const box = $("#ipCard"); if (!box) return;
+  const s = ipCollabStats();
+  const th = chartTheme();
+  const maxBrand = s.brands.length ? s.brands[0][1] : 1;
+  const maxM = Math.max(1, ...s.monthly);
+  const peakN = Math.max(...s.monthly);
+  box.innerHTML = `
+    <div class="ip-kpis">
+      <div class="ip-kpi"><div class="k">IP 콜라보 제품</div><div class="v">${fmt(s.total)}<small>건</small></div></div>
+      <div class="ip-kpi"><div class="k">참여 브랜드</div><div class="v">${fmt(s.brandCount)}<small>개</small></div></div>
+      <div class="ip-kpi"><div class="k">피크 월</div><div class="v">${s.peakMonth}<small>월 · ${fmt(peakN)}건</small></div></div>
+      <div class="ip-kpi"><div class="k">중앙값 가격</div><div class="v">${s.median === null ? "-" : fmt(s.median) + "<small>원</small>"}</div></div>
+    </div>
+    <div class="ip-cols">
+      <div class="ip-col"><h4>카테고리 비중</h4>${s.cats.map(x => `<div class="ip-bar-row"><span class="ip-bar-name">${esc(x.c)}</span><span class="ip-bar-track"><span class="ip-bar-fill" style="width:${(x.n / (s.total || 1) * 100).toFixed(1)}%;background:${th.cat[x.c]}"></span></span><span class="ip-bar-n">${fmt(x.n)} · ${(x.n / (s.total || 1) * 100).toFixed(1)}%</span></div>`).join("")}</div>
+      <div class="ip-col"><h4>최다 브랜드 TOP 5</h4>${s.brands.map(([b, n], i) => `<div class="ip-bar-row"><span class="ip-bar-name">${esc(b)}</span><span class="ip-bar-track"><span class="ip-bar-fill" style="width:${(n / maxBrand * 100).toFixed(1)}%;background:${th.rot[i % th.rot.length]}"></span></span><span class="ip-bar-n">${fmt(n)}건</span></div>`).join("")}</div>
+      <div class="ip-col"><h4>월별 추이</h4><div class="ip-months">${s.monthly.map((n, i) => `<div class="ip-m" title="${i + 1}월 ${n}건"><i style="height:${Math.round(n / maxM * 52)}px;background:${th.cmpA}"></i><span>${i + 1}</span></div>`).join("")}</div><p class="ip-note">${s.peakMonth}월 ${fmt(peakN)}건으로 최다 — 연말 IP 총공세</p></div>
+    </div>`;
+}
+
+/* 5) 차트 PNG 저장 (SVG → Canvas + TASTE ON 워터마크) */
+const PNG_HOSTS = { trend:"#trendChart", kwbars:"#kwBars", donut:"#donut", brandrank:"#brandRank", pricedist:"#priceDist", compare:"#cmpChart" };
+function saveChartPNG(key) {
+  const host = $(PNG_HOSTS[key] || "");
+  const svg = host && host.querySelector ? host.querySelector("svg") : null;
+  if (!svg) { toast("저장할 차트가 없습니다"); return false; }
+  try {
+    const vb = String(svg.getAttribute("viewBox") || "0 0 720 400").split(/[\s,]+/).map(Number);
+    const w = Math.max(240, Math.round(vb[2] || 720)), h = Math.max(160, Math.round(vb[3] || 400));
+    const clone = svg.cloneNode(true);
+    const srcEls = svg.querySelectorAll ? Array.from(svg.querySelectorAll("*")) : [];
+    const dstEls = clone.querySelectorAll ? Array.from(clone.querySelectorAll("*")) : [];
+    const PROPS = ["fill", "stroke", "stroke-width", "stroke-dasharray", "stroke-linecap", "stroke-linejoin", "font-family", "font-size", "font-weight", "font-style", "text-anchor", "opacity"];
+    for (let i = 0; i < srcEls.length && i < dstEls.length; i++) {
+      let st = null;
+      try { st = typeof getComputedStyle === "function" ? getComputedStyle(srcEls[i]) : null; } catch (err) { st = null; }
+      if (!st) continue;
+      let css = "";
+      for (let j = 0; j < PROPS.length; j++) { const p = PROPS[j]; const v = st.getPropertyValue ? st.getPropertyValue(p) : st[p]; if (v) css += p + ":" + v + ";"; }
+      if (css) dstEls[i].setAttribute("style", css);
+    }
+    clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    clone.setAttribute("width", String(w)); clone.setAttribute("height", String(h));
+    const txt = new XMLSerializer().serializeToString(clone);
+    const img = new Image();
+    const scale = 2, bar = 26;
+    img.onload = () => {
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = w * scale; canvas.height = (h + bar) * scale;
+        const ctx = canvas.getContext("2d");
+        ctx.scale(scale, scale);
+        ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, w, h + bar);
+        ctx.drawImage(img, 0, 0, w, h);
+        ctx.fillStyle = "#171A20"; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+        ctx.font = "600 11px Pretendard, 'Apple SD Gothic Neo', sans-serif";
+        ctx.globalAlpha = 0.55;
+        ctx.fillText("TASTE ON · @tasteon.kr", w - 10, h + bar / 2 + 1);
+        ctx.globalAlpha = 1;
+        const url = canvas.toDataURL("image/png");
+        const a = document.createElement("a");
+        a.href = url; a.download = `tasteon-chart-${key}.png`;
+        if (document.body && document.body.appendChild) document.body.appendChild(a);
+        if (a.click) a.click();
+        if (document.body && document.body.removeChild) document.body.removeChild(a);
+        toast("차트 PNG를 저장했습니다 · TASTE ON 워터마크 포함");
+      } catch (err) { toast("PNG 저장에 실패했습니다"); }
+    };
+    img.onerror = () => toast("PNG 저장에 실패했습니다");
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(txt);
+    return true;
+  } catch (err) { toast("PNG 저장에 실패했습니다"); return false; }
+}
+
+/* 6) 시즌 D-Day + 작년 히트 공식 */
+const SEASON_EVENTS = [
+  { name:"2027 설날", date:"2027-02-06", month:2 },
+  { name:"발렌타인데이", date:"2027-02-14", month:2 },
+  { name:"화이트데이", date:"2027-03-14", month:3 },
+  { name:"어린이날", date:"2027-05-05", month:5 },
+  { name:"여름 빙수 시즌", date:"2027-06-01", month:6 },
+  { name:"추석", date:"2027-09-15", month:9 },
+  { name:"크리스마스", date:"2027-12-25", month:12 }
+];
+const HIT_EXCLUDE = ["편의점 간편식·도시락", "카페·베이커리 신메뉴"];
+function ddayLabel(dateStr) {
+  const p = String(dateStr).split("-").map(Number);
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const target = new Date(p[0], p[1] - 1, p[2]);
+  const days = Math.round((target - today) / 86400000);
+  if (days > 0) return { days: days, text: "D-" + days };
+  if (days === 0) return { days: 0, text: "D-DAY" };
+  return { days: days, text: "D+" + Math.abs(days) };
+}
+function monthHitFormula(m) {
+  const list = DATA.filter(p => p.month === m);
+  const kc = kwCounts(list);
+  const top = KW.filter(k => HIT_EXCLUDE.indexOf(k) < 0).sort((a, b) => kc[b] - kc[a] || a.localeCompare(b, "ko")).slice(0, 2).map(k => ({ short: KW_META[KW_INDEX[k]].short, n: kc[k] }));
+  const prices = list.map(p => priceNum(p.price)).filter(n => n !== null);
+  return { count: list.length, top: top, median: median(prices) };
+}
+function renderSeasonDday() {
+  const box = $("#sdGrid"); if (!box) return;
+  box.innerHTML = SEASON_EVENTS.map(ev => {
+    const d = ddayLabel(ev.date), f = monthHitFormula(ev.month);
+    const hits = f.top.map((k, i) => `${i + 1}위 ${esc(k.short)} ${fmt(k.n)}`).join(" · ");
+    return `<button type="button" class="sd-card" data-sdmonth="${ev.month}" aria-label="${esc(ev.name)} ${d.text}, 2026년 ${ev.month}월 제품 보기">
+      <span class="sd-dday${d.days >= 0 && d.days <= 7 ? " soon" : ""}">${d.text}</span>
+      <span class="sd-name">${esc(ev.name)}</span>
+      <span class="sd-date">${ev.date.replace(/-/g, ".")}</span>
+      <span class="sd-hits"><b>2026년 ${ev.month}월 히트 키워드</b>${hits}<br>중앙값 ${f.median === null ? "-" : fmt(f.median) + "원"} · ${fmt(f.count)}건</span>
+    </button>`;
+  }).join("");
+}
+
+/* 7) 유사 신제품 중복 검사기 */
+const DUPE_EXAMPLES = ["우베", "초당옥수수", "소금빵", "두쫀쿠", "버터떡"];
+function dupeStats(term) {
+  const q = String(term || "").trim().toLowerCase();
+  if (!q) return null;
+  const tokens = q.split(/\s+/).filter(Boolean);
+  const list = DATA.filter(p => { for (let i = 0; i < tokens.length; i++) { if (p._hay.indexOf(tokens[i]) < 0) return false; } return true; });
+  const prices = list.map(p => priceNum(p.price)).filter(n => n !== null);
+  const cc = new Map(); list.forEach(p => cc.set(p.category, (cc.get(p.category) || 0) + 1));
+  const topCat = Array.from(cc.entries()).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ko"))[0] || null;
+  const bc = new Map(); list.forEach(p => bc.set(p.brand, (bc.get(p.brand) || 0) + 1));
+  const topBrands = Array.from(bc.entries()).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ko")).slice(0, 3);
+  const months = new Set(list.map(p => p.month));
+  return { q: q, list: list, n: list.length, priced: prices.length, median: median(prices), topCat: topCat, topBrands: topBrands, months: months.size };
+}
+function renderDupeResult(term) {
+  const box = $("#dupeResult"); if (!box) return null;
+  const s = dupeStats(term);
+  if (!s) { box.innerHTML = `<p class="dupe-hint">키워드나 제품명을 입력하고 검사(또는 Enter)를 누르면 바로 진단합니다.</p>`; return null; }
+  if (!s.n) {
+    box.innerHTML = `<p class="dupe-hint">2026년 수록 3,065건에서 “${esc(s.q)}” 유사 제품이 없습니다 — 신규 진입 여지가 있는 키워드입니다.</p>`;
+    return s;
+  }
+  const verdict = s.n >= 20 ? "경쟁 치열" : (s.n >= 5 ? "경쟁 보통" : "틈새 가능");
+  box.innerHTML = `<div class="dupe-grid">
+      <div class="dupe-stat"><div class="k">2026 유사 제품</div><div class="v">${fmt(s.n)}<small>건</small></div></div>
+      <div class="dupe-stat"><div class="k">중앙값 가격</div><div class="v">${s.median === null ? "-" : fmt(s.median) + "<small>원</small>"}</div></div>
+      <div class="dupe-stat"><div class="k">최다 채널</div><div class="v">${s.topCat ? esc(s.topCat[0]) + " <small>" + fmt(s.topCat[1]) + "건</small>" : "-"}</div></div>
+      <div class="dupe-stat"><div class="k">대표 브랜드 TOP 3</div><div class="v">${s.topBrands.map(x => esc(x[0]) + " <small>" + fmt(x[1]) + "</small>").join(" · ") || "-"}</div></div>
+      <div class="dupe-stat"><div class="k">진단</div><div class="v">${verdict}</div></div>
+      <div class="dupe-stat"><div class="k">등장 월</div><div class="v">${s.months}<small>개월</small></div></div>
+    </div>
+    <div class="dupe-actions"><button type="button" class="btn btn-dark" data-dupejump="${esc(s.q)}">제품 DB에서 “${esc(s.q)}” 보기 →</button></div>`;
+  return s;
+}
+function renderDupeChips() {
+  const box = $("#dupeChips"); if (!box) return;
+  box.innerHTML = `<span class="lbl">예시</span>` + DUPE_EXAMPLES.map(x => `<button type="button" class="dupe-chip" data-dupe="${esc(x)}">${esc(x)}</button>`).join("");
+}
+
+/* 8) 브랜드 월간 랭킹 변동 (11월 → 12월) */
+function monthBrandRanks(m) {
+  const c = new Map();
+  DATA.forEach(p => { if (p.month === m) c.set(p.brand, (c.get(p.brand) || 0) + 1); });
+  const arr = Array.from(c.entries()).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ko"));
+  const r = new Map(); arr.forEach(([b], i) => r.set(b, i + 1));
+  return r;
+}
+const RANK_DEC = monthBrandRanks(12);
+const RANK_NOV = monthBrandRanks(11);
+function rankDelta(brand) {
+  const d = RANK_DEC.get(brand), n = RANK_NOV.get(brand);
+  if (d === undefined) return null;
+  if (n === undefined) return { text: "NEW", dir: "new" };
+  const diff = n - d;
+  if (diff === 0) return { text: "–", dir: "flat" };
+  return diff > 0 ? { text: "▲+" + diff, dir: "up" } : { text: "▼" + diff, dir: "down" };
 }
 
 /* ---------------- MD 프리셋 ---------------- */
@@ -4969,6 +5581,7 @@ function renderActiveChips() {
   if (state.preset) parts.push(`<button type="button" class="ac-chip" data-remove="preset">프리셋 ${esc(PRESET_LABEL[state.preset])} <span class="x">×</span></button>`);
   if (state.noAlcohol) parts.push(`<button type="button" class="ac-chip" data-remove="noAlcohol">주류 19+ 제외 <span class="x">×</span></button>`);
   if (state.month) parts.push(`<button type="button" class="ac-chip" data-remove="month">${state.month}월 <span class="x">×</span></button>`);
+  if (state.season) { const sm = SEASON_META.filter(s => s.id === state.season)[0]; if (sm) parts.push(`<button type="button" class="ac-chip" data-remove="season">${sm.label}(${sm.note}) <span class="x">×</span></button>`); }
   state.keywords.forEach(k => parts.push(`<button type="button" class="ac-chip" data-remove="keyword" data-val="${esc(k)}">${esc(k)} <span class="x">×</span></button>`));
   if (state.category) parts.push(`<button type="button" class="ac-chip" data-remove="category">${esc(state.category)} <span class="x">×</span></button>`);
   if (state.brand) parts.push(`<button type="button" class="ac-chip" data-remove="brand">${esc(state.brand)} <span class="x">×</span></button>`);
@@ -4985,6 +5598,7 @@ function filtered() {
   const kws = state.keywords;
   const base = DATA.filter(p => {
     if (state.month && p.month !== state.month) return false;
+    if (state.season && SEASON_MONTHS[state.season] && SEASON_MONTHS[state.season].indexOf(p.month) < 0) return false;
     if (state.preset && !matchPreset(p, state.preset)) return false;
     if (state.noAlcohol && p.age19) return false;
     if (kws.length) { for (let i = 0; i < kws.length; i++) { if (p.keywords.indexOf(kws[i]) < 0) return false; } }
@@ -4997,7 +5611,7 @@ function filtered() {
   if (tokens.length && base.length === 0 && FUSE) {
     try {
       const ids = new Set(FUSE.search(q).slice(0, 120).map(r => r.item.id));
-      return DATA.filter(p => ids.has(p.id) && (!state.month || p.month === state.month) && (!state.preset || matchPreset(p, state.preset)) && (!state.noAlcohol || !p.age19) && (!state.category || p.category === state.category) && (!state.brand || p.brand === state.brand) && (!state.price || priceBucket(p.price) === state.price) && (!state.keywords.length || state.keywords.every(k => p.keywords.indexOf(k) >= 0)));
+      return DATA.filter(p => ids.has(p.id) && (!state.month || p.month === state.month) && (!state.season || !SEASON_MONTHS[state.season] || SEASON_MONTHS[state.season].indexOf(p.month) >= 0) && (!state.preset || matchPreset(p, state.preset)) && (!state.noAlcohol || !p.age19) && (!state.category || p.category === state.category) && (!state.brand || p.brand === state.brand) && (!state.price || priceBucket(p.price) === state.price) && (!state.keywords.length || state.keywords.every(k => p.keywords.indexOf(k) >= 0)));
     } catch (err) { return base; }
   }
   return base;
@@ -5015,12 +5629,13 @@ function sortList(list) {
   return arr;
 }
 function isFiltered() {
-  return !!(state.month || state.keywords.length || state.category || state.brand || state.price || state.q.trim() || state.preset || state.noAlcohol);
+  return !!(state.month || state.season || state.keywords.length || state.category || state.brand || state.price || state.q.trim() || state.preset || state.noAlcohol);
 }
 function condParts() {
   const parts = [];
   if (state.preset) parts.push("프리셋 " + PRESET_LABEL[state.preset]);
   parts.push(state.month ? `${state.month}월` : "전체 1~12월");
+  if (state.season) { const sm = SEASON_META.filter(s => s.id === state.season)[0]; if (sm) parts.push(`계절 ${sm.label}(${sm.note})`); }
   parts.push(state.keywords.length ? state.keywords.join(" + ") : "전체 키워드");
   parts.push(state.category ? state.category : "전체 카테고리");
   parts.push(state.brand ? state.brand : "전체 브랜드");
@@ -5294,7 +5909,7 @@ function renderMonthlyReport() {
   const topB = Array.from(bc.entries()).sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0], "ko")).slice(0, 8);
   const maxB = topB.length ? topB[0][1] : 1;
   const mBrands = $("#monthlyBrands");
-  if (mBrands) mBrands.innerHTML = topB.map(([b, n]) => `<div class="mini-bar-row"><span class="mini-bar-name">${esc(b)}</span><span class="mini-bar-track"><span class="mini-bar-fill" style="width:${(n/maxB*100).toFixed(1)}%"></span></span><span class="mini-bar-n">${fmt(n)} <em>· ${(n/list.length*100).toFixed(1)}%</em></span></div>`).join("");
+  if (mBrands) mBrands.innerHTML = topB.map(([b, n]) => { const dl = rankDelta(b); return `<div class="mini-bar-row"><span class="mini-bar-name">${esc(b)}</span><span class="mini-bar-track"><span class="mini-bar-fill" style="width:${(n/maxB*100).toFixed(1)}%"></span></span><span class="mini-bar-n">${fmt(n)} <em>· ${(n/list.length*100).toFixed(1)}%</em>${dl ? `<span class="rk-badge ${dl.dir}">${esc(dl.text)}</span>` : ""}</span></div>`; }).join("");
 
   const kc = kwCounts(list);
   const topK = KW.slice().sort((a,b) => kc[b]-kc[a] || a.localeCompare(b, "ko"));
@@ -5373,6 +5988,7 @@ function serializeHash() {
   if (state.brand) parts.push("b=" + encodeURIComponent(state.brand));
   if (state.price) parts.push("p=" + encodeURIComponent(state.price));
   if (state.q.trim()) parts.push("q=" + encodeURIComponent(state.q.trim()));
+  if (state.season) parts.push("se=" + encodeURIComponent(state.season));
   if (state.preset) parts.push("pre=" + encodeURIComponent(state.preset));
   if (state.noAlcohol) parts.push("na=1");
   if (state.view !== "card") parts.push("v=" + encodeURIComponent(state.view));
@@ -5391,7 +6007,7 @@ function parseHash(hash) {
     const legacy = { explore:"db", charts:"charts", timeline:"overview", lifespan:"charts", compare:"charts", report:"report", scraps:"scraps", overview:"overview" };
     return legacy[h] ? { tab: legacy[h] } : null;
   }
-  const out = { tab:"overview", repTab:"annual", month:null, keywords:[], category:null, brand:"", price:null, q:"", preset:null, noAlcohol:false, view:"card", sort:"date_asc", cmpA:null, cmpB:null };
+  const out = { tab:"overview", repTab:"annual", month:null, keywords:[], category:null, brand:"", price:null, q:"", season:null, preset:null, noAlcohol:false, view:"card", sort:"date_asc", cmpA:null, cmpB:null };
   h.split("&").forEach(pair => {
     const eq = pair.indexOf("=");
     if (eq < 0) return;
@@ -5406,6 +6022,7 @@ function parseHash(hash) {
     else if (k === "b") { if (BRAND_COUNTS.has(v)) out.brand = v; }
     else if (k === "p") { if (PRICE_BUCKETS.indexOf(v) >= 0) out.price = v; }
     else if (k === "q") out.q = v;
+    else if (k === "se") { if (SEASON_MONTHS[v]) out.season = v; }
     else if (k === "pre") { if (PRESET_IDS.indexOf(v) >= 0) out.preset = v; }
     else if (k === "na") out.noAlcohol = v === "1";
     else if (k === "v") out.view = v === "table" ? "table" : "card";
@@ -5427,6 +6044,7 @@ function applyHash(hash) {
   if ("brand" in h) state.brand = h.brand;
   if ("price" in h) state.price = h.price;
   if ("q" in h) state.q = h.q;
+  if ("season" in h) state.season = h.season;
   if ("preset" in h) state.preset = h.preset;
   if ("noAlcohol" in h) state.noAlcohol = h.noAlcohol;
   if ("view" in h) state.view = h.view;
@@ -5456,6 +6074,8 @@ function syncHash() {
 function renderAll() {
   const inp = $("#searchInput");
   if (inp && inp.value !== state.q) inp.value = state.q;
+  const hinp = $("#heroSearchInput");
+  if (hinp && hinp.value !== state.q) hinp.value = state.q;
   updateMonthTabs();
   renderMonthNote();
   renderTrend();
@@ -5470,6 +6090,9 @@ function renderAll() {
   syncHash();
 }
 function setState(patch, opts) {
+  if (!("season" in patch) && ("month" in patch || "keywords" in patch || "category" in patch || "brand" in patch || "price" in patch || "preset" in patch || "q" in patch)) {
+    patch = Object.assign({}, patch, { season: null });
+  }
   if (!("preset" in patch) && state.preset && ("month" in patch || "keywords" in patch || "category" in patch || "brand" in patch || "price" in patch || "q" in patch)) {
     patch = Object.assign({}, patch, { preset: null });
   }
@@ -5488,8 +6111,9 @@ function setState(patch, opts) {
 }
 function resetFilters(opts) {
   state.month = null; state.keywords = []; state.category = null; state.brand = ""; state.price = null; state.q = "";
-  state.preset = null; state.noAlcohol = false; state.limit = PAGE;
+  state.season = null; state.preset = null; state.noAlcohol = false; state.limit = PAGE;
   const inp = $("#searchInput"); if (inp) inp.value = "";
+  const hinp = $("#heroSearchInput"); if (hinp) hinp.value = "";
   renderAll();
   if (opts && opts.scroll) scrollTop(true);
 }
@@ -5897,6 +6521,13 @@ function bind() {
   $("#trendLegend").addEventListener("click", trendClick);
   bindTrendTip();
 
+  // 차트 테마 스위처 (분석 탭 상단 · 클릭 즉시 전체 차트 리렌더)
+  const ctBox = $("#chartThemeSwitch");
+  if (ctBox) ctBox.addEventListener("click", e => {
+    const b = e.target && e.target.closest ? e.target.closest("[data-ctheme]") : null; if (!b) return;
+    setChartTheme(b.dataset.ctheme);
+  });
+
   // heatmap
   $("#heatmap").addEventListener("click", e => {
     const cell = e.target && e.target.closest ? e.target.closest("[data-hm]") : null;
@@ -6019,6 +6650,7 @@ function bind() {
       if (f === "preset") clearPresetFilters();
       else if (f === "noAlcohol") setState({noAlcohol:false});
       else if (f === "month") setState({month:null});
+      else if (f === "season") setState({season:null});
       else if (f === "keyword") setState({keywords: state.keywords.filter(k => k !== c.dataset.val)});
       else if (f === "category") setState({category:null});
       else if (f === "brand") setState({brand:""});
@@ -6113,6 +6745,67 @@ function bind() {
       } catch (err) {}
     });
   }
+  // ---------- v7: 실무 킬러 기능 이벤트 ----------
+  // (1) 개요 통합 검색
+  const hsForm = $("#heroSearchForm");
+  if (hsForm && hsForm.addEventListener) hsForm.addEventListener("submit", e => {
+    if (e && e.preventDefault) e.preventDefault();
+    const hi = $("#heroSearchInput");
+    applyHeroSearch(hi ? hi.value : "", false);
+  });
+  let heroTimer = null;
+  const heroInput = $("#heroSearchInput");
+  if (heroInput && heroInput.addEventListener) heroInput.addEventListener("input", e => {
+    const v = e && e.target ? e.target.value : heroInput.value;
+    if (heroTimer) clearTimeout(heroTimer);
+    heroTimer = setTimeout(() => { if (String(v || "").trim().length >= 2) applyHeroSearch(v, true); }, 650);
+  });
+  const hsChips = $("#heroSearchChips");
+  if (hsChips && hsChips.addEventListener) hsChips.addEventListener("click", e => {
+    const b = e.target && e.target.closest ? e.target.closest("[data-heroq]") : null; if (!b) return;
+    applyHeroSearch(b.dataset.heroq, false);
+  });
+  // (2) 사계절 레이더 칩 → 계절 + 검색 필터로 DB 이동
+  const szBox = $("#seasonCards");
+  if (szBox && szBox.addEventListener) szBox.addEventListener("click", e => {
+    const b = e.target && e.target.closest ? e.target.closest("[data-season]") : null; if (!b) return;
+    setState({ q: b.dataset.ing, season: b.dataset.season, month:null, keywords:[], category:null, brand:"", price:null, preset:null }, { tab:"db" });
+  });
+  // (3) 빈자리 매트릭스 칸 → 카테고리 + 식재료 검색으로 DB 이동
+  const gapBox = $("#gapMatrix");
+  if (gapBox && gapBox.addEventListener) gapBox.addEventListener("click", e => {
+    const b = e.target && e.target.closest ? e.target.closest("[data-gapcat]") : null; if (!b) return;
+    setState({ q: b.dataset.gafterm, category: b.dataset.gapcat, season:null, month:null, keywords:[], brand:"", price:null, preset:null }, { tab:"db" });
+  });
+  // (6) 시즌 D-Day 카드 → 해당 월 제품 보기
+  const sdBox = $("#sdGrid");
+  if (sdBox && sdBox.addEventListener) sdBox.addEventListener("click", e => {
+    const b = e.target && e.target.closest ? e.target.closest("[data-sdmonth]") : null; if (!b) return;
+    setState({ month: Number(b.dataset.sdmonth), keywords:[], category:null, brand:"", price:null, q:"", preset:null, season:null }, { tab:"db" });
+  });
+  // (5) 차트 PNG 저장 버튼 (위임)
+  if (document && document.addEventListener) document.addEventListener("click", e => {
+    const b = e.target && e.target.closest ? e.target.closest("[data-png]") : null; if (!b) return;
+    saveChartPNG(b.dataset.png);
+  });
+  // (7) 유사 신제품 중복 검사기
+  const dupeBtn = $("#dupeBtn");
+  if (dupeBtn && dupeBtn.addEventListener) dupeBtn.addEventListener("click", () => { const inp = $("#dupeInput"); renderDupeResult(inp ? inp.value : ""); });
+  const dupeInput = $("#dupeInput");
+  if (dupeInput && dupeInput.addEventListener) dupeInput.addEventListener("keydown", e => {
+    if (e && e.key === "Enter") { if (e.preventDefault) e.preventDefault(); renderDupeResult(dupeInput.value); }
+  });
+  const dupeChips = $("#dupeChips");
+  if (dupeChips && dupeChips.addEventListener) dupeChips.addEventListener("click", e => {
+    const b = e.target && e.target.closest ? e.target.closest("[data-dupe]") : null; if (!b) return;
+    const inp = $("#dupeInput"); if (inp) inp.value = b.dataset.dupe;
+    renderDupeResult(b.dataset.dupe);
+  });
+  const dupeRes = $("#dupeResult");
+  if (dupeRes && dupeRes.addEventListener) dupeRes.addEventListener("click", e => {
+    const b = e.target && e.target.closest ? e.target.closest("[data-dupejump]") : null; if (!b) return;
+    setState({ q: b.dataset.dupejump, month:null, keywords:[], category:null, brand:"", price:null, preset:null, season:null }, { tab:"db" });
+  });
   bindAuth();
 }
 
@@ -6148,6 +6841,15 @@ function bindShortcuts() {
   }, false);
 }
 
+CHART_THEME = chartThemeRead();
+chartThemeBody();
+renderChartThemeSwitch();
+renderHeroSearchChips();
+renderSeasonRadar();
+renderGapMatrix();
+renderIpRank();
+renderSeasonDday();
+renderDupeChips();
 renderKPI();
 renderMonthTabs();
 renderTrendCards();
