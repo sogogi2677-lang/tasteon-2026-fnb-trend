@@ -764,7 +764,7 @@
    · 제품 DB 로그인 회원: POST rpc/search_products_v2 (요청당 최대 50건 · 서버 검색/필터/정렬)
    · 브랜드 비교: rpc/get_brand_stats · 중복 검사: rpc/get_term_stats · Lab: 관리자 JWT 전용 테이블 */
 const REALTIME_LOCAL = {"updated_at":"2026-12-28T04:02:25.410050+00:00","top_news_keywords":[{"keyword":"두쫀쿠","count":3},{"keyword":"버터떡","count":3},{"keyword":"딸기","count":2},{"keyword":"제로","count":1},{"keyword":"아이스크림","count":1},{"keyword":"커피","count":1},{"keyword":"투썸","count":1},{"keyword":"라면","count":1},{"keyword":"프로틴","count":1},{"keyword":"배스킨라빈스","count":1},{"keyword":"버거킹","count":1},{"keyword":"세븐일레븐","count":1},{"keyword":"빙수","count":1},{"keyword":"요거트","count":1}],"news_articles_count":34,"google_trends_kr_count":10};
-const DATA_META = {"builtAt":"2026-12-28T17:06:09+09:00","tz":"Asia/Seoul","updatedLabel":"2026.12.28 15:52 KST","scopeLine":"수록 제품 4,533건 (2026년 집중 · 이전 출시품 일부 포함)","trendsUpdatedLabel":"2026.12.28 13:02 KST","trendsShort":"2026.12.28 13:02 KST 갱신","trendsWindow":"최근 7일","trendsArticles":34,"trendsKeywords":14,"products":4533};
+const DATA_META = {"builtAt":"2026-12-28T17:11:45+09:00","tz":"Asia/Seoul","updatedLabel":"2026.12.28 15:52 KST","scopeLine":"수록 제품 4,533건 (2026년 집중 · 이전 출시품 일부 포함)","trendsUpdatedLabel":"2026.12.28 13:02 KST","trendsShort":"2026.12.28 13:02 KST 갱신","trendsWindow":"최근 7일","trendsArticles":34,"trendsKeywords":14,"products":4533};
 let STATS = null;
 let STATS_ERR = "";
 let PREVIEW = [];
@@ -2070,7 +2070,10 @@ function renderGrid() {
       if (loading) { if (body) body.innerHTML = `<tr><td colspan="10" style="padding:26px;text-align:center;color:var(--sub)">서버에서 불러오는 중…</td></tr>`; }
       else if (gate) { if (body) body.innerHTML = `<tr><td colspan="10" style="padding:26px;text-align:center;color:var(--sub)">로그인하면 4,533건 전체를 표로 검색·정렬할 수 있어요. <button type="button" class="btn btn-accent" data-authopen="1">1초 로그인</button></td></tr>`; }
       else if (auth && DB_ERR) { if (body) body.innerHTML = `<tr><td colspan="10" style="padding:26px;text-align:center;color:var(--sub)">${esc(DB_ERR)}</td></tr>`; }
-      else renderTable(list);
+      else {
+        renderTable(list);
+        if (!auth && body && list.length) body.innerHTML += `<tr><td colspan="10" style="padding:18px;text-align:center;color:var(--sub)">로그인하면 4,533건 전체를 표로 검색·정렬·CSV로 내려받을 수 있어요. <button type="button" class="btn btn-accent" data-authopen="1">1초 로그인하고 전체 보기 →</button></td></tr>`;
+      }
     }
   }
   const rc = $("#resultCount");
@@ -4130,6 +4133,8 @@ async function boot() {
 
   handleAuthCallback();
   if (isAuthed()) { try { await fetchAuthUser(); } catch (err) {} }
+  const hashHasView = typeof location !== "undefined" && /[#&]v=/.test(location.hash || "");
+  if (!isAuthed() && !hashHasView && state.view === "table") state.view = "card";
   const res = await Promise.all([loadStats(), loadPreview(), fetchRealtimeTrends()]);
   REALTIME = res[2] || { top_news_keywords: [], news_articles_count: 0 };
   if (res[0] && STATS) { initStatsDerived(); renderStatsUI(); }
