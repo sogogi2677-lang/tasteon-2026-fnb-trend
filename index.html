@@ -842,7 +842,7 @@
    · 제품 DB 로그인 회원: POST rpc/search_products_v2 (요청당 최대 50건 · 서버 검색/필터/정렬)
    · 브랜드 비교: rpc/get_brand_stats · 중복 검사: rpc/get_term_stats · Lab: 관리자 JWT 전용 테이블 */
 const REALTIME_LOCAL = {"updated_at":"2026-12-28T10:27:12+00:00","top_news_keywords":[{"keyword":"커피","count":16},{"keyword":"품절","count":10},{"keyword":"CU","count":8},{"keyword":"빵","count":8},{"keyword":"GS25","count":7},{"keyword":"대란","count":7},{"keyword":"딸기","count":7},{"keyword":"버터","count":7},{"keyword":"라면","count":6},{"keyword":"세븐일레븐","count":6},{"keyword":"케이크","count":5}],"news_articles_count":264,"google_trends_kr_count":10};
-const DATA_META = {"builtAt":"2026-12-28T19:54:37+09:00","tz":"Asia/Seoul","updatedLabel":"2026.12.28 15:52 KST","scopeLine":"수록 제품 4,533건 (2026년 집중 · 이전 출시품 일부 포함)","trendsUpdatedLabel":"2026.12.28 19:27 KST","trendsShort":"2026.12.28 19:27 KST 갱신","trendsWindow":"최근 7일","trendsArticles":264,"trendsKeywords":11,"products":4533};
+const DATA_META = {"builtAt":"2026-12-28T20:25:50+09:00","tz":"Asia/Seoul","updatedLabel":"2026.12.28 15:52 KST","scopeLine":"수록 제품 4,533건 (2026년 집중 · 이전 출시품 일부 포함)","trendsUpdatedLabel":"2026.12.28 19:27 KST","trendsShort":"2026.12.28 19:27 KST 갱신","trendsWindow":"최근 7일","trendsArticles":264,"trendsKeywords":11,"products":4533};
 let STATS = null;
 let STATS_ERR = "";
 let PREVIEW = [];
@@ -1013,14 +1013,30 @@ async function previewFetch() {
   PV_LOADING = true; PV_ERR = "";
   renderGrid();
   const payload = previewPayload();
-  const r = await sbRpc("search_products_preview", payload, false);
+  let r = await sbRpc("search_products_preview", payload, false);
   if (seq !== PV_SEQ) return;
+  const qNow = state.q.trim();
+  const meta = { q: qNow.toLowerCase(), alias: false, fuzzy: false };
+  let used = payload;
+  const totalOf = (x) => (x && x.ok && x.data && typeof x.data === "object") ? Number(x.data.total != null ? x.data.total : x.data.total_count) || 0 : -1;
+  /* v8.4: 비회원도 정확 0건이면 1회 퍼지 폴백 — 단, 연도(2027 등) 쿼리는 제외 */
+  if (totalOf(r) === 0 && payload.p_q && !state.exact && !/(?:19|20)\d{2}/.test(payload.p_q)) {
+    const p2 = Object.assign({}, payload); delete p2.p_q_groups; p2.p_fuzzy = true;
+    const r2 = await sbRpc("search_products_preview", p2, false);
+    if (seq !== PV_SEQ) return;
+    if (totalOf(r2) > 0) { r = r2; used = p2; meta.fuzzy = true; }
+  }
   PV_LOADING = false;
   if (r && r.ok && r.data && typeof r.data === "object" && (Array.isArray(r.data.items) || typeof r.data.total === "number")) {
     PV_ACTIVE = true;
     PV_TOTAL = Number(r.data.total != null ? r.data.total : r.data.total_count) || 0;
     PV_ITEMS = (r.data.items || []).map(mapPreviewRow);
-    if (payload.p_q) anTrackSearch(payload.p_q, PV_TOTAL, "preview");
+    if (qNow && PV_TOTAL > 0 && !state.exact) {
+      const toks = qNow.toLowerCase().split(/\s+/).filter(Boolean);
+      if (PV_ITEMS.length && toks.some(t => PV_ITEMS.every(p => [p.name,p.brand,p.category,p.desc,p.highlight,p.ip,p.price,(p.keywords||[]).join(" ")].join(" ").toLowerCase().indexOf(t) < 0))) meta.alias = true;
+    }
+    LAST_SEARCH_META = meta;
+    if (used.p_q) anTrackSearch(used.p_q, PV_TOTAL, "preview");
     renderGrid();
     return;
   }
@@ -3640,8 +3656,10 @@ function itemTypeOf(p) { return (p && p.item_type) || "신상품"; }
 let LAST_SEARCH_META = { q: "", alias: false, fuzzy: false };
 
 /* ---------- 5) 별칭 사전 오타 검색 ---------- */
+/* v8.4: 메가커피↔메가MGC커피 · 세븐일레븐↔7-ELEVEN · 노슈가↔제로 · 피스타치요↔피스타치오 추가 · 호지차를 말차 그룹에서 분리(오탐 0) */
 const ALIAS_GROUPS = [
-  ["말차", "말챠", "마차", "말차라떼", "matcha", "녹차", "호지차"],
+  ["말차", "말챠", "마차", "말차라떼", "matcha", "녹차"],
+  ["호지차", "호지"],
   ["두쫀쿠", "두쫀", "두바이", "두바이초코", "두바이초콜릿", "두쭌쿠", "두존쿠"],
   ["버터떡", "버터덕", "버터"],
   ["우베", "우배", "우베르", "ube"],
@@ -3651,8 +3669,11 @@ const ALIAS_GROUPS = [
   ["모찌", "찹쌀떡", "찰떡"],
   ["소금빵", "소금뺑"],
   ["딸기", "설향"],
-  ["제로", "zero"],
-  ["프로틴", "단백질"]
+  ["제로", "zero", "노슈가", "노슈거"],
+  ["프로틴", "단백질"],
+  ["메가커피", "메가MGC커피", "메가MGC", "메가엠지씨커피", "메가엠지씨", "megacoffee"],
+  ["세븐일레븐", "세븐", "7-ELEVEN", "7eleven", "7-eleven", "seveneleven"],
+  ["피스타치오", "피스타치요", "피스타치아", "pistachio"]
 ];
 const ALIAS_MAP = {};
 ALIAS_GROUPS.forEach(g => g.forEach(t => { ALIAS_MAP[String(t).toLowerCase()] = g; }));
