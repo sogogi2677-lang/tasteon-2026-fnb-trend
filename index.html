@@ -842,7 +842,7 @@
    · 제품 DB 로그인 회원: POST rpc/search_products_v2 (요청당 최대 50건 · 서버 검색/필터/정렬)
    · 브랜드 비교: rpc/get_brand_stats · 중복 검사: rpc/get_term_stats · Lab: 관리자 JWT 전용 테이블 */
 const REALTIME_LOCAL = {"updated_at":"2026-12-28T10:27:12+00:00","top_news_keywords":[{"keyword":"커피","count":16},{"keyword":"품절","count":10},{"keyword":"CU","count":8},{"keyword":"빵","count":8},{"keyword":"GS25","count":7},{"keyword":"대란","count":7},{"keyword":"딸기","count":7},{"keyword":"버터","count":7},{"keyword":"라면","count":6},{"keyword":"세븐일레븐","count":6},{"keyword":"케이크","count":5}],"news_articles_count":264,"google_trends_kr_count":10};
-const DATA_META = {"builtAt":"2026-12-28T20:25:50+09:00","tz":"Asia/Seoul","updatedLabel":"2026.12.28 15:52 KST","scopeLine":"수록 제품 4,533건 (2026년 집중 · 이전 출시품 일부 포함)","trendsUpdatedLabel":"2026.12.28 19:27 KST","trendsShort":"2026.12.28 19:27 KST 갱신","trendsWindow":"최근 7일","trendsArticles":264,"trendsKeywords":11,"products":4533};
+const DATA_META = {"builtAt":"2026-12-28T20:36:32+09:00","tz":"Asia/Seoul","updatedLabel":"2026.12.28 15:52 KST","scopeLine":"수록 제품 4,533건 (2026년 집중 · 이전 출시품 일부 포함)","trendsUpdatedLabel":"2026.12.28 19:27 KST","trendsShort":"2026.12.28 19:27 KST 갱신","trendsWindow":"최근 7일","trendsArticles":264,"trendsKeywords":11,"products":4533};
 let STATS = null;
 let STATS_ERR = "";
 let PREVIEW = [];
@@ -1033,7 +1033,7 @@ async function previewFetch() {
     PV_ITEMS = (r.data.items || []).map(mapPreviewRow);
     if (qNow && PV_TOTAL > 0 && !state.exact) {
       const toks = qNow.toLowerCase().split(/\s+/).filter(Boolean);
-      if (PV_ITEMS.length && toks.some(t => PV_ITEMS.every(p => [p.name,p.brand,p.category,p.desc,p.highlight,p.ip,p.price,(p.keywords||[]).join(" ")].join(" ").toLowerCase().indexOf(t) < 0))) meta.alias = true;
+      if (PV_ITEMS.length && toks.some(t => PV_ITEMS.every(p => [p.name,p.brand,p.category,p.desc,p.highlight,p.ip,p.price,(p.item_type||""),(p.keywords||[]).join(" ")].join(" ").toLowerCase().indexOf(t) < 0))) meta.alias = true;
     }
     LAST_SEARCH_META = meta;
     if (used.p_q) anTrackSearch(used.p_q, PV_TOTAL, "preview");
@@ -2493,7 +2493,7 @@ async function dbFetch(append) {
   DB_TOTAL = res.total || 0; DB_SUMMARY = res.summary || null; DB_LOADING = false;
   if (q && DB_TOTAL > 0 && !state.exact) {
     const toks = q.toLowerCase().split(/\s+/).filter(Boolean);
-    if (items.length && toks.some(t => items.every(p => [p.name,p.brand,p.category,p.desc,p.highlight,p.ip,p.price,(p.keywords||[]).join(" ")].join(" ").toLowerCase().indexOf(t) < 0))) meta.alias = true;
+    if (items.length && toks.some(t => items.every(p => [p.name,p.brand,p.category,p.desc,p.highlight,p.ip,p.price,(p.item_type||""),(p.keywords||[]).join(" ")].join(" ").toLowerCase().indexOf(t) < 0))) meta.alias = true;
   }
   LAST_SEARCH_META = meta;
   const qq = state.q.trim();
