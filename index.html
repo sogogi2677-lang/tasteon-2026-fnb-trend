@@ -5,15 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#171A20">
-<meta name="description" content="대한민국 F&amp;B 신제품·트렌드 분석 — TASTE ON">
+<meta name="description" content="대한민국 F&amp;B 신상·트렌드 분석 — TASTE ON. 4,533건 수록 제품·346개 브랜드를 월·키워드·브랜드·카테고리·가격대로 실시간 분석합니다.">
+<link rel="canonical" href="https://tasteon-kr.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TASTE ON">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="TASTE ON · 대한민국 F&amp;B 신상·트렌드 분석">
+<meta property="og:description" content="4,533건 · 346개 브랜드 — 대한민국 F&amp;B 신상·트렌드 분석. 월·키워드·브랜드·카테고리·가격대로 펼쳐 보는 F&amp;B 트렌드 대시보드.">
+<meta property="og:url" content="https://tasteon-kr.github.io/">
+<meta property="og:image" content="https://tasteon-kr.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TASTE ON — 대한민국 F&amp;B 신상·트렌드 분석 · 4,533건 · 346개 브랜드">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TASTE ON · 대한민국 F&amp;B 신상·트렌드 분석">
+<meta name="twitter:description" content="4,533건 · 346개 브랜드 — 대한민국 F&amp;B 신상·트렌드 분석">
+<meta name="twitter:image" content="https://tasteon-kr.github.io/og-image.png">
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="TASTE ON">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<title>TASTE ON · 대한민국 F&amp;B 트렌드 분석</title>
+<title>TASTE ON · 대한민국 F&amp;B 신상·트렌드 분석</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -645,44 +661,33 @@
   </div>
 </footer>
 
-<!-- 1초 로그인 모달 -->
+<!-- 1초 로그인 모달 (v8.2 초슬림 — 카카오·Google 1초 로그인 메인 · 이메일은 접이식) -->
 <div class="auth-overlay" id="authOverlay" hidden>
-  <div class="auth-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="auth-modal auth-modal-slim" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
     <button type="button" class="auth-close" id="authCloseBtn" aria-label="닫기">✕</button>
 
     <div class="auth-pane" id="authFormPane">
       <div class="auth-head">
         <h3 id="authTitle">무료로 계속하기</h3>
-        <p class="auth-sub">비밀번호 없이 이메일 링크 한 번으로 모든 기능을 열 수 있어요.</p>
+        <p class="auth-sub">1초 로그인이면 4,533건 전체 검색·필터·CSV가 바로 열려요.</p>
       </div>
       <div class="auth-reason" id="authReason" hidden></div>
-      <form id="authForm" novalidate>
-        <label class="auth-label" for="authEmail">이메일</label>
-        <input class="input auth-input" id="authEmail" type="email" inputmode="email" autocomplete="email" placeholder="name@company.com">
-        <div class="auth-hint">네이버 · 구글 · 회사 메일 모두 가능해요</div>
-
-        <div class="auth-label" id="authRoleLabel">직군</div>
-        <div class="role-chips" id="authRoles" role="group" aria-labelledby="authRoleLabel">
-          <button type="button" class="role-chip" data-role="식품·편의점 MD" aria-pressed="false">식품·편의점 MD</button>
-          <button type="button" class="role-chip" data-role="F&amp;B 마케터" aria-pressed="false">F&amp;B 마케터</button>
-          <button type="button" class="role-chip" data-role="브랜드·제조사" aria-pressed="false">브랜드·제조사</button>
-          <button type="button" class="role-chip" data-role="카페·외식 창업" aria-pressed="false">카페·외식 창업</button>
-          <button type="button" class="role-chip" data-role="기타" aria-pressed="false">기타</button>
-        </div>
-
-        <label class="auth-label" for="authCompany">소속 / 회사명 <span>선택</span></label>
-        <input class="input auth-input" id="authCompany" type="text" autocomplete="organization" placeholder="예: CU, 식품회사, 개인 카페">
-
-        <label class="auth-check"><input type="checkbox" id="authConsent"><span><b>[필수]</b> 개인정보 수집·이용 동의<em>이메일·직군·소속은 로그인과 서비스 운영 목적으로만 사용해요.</em></span></label>
-        <label class="auth-check"><input type="checkbox" id="authMarketing"><span><b>[선택]</b> 주간 F&amp;B 신상 리포트 메일 수신</span></label>
-
-        <div class="auth-error" id="authError" role="alert" hidden></div>
-        <button type="submit" class="btn btn-accent auth-submit" id="authSubmitBtn">이메일로 로그인 링크 받기</button>
-      </form>
-      <div class="auth-or"><span>또는</span></div>
-      <a class="btn auth-kakao" id="authKakaoBtn" href="https://mmvzfjkhjuehblrgpdvw.supabase.co/auth/v1/authorize?provider=kakao&amp;redirect_to=https%3A%2F%2Ftasteon-kr.github.io%2F">카카오로 1초 계속하기</a>
-      <a class="btn auth-google" id="authGoogleBtn" href="https://mmvzfjkhjuehblrgpdvw.supabase.co/auth/v1/authorize?provider=google&amp;redirect_to=https%3A%2F%2Ftasteon-kr.github.io%2F">Google로 1초 계속하기</a>
+      <div class="auth-oauth">
+        <a class="btn auth-kakao" id="authKakaoBtn" href="https://mmvzfjkhjuehblrgpdvw.supabase.co/auth/v1/authorize?provider=kakao&amp;redirect_to=https%3A%2F%2Ftasteon-kr.github.io%2F">카카오로 1초 계속하기</a>
+        <a class="btn auth-google" id="authGoogleBtn" href="https://mmvzfjkhjuehblrgpdvw.supabase.co/auth/v1/authorize?provider=google&amp;redirect_to=https%3A%2F%2Ftasteon-kr.github.io%2F">Google로 1초 계속하기</a>
+      </div>
       <div class="auth-oauth-note">카카오·Google 계정으로 비밀번호·이메일 입력 없이 바로 시작해요</div>
+      <details class="auth-email-fold" id="authEmailFold">
+        <summary class="auth-email-sum">이메일로 로그인</summary>
+        <form id="authForm" novalidate>
+          <label class="auth-label" for="authEmail">이메일</label>
+          <input class="input auth-input" id="authEmail" type="email" inputmode="email" autocomplete="email" placeholder="name@company.com">
+          <div class="auth-hint">네이버 · 구글 · 회사 메일 모두 가능해요</div>
+          <label class="auth-check"><input type="checkbox" id="authConsent"><span><b>[필수]</b> 개인정보 수집·이용 동의<em>이메일은 로그인과 서비스 운영 목적으로만 사용해요.</em></span></label>
+          <div class="auth-error" id="authError" role="alert" hidden></div>
+          <button type="submit" class="btn btn-accent auth-submit" id="authSubmitBtn">이메일로 로그인 링크 받기</button>
+        </form>
+      </details>
     </div>
 
     <div class="auth-pane" id="authDonePane" hidden>
@@ -693,6 +698,32 @@
       <button type="button" class="btn btn-dark auth-submit" id="authDoneClose">닫기</button>
       <button type="button" class="auth-link" id="authRetryBtn">다른 이메일로 다시 보내기</button>
     </div>
+  </div>
+</div>
+
+<!-- v8.2 10초 온보딩 모달 (첫 로그인 후 1회 · 직군 5칩 · 소속(선택) · [선택] 주간 메일 수신) -->
+<div class="auth-overlay onboard-overlay" id="onboardOverlay" hidden>
+  <div class="auth-modal auth-modal-slim onboard-modal" id="onboardModal" role="dialog" aria-modal="true" aria-labelledby="onboardTitle">
+    <button type="button" class="auth-close" id="onboardCloseBtn" aria-label="닫기">✕</button>
+    <div class="auth-head">
+      <p class="onboard-kicker">10초 온보딩 · 1회만 여쭤요</p>
+      <h3 id="onboardTitle">어떤 일을 하시나요?</h3>
+      <p class="auth-sub">직군을 알려 주시면 리포트와 새 신상 알림을 더 맞게 골라 드려요.</p>
+    </div>
+    <div class="auth-label" id="onboardRoleLabel">직군</div>
+    <div class="role-chips" id="onboardRoles" role="group" aria-labelledby="onboardRoleLabel">
+      <button type="button" class="role-chip" data-orole="식품·편의점 MD" aria-pressed="false">식품·편의점 MD</button>
+      <button type="button" class="role-chip" data-orole="F&amp;B 마케터" aria-pressed="false">F&amp;B 마케터</button>
+      <button type="button" class="role-chip" data-orole="브랜드·제조사" aria-pressed="false">브랜드·제조사</button>
+      <button type="button" class="role-chip" data-orole="카페·외식 창업" aria-pressed="false">카페·외식 창업</button>
+      <button type="button" class="role-chip" data-orole="기타" aria-pressed="false">기타</button>
+    </div>
+    <label class="auth-label" for="onboardCompany">소속 / 회사명 <span>선택</span></label>
+    <input class="input auth-input" id="onboardCompany" type="text" autocomplete="organization" placeholder="예: CU, 식품회사, 개인 카페">
+    <label class="auth-check"><input type="checkbox" id="onboardMarketing"><span><b>[선택]</b> 주간 F&amp;B 신상 리포트 메일 수신</span></label>
+    <div class="auth-error" id="onboardError" role="alert" hidden></div>
+    <button type="button" class="btn btn-accent auth-submit" id="onboardSaveBtn">저장하고 시작하기</button>
+    <button type="button" class="auth-link" id="onboardSkipBtn">나중에 하기</button>
   </div>
 </div>
 
@@ -764,8 +795,8 @@
    · 제품 DB 비로그인: GET /rest/v1/products → RLS 최신 20건 미리보기 + 로그인 안내
    · 제품 DB 로그인 회원: POST rpc/search_products_v2 (요청당 최대 50건 · 서버 검색/필터/정렬)
    · 브랜드 비교: rpc/get_brand_stats · 중복 검사: rpc/get_term_stats · Lab: 관리자 JWT 전용 테이블 */
-const REALTIME_LOCAL = {"updated_at":"2026-12-28T04:02:25.410050+00:00","top_news_keywords":[{"keyword":"두쫀쿠","count":3},{"keyword":"버터떡","count":3},{"keyword":"딸기","count":2},{"keyword":"제로","count":1},{"keyword":"아이스크림","count":1},{"keyword":"커피","count":1},{"keyword":"투썸","count":1},{"keyword":"라면","count":1},{"keyword":"프로틴","count":1},{"keyword":"배스킨라빈스","count":1},{"keyword":"버거킹","count":1},{"keyword":"세븐일레븐","count":1},{"keyword":"빙수","count":1},{"keyword":"요거트","count":1}],"news_articles_count":34,"google_trends_kr_count":10};
-const DATA_META = {"builtAt":"2026-12-28T18:39:29+09:00","tz":"Asia/Seoul","updatedLabel":"2026.12.28 15:52 KST","scopeLine":"수록 제품 4,533건 (2026년 집중 · 이전 출시품 일부 포함)","trendsUpdatedLabel":"2026.12.28 13:02 KST","trendsShort":"2026.12.28 13:02 KST 갱신","trendsWindow":"최근 7일","trendsArticles":34,"trendsKeywords":14,"products":4533};
+const REALTIME_LOCAL = {"updated_at":"2026-12-28T10:23:16+00:00","top_news_keywords":[{"keyword":"커피","count":17},{"keyword":"품절","count":10},{"keyword":"빵","count":8},{"keyword":"GS25","count":7},{"keyword":"대란","count":7},{"keyword":"딸기","count":6},{"keyword":"버터","count":6},{"keyword":"CU","count":5},{"keyword":"라면","count":5},{"keyword":"세븐일레븐","count":5},{"keyword":"호빵","count":5}],"news_articles_count":245,"google_trends_kr_count":10};
+const DATA_META = {"builtAt":"2026-12-28T19:25:02+09:00","tz":"Asia/Seoul","updatedLabel":"2026.12.28 15:52 KST","scopeLine":"수록 제품 4,533건 (2026년 집중 · 이전 출시품 일부 포함)","trendsUpdatedLabel":"2026.12.28 19:23 KST","trendsShort":"2026.12.28 19:23 KST 갱신","trendsWindow":"최근 7일","trendsArticles":245,"trendsKeywords":11,"products":4533};
 let STATS = null;
 let STATS_ERR = "";
 let PREVIEW = [];
@@ -778,6 +809,9 @@ let DB_REQ = 0;
 let LAST_DB_PAYLOAD = null;
 let BRAND_MONTH = new Map();
 let SCRAP_FETCHED = {};
+/* v8.2: 비회원 30건 미리보기(search_products_preview) 상태 */
+let PV_ITEMS = [], PV_TOTAL = 0, PV_LOADING = false, PV_ERR = "", PV_ACTIVE = false, PV_RPC_OK = true, PV_SEQ = 0;
+const PV_LIMIT = 30;
 
 function sbToken(auth) { return (auth && isAuthed() && AUTH.session) ? AUTH.session.access_token : AUTH_CFG.key; }
 function sbHeaders(token) {
@@ -830,6 +864,131 @@ async function searchV2(payload) {
   if (r.status === 401) return null;
   return null;
 }
+
+/* ---------------- v8.2 행동·전환 이벤트 로깅 (익명 session_id · 개인정보/이메일 미전송) ----------------
+   · POST /rest/v1/app_events (anon INSERT 전용 · SELECT/UPDATE/DELETE 차단)
+   · keepalive: true · 실패해도 조용히 무시 (서비스 동작에 영향 0) */
+const AN_SID_KEY = "tasteon_sid_v1";
+const AN_SEEN_KEY = "tasteon_seen_v1";
+const AN_METHOD_KEY = "tasteon_auth_method_v1";
+const AN_UI = { open: false, openedAt: 0, trigger: "", sent: false };
+const AN_LAST = { search: "", searchAt: 0, pv: "", pvAt: 0 };
+let AN_RETURNING = null;
+function anSessionId() {
+  try {
+    if (typeof localStorage === "undefined" || !localStorage.getItem) return "";
+    let v = localStorage.getItem(AN_SID_KEY);
+    if (!v) {
+      v = "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      if (localStorage.setItem) localStorage.setItem(AN_SID_KEY, v);
+    }
+    return v;
+  } catch (err) { return ""; }
+}
+function anWasReturning() {
+  try { return !!(typeof localStorage !== "undefined" && localStorage.getItem && localStorage.getItem(AN_SEEN_KEY) === "1"); } catch (err) { return false; }
+}
+function anMarkSeen() { try { if (typeof localStorage !== "undefined" && localStorage.setItem) localStorage.setItem(AN_SEEN_KEY, "1"); } catch (err) {} }
+function anVisitReturning() {
+  if (AN_RETURNING === null) AN_RETURNING = anWasReturning();
+  return AN_RETURNING;
+}
+function anSetMethod(m) { try { if (typeof localStorage !== "undefined" && localStorage.setItem) localStorage.setItem(AN_METHOD_KEY, m || ""); } catch (err) {} }
+function anPopMethod() {
+  try {
+    if (typeof localStorage === "undefined" || !localStorage.getItem) return "";
+    const v = localStorage.getItem(AN_METHOD_KEY) || "";
+    if (localStorage.removeItem) localStorage.removeItem(AN_METHOD_KEY);
+    return v;
+  } catch (err) { return ""; }
+}
+function anCleanQ(q) {
+  return String(q == null ? "" : q).trim().slice(0, 60).replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, "***");
+}
+function trackEvent(name, meta) {
+  try {
+    if (typeof fetch !== "function" || typeof AUTH_CFG === "undefined" || !AUTH_CFG.url) return;
+    const body = {
+      session_id: anSessionId(),
+      event_name: String(name || ""),
+      meta: (meta && typeof meta === "object") ? meta : {},
+      is_returning: anVisitReturning()
+    };
+    if (isAuthed() && AUTH.session && AUTH.session.user_id) body.user_id = AUTH.session.user_id;
+    const tok = (isAuthed() && AUTH.session) ? AUTH.session.access_token : AUTH_CFG.key;
+    const p = fetch(AUTH_CFG.url + "/rest/v1/app_events", {
+      method: "POST", keepalive: true,
+      headers: { "apikey": AUTH_CFG.key, "Authorization": "Bearer " + tok, "Content-Type": "application/json", "Prefer": "return=minimal" },
+      body: JSON.stringify(body)
+    });
+    if (p && typeof p.catch === "function") p.catch(function() {});
+  } catch (err) {}
+}
+function anTrackSearch(q, total, source) {
+  const cq = anCleanQ(q);
+  if (!cq) return;
+  const key = cq.toLowerCase() + "|" + total + "|" + source;
+  const now = Date.now();
+  if (AN_LAST.search === key && now - AN_LAST.searchAt < 4000) return;
+  AN_LAST.search = key; AN_LAST.searchAt = now;
+  trackEvent("search_query", { q: cq, total: Number(total) || 0, source: source || "db" });
+  if (!total) trackEvent("search_zero_result", { q: cq });
+}
+
+/* 비회원 30건 미리보기 — search_products_v2 와 같은 필터 payload, 서버가 항상 상위 30건만 반환 */
+function mapPreviewRow(r) {
+  const rel = String(r.release_date || "");
+  const isDay = /^\d{4}-\d{2}-\d{2}$/.test(rel);
+  let host = "";
+  try { host = String(r.source_url || "").split("/")[2] || ""; } catch (err) { host = ""; }
+  return {
+    id: r.id, name: r.name, brand: r.brand, category: r.category, sub_category: r.sub_category || "",
+    month: Number(rel.slice(5, 7)) || 0, date: rel,
+    dateLabel: isDay ? rel.replace(/-/g, ".") : (rel ? rel.replace("-", ".") + " 출시" : ""),
+    date_precision: isDay ? "day" : "month",
+    price: r.price_text == null ? "미공개" : r.price_text,
+    price_krw: r.price_krw == null ? null : r.price_krw,
+    keywords: r.keywords || [], desc: r.summary || "",
+    source: r.source_url || "", sourceHost: host, ip: "", age19: !!r.age19,
+    highlight: r.is_highlight ? "검증된 성과 배지 있음" : "",
+    item_type: r.item_type || "신상품",
+    original_release: "", trend_date: "", is_reissue_or_prior_year: false, needs_review: false, review_flags: []
+  };
+}
+function previewPayload() {
+  const p = dbPayload(0, PV_LIMIT);
+  if (!isFiltered() && (state.sort === "date_asc" || !state.sort)) p.p_sort = "recent";
+  p.p_limit = PV_LIMIT; p.p_offset = 0;
+  return p;
+}
+async function previewFetch() {
+  if (isAuthed() || !PV_RPC_OK) { renderGrid(); return; }
+  const seq = ++PV_SEQ;
+  PV_LOADING = true; PV_ERR = "";
+  renderGrid();
+  const payload = previewPayload();
+  const r = await sbRpc("search_products_preview", payload, false);
+  if (seq !== PV_SEQ) return;
+  PV_LOADING = false;
+  if (r && r.ok && r.data && typeof r.data === "object" && (Array.isArray(r.data.items) || typeof r.data.total === "number")) {
+    PV_ACTIVE = true;
+    PV_TOTAL = Number(r.data.total != null ? r.data.total : r.data.total_count) || 0;
+    PV_ITEMS = (r.data.items || []).map(mapPreviewRow);
+    if (payload.p_q) anTrackSearch(payload.p_q, PV_TOTAL, "preview");
+    renderGrid();
+    return;
+  }
+  if (r && (r.status === 404 || r.status === 400 || r.status === 422 || (r.data && (r.data.code === "PGRST202" || r.data.code === "PGRST204")))) {
+    /* RPC 미적용 → 기존 products 20건 미리보기 + 로그인 게이트로 자연 폴백 */
+    PV_RPC_OK = false; PV_ACTIVE = false; PV_ITEMS = []; PV_TOTAL = 0;
+    if (isFiltered() && !AN_UI.open) openAuthModal(AUTH_GATE_TEXT.db, "fallback");
+    renderGrid();
+    return;
+  }
+  PV_ACTIVE = false;
+  PV_ERR = "미리보기를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.";
+  renderGrid();
+}
 async function brandStatsApi(brand) {
   const r = await sbRpc("get_brand_stats", { p_brand: brand }, false);
   return (r.ok && r.data) ? r.data : null;
@@ -841,7 +1000,7 @@ async function termStatsApi(term) {
 async function fetchRealtimeTrends() { return REALTIME_LOCAL; }
 function findProduct(id) {
   if (!id) return null;
-  let p = DATA.filter(x => x.id === id)[0] || PREVIEW.filter(x => x.id === id)[0];
+  let p = DATA.filter(x => x.id === id)[0] || PV_ITEMS.filter(x => x.id === id)[0] || PREVIEW.filter(x => x.id === id)[0];
   if (p) return p;
   if (SCRAP_SNAP[id]) return SCRAP_SNAP[id];
   if (SCRAP_FETCHED[id]) return SCRAP_FETCHED[id];
@@ -1573,6 +1732,7 @@ function saveChartPNG(key) {
         if (document.body && document.body.appendChild) document.body.appendChild(a);
         if (a.click) a.click();
         if (document.body && document.body.removeChild) document.body.removeChild(a);
+        trackEvent("feature_use", { feature: "png" });
         toast("차트 PNG를 저장했습니다 · TASTE ON 워터마크 포함");
       } catch (err) { toast("PNG 저장에 실패했습니다"); }
     };
@@ -1630,7 +1790,8 @@ async function renderDupeResult(term) {
   const box = $("#dupeResult"); if (!box) return null;
   const q = String(term || "").trim().toLowerCase();
   if (!q) { box.innerHTML = `<p class="dupe-hint">키워드나 제품명을 입력하고 검사(또는 Enter)를 누르면 바로 진단합니다.</p>`; return null; }
-  box.innerHTML = `<p class="dupe-hint">서버에서 “${esc(q)}” 유사 제품을 집계하는 중…</p>`;
+  trackEvent("feature_use", { feature: "dupe" });
+  box.innerHTML = `<p class="dupe-hint">“${esc(q)}” 유사 제품을 집계하는 중…</p>`;
   const r = await termStatsApi(q);
   if (!r) { box.innerHTML = `<p class="dupe-hint">집계를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</p>`; return null; }
   const s = { q: r.term || q, n: r.n || 0, median: r.median, priced: r.priced || 0,
@@ -1904,7 +2065,14 @@ function insightText(list) {
 }
 
 function dbInsightLine() {
-  if (!isAuthed()) return isFiltered() ? "로그인하면 4,533건 전체 검색·필터·CSV를 사용할 수 있어요." : "최신 20건 미리보기 · 로그인하면 4,533건 전체 검색·필터·CSV가 열립니다.";
+  if (!isAuthed()) {
+    if (!PV_RPC_OK) return isFiltered() ? "무료 가입하면 4,533건 전체 검색·필터·CSV를 사용할 수 있어요." : "최신 20건 미리보기 · 무료 가입하면 4,533건 전체 검색·필터·CSV가 열립니다.";
+    if (PV_LOADING && !PV_ITEMS.length) return "미리보기를 불러오는 중…";
+    if (PV_ERR && !PV_ITEMS.length) return "미리보기를 불러오지 못했어요";
+    if (PV_TOTAL === 0) return "필터 결과 0건 · 조건에 맞는 제품이 없습니다";
+    if (PV_TOTAL > PV_ITEMS.length) return `총 ${fmt(PV_TOTAL)}건 중 ${fmt(PV_ITEMS.length)}건 미리보기 · 무료 가입하면 전체 ${fmt(PV_TOTAL)}건과 인사이트 요약이 열려요.`;
+    return `총 ${fmt(PV_TOTAL)}건 전체를 미리보기로 볼 수 있어요 · CSV 다운로드는 무료 가입 후 바로 열려요.`;
+  }
   const s = DB_SUMMARY; if (!s) return DB_LOADING ? "불러오는 중…" : "";
   if (!s.count) return "필터 결과 0건 · 조건에 맞는 제품이 없습니다";
   return [`필터 결과 ${fmt(s.count)}건`, s.median == null ? "가격 미표기" : `중앙값 ${fmt(s.median)}원`, s.top_brand ? `최다 브랜드 ${s.top_brand}(${fmt(s.top_brand_count)})` : "최다 브랜드 -", s.peak_month ? `피크 ${s.peak_month}월` : "피크 -", `19+ ${fmt(s.age19)}건`].join(" · ");
@@ -1989,9 +2157,23 @@ function cardHTML(p) {
 }
 function dbGateHTML() {
   return `<article class="gate-card" id="loginGateCard"><div class="gate-kicker">MEMBERS · 무료</div>` +
-    `<h3 class="gate-title">로그인하면 4,533건 전체 검색·필터·CSV가 무료로 열립니다</h3>` +
+    `<h3 class="gate-title">무료 가입하면 ${fmt((STATS && STATS.total_products) || 4533)}건 전체 검색·필터·CSV가 바로 열려요</h3>` +
     `<p class="gate-desc">이메일 1초 로그인(비밀번호 없음 · Google 1초 로그인)이면 수록 제품 ${fmt((STATS && STATS.total_products) || 4533)}건을 서버에서 검색·정렬·필터하고 CSV로 내려받을 수 있어요.</p>` +
     `<button type="button" class="btn btn-accent gate-btn" data-authopen="1">1초 로그인하고 전체 보기 →</button></article>`;
+}
+function dbPreviewGateHTML(total, shown) {
+  const rest = Math.max(0, total - shown);
+  const title = rest > 0
+    ? `나머지 ${fmt(rest)}건과 CSV 다운로드는 무료 가입(카카오·Google 1초) 후 바로 열려요`
+    : `CSV 다운로드와 전체 검색은 무료 가입(카카오·Google 1초) 후 바로 열려요`;
+  return `<article class="gate-card" id="loginGateCard"><div class="gate-kicker">MEMBERS · 무료</div>` +
+    `<h3 class="gate-title">${title}</h3>` +
+    `<p class="gate-desc">무료 가입하면 총 ${fmt(total)}건 전체를 검색·필터·정렬하고 CSV로 내려받을 수 있어요. 카카오·Google 1초 로그인 또는 이메일 링크.</p>` +
+    `<button type="button" class="btn btn-accent gate-btn" data-authopen="preview">무료 가입하고 전체 보기 →</button></article>`;
+}
+function dbEmptyHTML() {
+  const recs = recommendQueries(state.q);
+  return `<div class="empty" id="emptyState"><b>조건에 맞는 제품이 없습니다</b>필터를 초기화하거나 다른 키워드·월을 골라 보세요.<div class="empty-reco" id="emptyReco">${recs.length ? `<span class="reco-label">혹시 이 검색어인가요?</span>` + recs.map(x => `<button type="button" class="reco-chip" data-emptyq="${esc(x)}">${esc(x)}</button>`).join("") : ""}</div><button type="button" class="btn btn-dark" data-reset="1">필터 초기화</button></div>`;
 }
 function makeCSV(list) {
   const head = ["ID","출시일","월","카테고리","브랜드","제품명","가격","핵심키워드","성과/하이라이트","특징","IP콜라보","19세이상","출처URL"];
@@ -2042,9 +2224,15 @@ function renderGrid() {
   }
   const auth = isAuthed();
   const filteredNow = isFiltered();
-  let list = [], total = 0, gate = false, loading = false;
+  const pvMode = !auth && PV_RPC_OK;                      /* v8.2 비회원 30건 미리보기 RPC 모드 */
+  let list = [], total = 0, gate = false, loading = false, pvErr = false, previewList = false;
   if (!auth) {
-    if (filteredNow) { gate = true; DATA = []; DATA_IDS = new Set(); }
+    if (pvMode) {
+      if (PV_LOADING && !PV_ITEMS.length) loading = true;
+      else if (PV_ERR && !PV_ITEMS.length) pvErr = true;
+      else { list = PV_ITEMS.slice(); total = PV_TOTAL; previewList = true; }
+      DATA = list; DATA_IDS = new Set(list.map(p => p.id));
+    } else if (filteredNow) { gate = true; DATA = []; DATA_IDS = new Set(); }
     else { list = PREVIEW.slice(); DATA = list; DATA_IDS = new Set(list.map(p => p.id)); total = list.length; }
   } else {
     list = DATA; total = DB_TOTAL;
@@ -2054,14 +2242,12 @@ function renderGrid() {
   if (grid) {
     if (loading) grid.innerHTML = `<div class="db-state">서버에서 제품을 불러오는 중…</div>`;
     else if (gate) grid.innerHTML = dbGateHTML();
+    else if (pvErr) grid.innerHTML = `<div class="db-state db-err">${esc(PV_ERR)} <button type="button" class="btn" data-dbretry="1">다시 시도</button></div>`;
+    else if (previewList && !list.length) grid.innerHTML = dbEmptyHTML();
     else if (!auth && !list.length) grid.innerHTML = `<div class="db-state db-err">최신 미리보기를 불러오지 못했어요. <button type="button" class="btn" data-dbretry="1">다시 시도</button></div>`;
     else if (auth && DB_ERR) grid.innerHTML = `<div class="db-state db-err">${esc(DB_ERR)} <button type="button" class="btn" data-dbretry="1">다시 시도</button></div>`;
-    else if (auth && !list.length) {
-      const recs = recommendQueries(state.q);
-      grid.innerHTML = `<div class="empty" id="emptyState"><b>조건에 맞는 제품이 없습니다</b>필터를 초기화하거나 다른 키워드·월을 골라 보세요.<div class="empty-reco" id="emptyReco">${recs.length ? `<span class="reco-label">혹시 이 검색어인가요?</span>` + recs.map(x => `<button type="button" class="reco-chip" data-emptyq="${esc(x)}">${esc(x)}</button>`).join("") : ""}</div><button type="button" class="btn btn-dark" data-reset="1">필터 초기화</button></div>`;
-    } else {
-      grid.innerHTML = list.map(cardHTML).join("") + (auth ? "" : dbGateHTML());
-    }
+    else if (auth && !list.length) grid.innerHTML = dbEmptyHTML();
+    else grid.innerHTML = list.map(cardHTML).join("") + (auth ? "" : (previewList ? dbPreviewGateHTML(total, list.length) : dbGateHTML()));
     grid.hidden = isTable;
   }
   if (tw) {
@@ -2069,18 +2255,31 @@ function renderGrid() {
     if (isTable) {
       const body = $("#tableBody");
       if (loading) { if (body) body.innerHTML = `<tr><td colspan="10" style="padding:26px;text-align:center;color:var(--sub)">서버에서 불러오는 중…</td></tr>`; }
-      else if (gate) { if (body) body.innerHTML = `<tr><td colspan="10" style="padding:26px;text-align:center;color:var(--sub)">로그인하면 4,533건 전체를 표로 검색·정렬할 수 있어요. <button type="button" class="btn btn-accent" data-authopen="1">1초 로그인</button></td></tr>`; }
+      else if (gate) { if (body) body.innerHTML = `<tr><td colspan="10" style="padding:26px;text-align:center;color:var(--sub)">무료 가입하면 4,533건 전체를 표로 검색·정렬·CSV로 내려받을 수 있어요. <button type="button" class="btn btn-accent" data-authopen="1">1초 로그인</button></td></tr>`; }
+      else if (pvErr) { if (body) body.innerHTML = `<tr><td colspan="10" style="padding:26px;text-align:center;color:var(--sub)">${esc(PV_ERR)}</td></tr>`; }
       else if (auth && DB_ERR) { if (body) body.innerHTML = `<tr><td colspan="10" style="padding:26px;text-align:center;color:var(--sub)">${esc(DB_ERR)}</td></tr>`; }
       else {
         renderTable(list);
-        if (!auth && body && list.length) body.innerHTML += `<tr><td colspan="10" style="padding:18px;text-align:center;color:var(--sub)">로그인하면 4,533건 전체를 표로 검색·정렬·CSV로 내려받을 수 있어요. <button type="button" class="btn btn-accent" data-authopen="1">1초 로그인하고 전체 보기 →</button></td></tr>`;
+        if (!auth && body && list.length) {
+          if (previewList) {
+            const rest = Math.max(0, total - list.length);
+            const gtxt = rest > 0 ? `나머지 ${fmt(rest)}건과 CSV 다운로드는 무료 가입(카카오·Google 1초) 후 바로 열려요.` : `CSV 다운로드와 전체 검색은 무료 가입(카카오·Google 1초) 후 바로 열려요.`;
+            body.innerHTML += `<tr><td colspan="10" style="padding:18px;text-align:center;color:var(--sub)">${gtxt} <button type="button" class="btn btn-accent" data-authopen="preview">무료 가입하고 전체 보기 →</button></td></tr>`;
+          } else {
+            body.innerHTML += `<tr><td colspan="10" style="padding:18px;text-align:center;color:var(--sub)">무료 가입하면 4,533건 전체를 표로 검색·정렬·CSV로 내려받을 수 있어요. <button type="button" class="btn btn-accent" data-authopen="1">1초 로그인하고 전체 보기 →</button></td></tr>`;
+          }
+        }
       }
     }
   }
   const rc = $("#resultCount");
   if (rc) {
-    if (!auth) rc.innerHTML = filteredNow ? `<b>로그인 후</b> 전체 결과를 볼 수 있어요` : `<b>최신 ${fmt(total)}건</b> 미리보기`;
-    else rc.innerHTML = `<b>${fmt(total)}</b>건 표시 중` + (total > list.length ? `<span class="result-shown">· ${fmt(list.length)}건 먼저 보기</span>` : "");
+    if (!auth) {
+      if (pvMode && PV_LOADING && !PV_ITEMS.length) rc.innerHTML = `미리보기 불러오는 중…`;
+      else if (pvMode && previewList) rc.innerHTML = `<b>총 ${fmt(total)}건</b>` + (total > list.length ? ` 중 ${fmt(list.length)}건 미리보기` : (total ? ` 전체` : ""));
+      else if (pvErr) rc.innerHTML = `<b>미리보기</b>를 불러오지 못했어요`;
+      else rc.innerHTML = filteredNow ? `<b>로그인 후</b> 전체 결과를 볼 수 있어요` : `<b>최신 ${fmt(total)}건</b> 미리보기`;
+    } else rc.innerHTML = `<b>${fmt(total)}</b>건 표시 중` + (total > list.length ? `<span class="result-shown">· ${fmt(list.length)}건 먼저 보기</span>` : "");
   }
   const _q = state.q.trim(); let _note = "";
   if (_q && LAST_SEARCH_META && LAST_SEARCH_META.q === _q.toLowerCase() && (LAST_SEARCH_META.alias || LAST_SEARCH_META.fuzzy)) _note = `<div class="search-note">‘${esc(_q)}’ — ${LAST_SEARCH_META.fuzzy ? "오타·유사어" : "별칭·유사어"} 검색으로 결과를 찾았습니다</div>`;
@@ -2089,12 +2288,13 @@ function renderGrid() {
   const ins = $("#insightText"); if (ins) ins.textContent = dbInsightLine();
   if (more) {
     if (auth && total > list.length && !DB_ERR) { more.hidden = false; more.textContent = DB_LOADING ? "불러오는 중…" : `더 보기 (남은 ${fmt(total - list.length)}건)`; }
+    else if (!auth && previewList && total > list.length) { more.hidden = false; more.textContent = `더 보기 (남은 ${fmt(total - list.length)}건) — 무료 가입 후`; }
     else more.hidden = true;
   }
   if (csvA) {
     csvA.href = "#";
     csvA.download = `tasteon-2026-fnb-dashboard_${total}건.csv`;
-    csvA.textContent = !auth ? "CSV 다운로드 (로그인 후)" : `CSV 다운로드 (${fmt(total)}건)`;
+    csvA.textContent = !auth ? "CSV 다운로드 (무료 가입 후)" : `CSV 다운로드 (${fmt(total)}건)`;
     csvA.classList.toggle("btn-accent", filteredNow);
     csvA.classList.toggle("btn-dark", !filteredNow);
   }
@@ -2159,6 +2359,7 @@ function toggleScrap(id) {
   if (SCRAPS.has(id)) { SCRAPS.delete(id); nowOn = false; }
   else { SCRAPS.add(id); nowOn = true; if (p) SCRAP_SNAP[id] = p; }
   saveScraps();
+  if (nowOn) trackEvent("feature_use", { feature: "scrap" });
   toast(nowOn ? "★ 스크랩에 담았습니다" : "스크랩에서 뺐습니다");
   if (state.tab === "scraps") renderScraps();
   else {
@@ -2169,10 +2370,21 @@ function toggleScrap(id) {
 }
 
 /* ---------------- 서버 검색(회원) · CSV ---------------- */
-let dbTimer = null;
+let dbTimer = null, pvTimer = null;
 function scheduleDbFetch() {
-  clearTimeout(dbTimer);
-  if (!isAuthed()) { renderGrid(); return; }
+  clearTimeout(dbTimer); clearTimeout(pvTimer);
+  if (!isAuthed()) {
+    /* v8.2: 비회원은 로그인 모달로 막지 않고 search_products_preview 로 30건 미리보기 */
+    if (PV_RPC_OK) {
+      PV_LOADING = true; PV_ERR = "";
+      pvTimer = setTimeout(() => { previewFetch(); }, 60);
+      renderGrid();
+    } else {
+      PV_LOADING = false;
+      renderGrid();
+    }
+    return;
+  }
   dbTimer = setTimeout(() => { dbFetch(false); }, 50);
 }
 async function dbFetch(append) {
@@ -2206,6 +2418,8 @@ async function dbFetch(append) {
     if (items.length && toks.some(t => items.every(p => [p.name,p.brand,p.category,p.desc,p.highlight,p.ip,p.price,(p.keywords||[]).join(" ")].join(" ").toLowerCase().indexOf(t) < 0))) meta.alias = true;
   }
   LAST_SEARCH_META = meta;
+  const qq = state.q.trim();
+  if (!append && qq) anTrackSearch(qq, DB_TOTAL, "db");
   renderGrid();
 }
 async function buildCsvDownload() {
@@ -2232,6 +2446,7 @@ async function buildCsvDownload() {
     if (a.click) a.click();
     if (document.body && document.body.removeChild) document.body.removeChild(a);
     setTimeout(() => { try { if (URL.revokeObjectURL) URL.revokeObjectURL(url); } catch (err) {} }, 4000);
+    trackEvent("feature_use", { feature: "csv" });
     toast(`CSV ${fmt(rows.length)}건을 내려받았습니다`);
   } catch (err) { toast("CSV 저장에 실패했어요"); }
   renderGrid();
@@ -2435,14 +2650,19 @@ function scrollTop(smooth) {
 function setTab(tab, opts) {
   if (tab === "lab" && !isLabAdmin()) tab = "home";
   if (TABS.indexOf(tab) < 0) tab = "home";
-  if (state.tab !== tab) state.limit = PAGE;
+  const tabChanged = state.tab !== tab;
+  if (tabChanged) state.limit = PAGE;
   state.tab = tab;
   applyTabVisibility();
   if (tab === "scraps") renderScraps();
-  else if (tab === "db") { scheduleDbFetch(); if (!isAuthed() && isFiltered()) openAuthModal(AUTH_GATE_TEXT.db); if (opts && opts.focusSearch) { const inp = $("#searchInput"); if (inp && inp.focus) inp.focus(); } }
+  else if (tab === "db") { scheduleDbFetch(); if (opts && opts.focusSearch) { const inp = $("#searchInput"); if (inp && inp.focus) inp.focus(); } }
   else if (tab === "report") { renderMonthlyReport(); applyRepTab(); }
   else if (tab === "calendar") renderCalendar();
   else if (tab === "lab") { renderLab(); if (isLabAdmin() && !LAB.loaded && !LAB.loading) loadLabRadar(false); }
+  if (tabChanged) {
+    if (tab === "calendar") trackEvent("feature_use", { feature: "calendar" });
+    else if (tab === "charts") trackEvent("feature_use", { feature: "analytics" });
+  }
   if (!opts || opts.scroll !== false) scrollTop(false);
   syncHash();
 }
@@ -2595,14 +2815,13 @@ function setState(patch, opts) {
   if (("q" in patch) && !("exact" in patch)) patch = Object.assign({}, patch, { exact: false });
   Object.assign(state, patch);
   if (!opts || !opts.keepLimit) state.limit = PAGE;
-  const dbTabNow = (opts && opts.tab) ? opts.tab === "db" : state.tab === "db";
-  if (dbTabNow && !isAuthed() && isFiltered()) openAuthModal(AUTH_GATE_TEXT.db);
+  if ("brand" in patch && patch.brand) trackEvent("brand_view", { brand: String(patch.brand).slice(0, 40) });
   renderAll();
   if (opts && opts.tab && opts.tab !== state.tab) {
     state.tab = opts.tab;
     applyTabVisibility();
     if (state.tab === "scraps") renderScraps();
-    else if (state.tab === "db") { scheduleDbFetch(); if (!isAuthed() && isFiltered()) openAuthModal(AUTH_GATE_TEXT.db); }
+    else if (state.tab === "db") { scheduleDbFetch(); }
     else if (state.tab === "report") { renderMonthlyReport(); applyRepTab(); }
     else if (state.tab === "calendar") renderCalendar();
   }
@@ -2629,12 +2848,14 @@ const AUTH_CFG = {
 const AUTH_KEY = "tasteon_auth_v1";
 const AUTH_ROLES = ["식품·편의점 MD", "F&B 마케터", "브랜드·제조사", "카페·외식 창업", "기타"];
 const AUTH_GATE_TEXT = {
-  csv: "CSV 다운로드는 이메일 1초 로그인 후 무료로 받을 수 있어요.",
-  scrapCsv: "스크랩 CSV 다운로드는 이메일 1초 로그인 후 무료로 받을 수 있어요.",
-  scrapCopy: "카톡 요약 복사는 이메일 1초 로그인 후 무료로 사용할 수 있어요.",
-  annual: "2026 연간 결산 심층 본문은 이메일 1초 로그인 후 전체를 볼 수 있어요.",
-  monthly: "12월 스냅샷 심층 본문은 이메일 1초 로그인 후 전체를 볼 수 있어요.",
-  db: "로그인하면 4,533건 전체 검색·필터·CSV가 무료로 열립니다."
+  csv: "CSV 다운로드는 무료 가입(카카오·Google 1초 로그인) 후 바로 받을 수 있어요.",
+  scrapCsv: "스크랩 CSV 다운로드는 무료 가입(카카오·Google 1초 로그인) 후 바로 받을 수 있어요.",
+  scrapCopy: "카톡 요약 복사는 무료 가입(카카오·Google 1초 로그인) 후 바로 쓸 수 있어요.",
+  annual: "2026 연간 결산 심층 본문은 무료 가입(카카오·Google 1초 로그인) 후 전체를 볼 수 있어요.",
+  monthly: "12월 스냅샷 심층 본문은 무료 가입(카카오·Google 1초 로그인) 후 전체를 볼 수 있어요.",
+  db: "무료 가입(카카오·Google 1초 로그인) 후 전체 검색·필터·CSV가 바로 열려요.",
+  previewMore: "나머지 건과 CSV 다운로드는 무료 가입(카카오·Google 1초) 후 바로 열려요.",
+  previewGate: "나머지 건과 CSV 다운로드는 무료 가입(카카오·Google 1초) 후 바로 열려요."
 };
 
 function authRead() {
@@ -2728,6 +2949,8 @@ function handleAuthCallback() {
     };
     authSave(AUTH.session);
     authStripHash();
+    AN_UI.open = false;
+    trackEvent("auth_complete", { method: anPopMethod() || "unknown" });
     fetchAuthUser();
     return true;
   }
@@ -2747,6 +2970,7 @@ function fetchAuthUser() {
       AUTH.session.marketing_opt_in = !!md.marketing_opt_in;
       authSave(AUTH.session);
       refreshAuthUI();
+      maybeShowOnboarding();
       return true;
     }
     if (r && r.status === 401 && AUTH.session && AUTH.session.refresh_token) return refreshAuthSession();
@@ -2776,6 +3000,75 @@ function authLogout() {
   if (s && s.access_token) {
     authFetch("/auth/v1/logout", { method: "POST", token: s.access_token }).catch(function() {});
   }
+}
+
+/* ---------- v8.2 10초 온보딩 (첫 로그인 후 user_metadata.role 비어 있으면 1회) ---------- */
+const ONBOARD_DONE_KEY = "tasteon_onboard_done_v1";
+const ONBOARD_SKIP_KEY = "tasteon_onboard_skip_v1";
+let onboardRole = "";
+let ONBOARD_OPEN = false;
+function onboardFlag(k) { try { return !!(typeof localStorage !== "undefined" && localStorage.getItem && localStorage.getItem(k) === "1"); } catch (err) { return false; } }
+function onboardSetFlag(k) { try { if (typeof localStorage !== "undefined" && localStorage.setItem) localStorage.setItem(k, "1"); } catch (err) {} }
+function onboardSetRole(role) {
+  onboardRole = AUTH_ROLES.indexOf(role) >= 0 ? role : "";
+  const box = $("#onboardRoles"); if (!box || !box.querySelectorAll) return;
+  const chips = box.querySelectorAll("[data-orole]");
+  for (let i = 0; i < chips.length; i++) {
+    const on = chips[i].dataset.orole === onboardRole;
+    if (chips[i].classList) chips[i].classList.toggle("on", on);
+    if (chips[i].setAttribute) chips[i].setAttribute("aria-pressed", on ? "true" : "false");
+  }
+}
+function maybeShowOnboarding() {
+  if (!isAuthed() || ONBOARD_OPEN) return false;
+  const s = AUTH.session || {};
+  if (s.role || onboardFlag(ONBOARD_DONE_KEY) || onboardFlag(ONBOARD_SKIP_KEY)) return false;
+  const ov = $("#onboardOverlay"); if (!ov) return false;
+  onboardRole = ""; onboardSetRole("");
+  const err = $("#onboardError"); if (err) { err.hidden = true; err.textContent = ""; }
+  ONBOARD_OPEN = true;
+  ov.hidden = false;
+  try { if (document.body && document.body.classList) document.body.classList.add("auth-open"); } catch (e) {}
+  return true;
+}
+function closeOnboarding(skip) {
+  const ov = $("#onboardOverlay"); if (ov) ov.hidden = true;
+  ONBOARD_OPEN = false;
+  try { if (document.body && document.body.classList) document.body.classList.remove("auth-open"); } catch (e) {}
+  if (skip) onboardSetFlag(ONBOARD_SKIP_KEY);
+}
+async function saveOnboarding() {
+  if (!isAuthed()) return false;
+  const errEl = $("#onboardError");
+  const fail = (m) => { if (errEl) { errEl.textContent = m; errEl.hidden = false; } };
+  if (AUTH_ROLES.indexOf(onboardRole) < 0) { fail("직군을 하나 골라 주세요."); return false; }
+  const co = $("#onboardCompany"), mk = $("#onboardMarketing");
+  const company = String((co && co.value) || "").trim().slice(0, 60);
+  const marketing = !!(mk && mk.checked);
+  const btn = $("#onboardSaveBtn"); if (btn) { btn.disabled = true; btn.textContent = "저장 중…"; }
+  const data = { role: onboardRole, company: company, marketing_opt_in: marketing };
+  let r = await authFetch("/auth/v1/user", { method: "PATCH", token: AUTH.session.access_token, body: { data: data } });
+  if (r && (r.status === 404 || r.status === 405)) r = await authFetch("/auth/v1/user", { method: "PUT", token: AUTH.session.access_token, body: { data: data } });
+  if (btn) { btn.disabled = false; btn.textContent = "저장하고 시작하기"; }
+  if (!(r && r.ok)) { fail("저장하지 못했어요. 잠시 후 다시 시도해 주세요."); return false; }
+  AUTH.session.role = onboardRole; AUTH.session.company = company; AUTH.session.marketing_opt_in = marketing;
+  authSave(AUTH.session);
+  onboardSetFlag(ONBOARD_DONE_KEY);
+  closeOnboarding(false);
+  refreshAuthUI();
+  toast("저장했습니다 — " + onboardRole + " 맞춤으로 보여 드릴게요");
+  return true;
+}
+function bindOnboarding() {
+  const ov = $("#onboardOverlay"); if (!ov || !ov.addEventListener) return;
+  ov.addEventListener("click", function(e) {
+    const t = e.target; if (!t) return;
+    if (t === ov) { closeOnboarding(true); return; }
+    if (t.closest && (t.closest("#onboardCloseBtn") || t.closest("#onboardSkipBtn"))) { closeOnboarding(true); return; }
+    if (t.closest && t.closest("#onboardSaveBtn")) { saveOnboarding(); return; }
+    const chip = t.closest ? t.closest("[data-orole]") : null;
+    if (chip) { onboardSetRole(chip.dataset.orole); const err = $("#onboardError"); if (err) err.hidden = true; return; }
+  });
 }
 
 /* 헤더 로그인 상태 · 잠금 해제 */
@@ -2838,26 +3131,35 @@ function authShowError(msg) {
   el.textContent = msg || "";
   el.hidden = !msg;
 }
-function openAuthModal(reason) {
+function openAuthModal(reason, trigger) {
   const ov = $("#authOverlay");
   if (!ov) return;
+  const wasHidden = !!ov.hidden;
   showAuthPane("form");
   authShowError("");
   const rs = $("#authReason");
   if (rs) { rs.textContent = reason || ""; rs.hidden = !reason; }
   ov.hidden = false;
   try { if (document.body && document.body.classList) document.body.classList.add("auth-open"); } catch (err) {}
-  const em = $("#authEmail");
-  if (em && em.focus) { try { em.focus(); } catch (err) {} }
+  if (wasHidden) {
+    AN_UI.open = true; AN_UI.openedAt = Date.now(); AN_UI.sent = false;
+    AN_UI.trigger = String(trigger || "");
+    trackEvent("auth_modal_open", { trigger: AN_UI.trigger });
+  }
 }
 function closeAuthModal() {
   const ov = $("#authOverlay");
+  const wasOpen = !!(ov && !ov.hidden);
   if (ov) ov.hidden = true;
   try { if (document.body && document.body.classList) document.body.classList.remove("auth-open"); } catch (err) {}
+  if (wasOpen && AN_UI.open) {
+    AN_UI.open = false;
+    if (!isAuthed() && !AN_UI.sent) trackEvent("auth_modal_close_dropoff", { trigger: AN_UI.trigger, dwell_ms: Math.max(0, Date.now() - AN_UI.openedAt) });
+  }
 }
-function requireAuth(reason) {
+function requireAuth(reason, trigger) {
   if (isAuthed()) return true;
-  openAuthModal(reason || "");
+  openAuthModal(reason || "", trigger || "require");
   return false;
 }
 function setAuthRole(role) {
@@ -2880,7 +3182,6 @@ function authValidate() {
   if (!email) return "이메일을 입력해 주세요.";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return "이메일 주소를 다시 확인해 주세요.";
   if (!consent) return "개인정보 수집·이용 동의에 체크해 주세요.";
-  if (AUTH_ROLES.indexOf(authRole) < 0) return "직군을 선택해 주세요.";
   return "";
 }
 function authSubmit(e) {
@@ -2889,6 +3190,8 @@ function authSubmit(e) {
   const err = authValidate();
   authShowError(err);
   if (err) return;
+  anSetMethod("email");
+  trackEvent("auth_click_email", { trigger: AN_UI.trigger || "" });
   const emEl = $("#authEmail"), coEl = $("#authCompany"), mkEl = $("#authMarketing");
   const email = String((emEl && emEl.value) || "").trim().toLowerCase();
   const company = String((coEl && coEl.value) || "").trim().slice(0, 60);
@@ -2896,7 +3199,7 @@ function authSubmit(e) {
   const payload = {
     email: email,
     create_user: true,
-    data: { role: authRole, company: company, marketing_opt_in: marketing, source: "tasteon_hub" },
+    data: { role: authRole || "", company: company, marketing_opt_in: marketing, privacy_consent: true, source: "tasteon_hub" },
     options: { emailRedirectTo: AUTH_CFG.site }
   };
   authSending = true;
@@ -2908,6 +3211,7 @@ function authSubmit(e) {
       if (btn) { btn.disabled = false; btn.textContent = "이메일로 로그인 링크 받기"; }
       if (r && r.ok) {
         const dm = $("#authDoneMail"); if (dm) dm.textContent = email;
+        AN_UI.sent = true;
         showAuthPane("done");
         return;
       }
@@ -2929,7 +3233,7 @@ function bindAuth() {
     const b = e.target && e.target.closest ? e.target.closest("[data-auth]") : null;
     if (!b) return;
     const a = b.dataset.auth;
-    if (a === "login") openAuthModal("");
+    if (a === "login") openAuthModal("", "header");
     else if (a === "logout") authLogout();
     else if (a === "user") toggleAuthPop();
   });
@@ -2947,12 +3251,16 @@ function bindAuth() {
   if (form && form.addEventListener) form.addEventListener("submit", authSubmit);
   [["#annualGateBtn", "annual"], ["#monthlyGateBtn", "monthly"]].forEach(function(pair) {
     const b = $(pair[0]);
-    if (b && b.addEventListener) b.addEventListener("click", function() { openAuthModal(AUTH_GATE_TEXT[pair[1]]); });
+    if (b && b.addEventListener) b.addEventListener("click", function() { openAuthModal(AUTH_GATE_TEXT[pair[1]], "report"); });
   });
   const csvBtn = $("#csvBtn");
   if (csvBtn && csvBtn.addEventListener) csvBtn.addEventListener("click", function(e) {
-    if (!isAuthed()) { if (e && e.preventDefault) e.preventDefault(); openAuthModal(AUTH_GATE_TEXT.csv); }
+    if (!isAuthed()) { if (e && e.preventDefault) e.preventDefault(); openAuthModal(AUTH_GATE_TEXT.csv, "csv"); }
   });
+  const kakaoBtn = $("#authKakaoBtn");
+  if (kakaoBtn && kakaoBtn.addEventListener) kakaoBtn.addEventListener("click", function() { anSetMethod("kakao"); trackEvent("auth_click_kakao", { trigger: AN_UI.trigger || "" }); });
+  const googleBtn = $("#authGoogleBtn");
+  if (googleBtn && googleBtn.addEventListener) googleBtn.addEventListener("click", function() { anSetMethod("google"); trackEvent("auth_click_google", { trigger: AN_UI.trigger || "" }); });
   if (typeof document !== "undefined" && document.addEventListener) {
     document.addEventListener("click", function(e) {
       const pop = $("#authPop");
@@ -3295,8 +3603,8 @@ function renderLaunchRadar() {
   const box = $("#launchRadar"); if (!box) return;
   const total = (STATS && STATS.total_products) || 0, dec = (STATS && STATS.by_month && STATS.by_month["12"]) || 0;
   const stages = [
-    { key: "tm", tag: "1단 · 예고", name: "상표 출원", when: "출시 1~6개월 전", api: "2027-01-02 API 연결 예정", desc: "KIPRIS Plus 상표 출원 데이터 — 키 미발급으로 아직 미수집 (허위 건수 표시 안 함)", ready: false },
-    { key: "mf", tag: "2단 · 임박", name: "제조보고", when: "출시 2~6주 전", api: "2027-01-02 API 연결 예정", desc: "식품안전나라 품목제조보고 데이터 — 키 미발급으로 아직 미수집 (허위 건수 표시 안 함)", ready: false },
+    { key: "tm", tag: "1단 · 예고", name: "상표 출원", when: "출시 1~6개월 전", api: "2027년 1월 2일부터 자동으로 채워져요", desc: "출시 1~6개월 전 상표 출원 공고를 모아 새 제품 예고 신호를 잡아내는 단계예요. 2027년 1월 2일부터 자동으로 채워집니다.", ready: false },
+    { key: "mf", tag: "2단 · 임박", name: "제조보고", when: "출시 2~6주 전", api: "2027년 1월 2일부터 자동으로 채워져요", desc: "출시 2~6주 전 품목제조보고를 모아 곧 나올 신제품을 미리 알려 주는 단계예요. 2027년 1월 2일부터 자동으로 채워집니다.", ready: false },
     { key: "of", tag: "3단 · 확정", name: "공식 출시", when: "출시 당일", api: `${fmt(total)}건 수록 · 12월 ${fmt(dec)}건`, desc: "공식 출처로 확인한 수록 제품 데이터 — 누르면 제품 DB로 이동", ready: true }
   ];
   box.innerHTML = stages.map((s, i) => `<button type="button" class="radar-stage ${s.ready ? "ready" : "waiting"}" ${s.ready ? 'data-radardb="1"' : 'data-radarsoon="1"'} aria-label="${s.name} ${esc(s.api)}">
@@ -3307,7 +3615,7 @@ function renderLaunchRadar() {
       <span class="rs-desc">${esc(s.desc)}</span>
     </button>${i < stages.length - 1 ? '<span class="radar-arrow" aria-hidden="true">→</span>' : ""}`).join("");
   const note = $("#radarNote");
-  if (note) note.textContent = "상표 출원·제조보고 2단은 2027-01-02(토) 10:00 API 키 발급 후 자동 연결됩니다. 연결 전까지는 공식 출시(확정) 데이터만 실측으로 표시합니다.";
+  if (note) note.textContent = "1~2단계(상표 출원·제조보고)는 2027년 1월 2일부터 자동으로 연결됩니다. 그 전까지는 공식 출처로 확인한 출시(확정) 데이터만 실측으로 보여 드려요.";
 }
 function monthlyTotals() { const m = new Array(12).fill(0); const bm = (STATS && STATS.by_month) || {}; for (let i = 1; i <= 12; i++) m[i - 1] = bm[String(i)] || 0; return m; }
 function renderPulse() {
@@ -3453,9 +3761,25 @@ async function renderCalDay(iso) {
   const head = `<div class="cal-day-head"><b>${iso.replace(/-/g, ".")}</b><span>${evTxt}${evs.length && relN ? " · " : ""}${relN ? "확정 출시 " + fmt(relN) + "건" : ""}</span><button type="button" class="pin-x" id="calDayClose" aria-label="닫기">×</button></div>`;
   if (!relN) { box.innerHTML = head; return; }
   if (!isAuthed()) {
+    if (PV_RPC_OK) {
+      box.innerHTML = head + `<div class="db-state">이 날 제품을 불러오는 중…</div>`;
+      const pr = await sbRpc("search_products_preview", { p_date_from: iso, p_date_to: iso, p_sort: "recent" }, false);
+      if (pr && pr.ok && pr.data && Array.isArray(pr.data.items)) {
+        const items = pr.data.items.map(mapPreviewRow);
+        const tot = Number(pr.data.total || 0);
+        const rest = Math.max(0, tot - items.length);
+        const msg = rest > 0
+          ? `이 날 출시 ${fmt(tot)}건 중 ${items.length}건만 미리보기로 보여요. 나머지 ${fmt(rest)}건과 CSV 다운로드는 무료 가입(카카오·Google 1초) 후 바로 열려요.`
+          : "CSV 다운로드와 전체 검색은 무료 가입(카카오·Google 1초) 후 바로 열려요.";
+        box.innerHTML = head + (items.map(dayRowHTML).join("") || `<div class="db-state">이 날 제품이 없습니다.</div>`) +
+          `<div class="cal-day-gate"><p>${msg}</p><button type="button" class="btn btn-accent" data-authopen="preview">무료 가입하고 전체 보기 →</button></div>`;
+        return;
+      }
+      PV_RPC_OK = false;
+    }
     const pv = PREVIEW.filter(p => p.date === iso);
     box.innerHTML = head + pv.slice(0, 10).map(dayRowHTML).join("") +
-      `<div class="cal-day-gate"><p>${relN > pv.length ? `이 날 출시 ${fmt(relN)}건 중 최신 ${pv.length}건만 미리보기로 보여요. ` : ""}로그인하면 이 날 제품 ${fmt(relN)}건 전체를 볼 수 있어요.</p><button type="button" class="btn btn-accent" data-authopen="1">1초 로그인하고 전체 보기 →</button></div>`;
+      `<div class="cal-day-gate"><p>${relN > pv.length ? `이 날 출시 ${fmt(relN)}건 중 최신 ${pv.length}건만 미리보기로 보여요. ` : ""}나머지 ${fmt(Math.max(0, relN - pv.length))}건과 CSV 다운로드는 무료 가입(카카오·Google 1초) 후 바로 열려요.</p><button type="button" class="btn btn-accent" data-authopen="preview">무료 가입하고 전체 보기 →</button></div>`;
     return;
   }
   box.innerHTML = head + `<div class="db-state">이 날 제품을 불러오는 중…</div>`;
@@ -3593,7 +3917,7 @@ function bindV71() {
       const rd = t.closest("[data-radardb]");
       if (rd) { setState({ month: null, keywords: [], category: null, brand: "", price: null, q: "", preset: null, season: null, itemType: null, subcat: null }, { tab: "db" }); return; }
       const rs = t.closest("[data-radarsoon]");
-      if (rs) { toast("2027-01-02 API 연결 예정 — 상표 출원·제조보고 데이터는 연결 후 표시됩니다"); return; }
+      if (rs) { toast("상표 출원·제조보고 예고 신호는 2027년 1월 2일부터 표시됩니다 — 지금은 공식 출시(확정) 데이터만 실측으로 보여 드려요"); return; }
       const rb = t.closest("[data-report]");
       if (rb) { openReportProduct(rb.dataset.report); return; }
       if (t.closest("#reportOpenBtn")) { openReportModal(null); return; }
@@ -3685,6 +4009,20 @@ function bindV71() {
   const ct = $("#calTodayBtn"); if (ct && ct.addEventListener) ct.addEventListener("click", () => { const n = new Date(); state.calY = Math.min(2027, Math.max(2026, n.getFullYear())); state.calM = n.getMonth() + 1; renderCalendar(); });
   const cg = $("#calGridBtn"); if (cg && cg.addEventListener) cg.addEventListener("click", () => { state.calView = "grid"; renderCalendar(); });
   const cl = $("#calListBtn"); if (cl && cl.addEventListener) cl.addEventListener("click", () => { state.calView = "list"; renderCalendar(); });
+}
+
+/* ---------------- v8.2 제품 조회(product_view) 추적 ---------------- */
+const AN_PV = { id: "", at: 0 };
+function trackProductClick(e) {
+  const t = e && e.target; if (!t || !t.closest) return;
+  if (t.closest("[data-scrap]") || t.closest("[data-report]")) return;
+  const card = t.closest("[data-id]"); if (!card) return;
+  const id = (card.dataset && card.dataset.id) || card.id || ""; if (!id) return;
+  const now = Date.now();
+  if (AN_PV.id === id && now - AN_PV.at < 3000) return;
+  AN_PV.id = id; AN_PV.at = now;
+  const p = findProduct(id) || DATA.filter(x => x.id === id)[0] || PV_ITEMS.filter(x => x.id === id)[0];
+  trackEvent("product_view", { id: String(id).slice(0, 20), name: p ? String(p.name).slice(0, 80) : "", brand: p ? String(p.brand).slice(0, 40) : "" });
 }
 
 /* ---------------- events ---------------- */
@@ -3817,9 +4155,9 @@ function bind() {
   $("#donutLegend").addEventListener("click", donutActivate);
 
   // brand compare
-  $("#cmpA").addEventListener("change", e => { CMP.a = e.target.value; renderCompare(); syncHash(); });
-  $("#cmpB").addEventListener("change", e => { CMP.b = e.target.value; renderCompare(); syncHash(); });
-  $("#cmpSwapBtn").addEventListener("click", () => { const t = CMP.a; CMP.a = CMP.b; CMP.b = t; renderCompare(); syncHash(); toast(`${CMP.a} ↔ ${CMP.b} 바꿨습니다`); });
+  $("#cmpA").addEventListener("change", e => { CMP.a = e.target.value; trackEvent("feature_use", { feature: "compare" }); renderCompare(); syncHash(); });
+  $("#cmpB").addEventListener("change", e => { CMP.b = e.target.value; trackEvent("feature_use", { feature: "compare" }); renderCompare(); syncHash(); });
+  $("#cmpSwapBtn").addEventListener("click", () => { const t = CMP.a; CMP.a = CMP.b; CMP.b = t; trackEvent("feature_use", { feature: "compare" }); renderCompare(); syncHash(); toast(`${CMP.a} ↔ ${CMP.b} 바꿨습니다`); });
   $("#cmpStats").addEventListener("click", e => {
     const btn = e.target && e.target.closest ? e.target.closest("[data-cmpjump]") : null;
     if (!btn) return;
@@ -3857,17 +4195,20 @@ function bind() {
 
   // product grid / table / scrap grid
   $("#productGrid").addEventListener("click", e => {
+    trackProductClick(e);
     const sb = e.target && e.target.closest ? e.target.closest("[data-scrap]") : null;
     if (sb) { if (e.preventDefault) e.preventDefault(); toggleScrap(sb.dataset.scrap); return; }
     if (e.target && e.target.closest && e.target.closest("[data-reset]")) resetFilters();
   });
   const tableBody = $("#tableBody");
   if (tableBody && tableBody.addEventListener) tableBody.addEventListener("click", e => {
+    trackProductClick(e);
     const sb = e.target && e.target.closest ? e.target.closest("[data-scrap]") : null;
     if (sb) toggleScrap(sb.dataset.scrap);
   });
   const scrapGrid = $("#scrapGrid");
   if (scrapGrid && scrapGrid.addEventListener) scrapGrid.addEventListener("click", e => {
+    trackProductClick(e);
     const sb = e.target && e.target.closest ? e.target.closest("[data-scrap]") : null;
     if (sb) { if (e.preventDefault) e.preventDefault(); toggleScrap(sb.dataset.scrap); return; }
     const gb = e.target && e.target.closest ? e.target.closest("[data-gotab]") : null;
@@ -3921,7 +4262,9 @@ function bind() {
 
   // more
   $("#moreBtn").addEventListener("click", () => {
-    if (isAuthed()) dbFetch(true); else renderGrid();
+    if (isAuthed()) dbFetch(true);
+    else if (PV_ACTIVE) openAuthModal(AUTH_GATE_TEXT.previewMore, "more");
+    else renderGrid();
   });
 
   // insight / filter link copy
@@ -3938,7 +4281,7 @@ function bind() {
   if ($("#scrapToggleBtn")) $("#scrapToggleBtn").addEventListener("click", () => setTab("scraps"));
   $("#scrapCopyBtn").addEventListener("click", () => {
     if (SCRAPS.size === 0) { toast("스크랩한 제품이 아직 없어요 — 카드의 ★를 눌러 담아 보세요"); return; }
-    if (!requireAuth(AUTH_GATE_TEXT.scrapCopy)) return;
+    if (!requireAuth(AUTH_GATE_TEXT.scrapCopy, "scrap_copy")) return;
     copyText(scrapSummaryText(), `스크랩 ${fmt(SCRAPS.size)}건을 카톡용으로 복사했습니다`);
   });
   $("#scrapClearBtn").addEventListener("click", () => {
@@ -3951,7 +4294,8 @@ function bind() {
   });
   $("#scrapCsvBtn").addEventListener("click", e => {
     if (SCRAPS.size === 0) { if (e && e.preventDefault) e.preventDefault(); toast("스크랩한 제품이 아직 없어요"); return; }
-    if (!requireAuth(AUTH_GATE_TEXT.scrapCsv)) { if (e && e.preventDefault) e.preventDefault(); }
+    if (!requireAuth(AUTH_GATE_TEXT.scrapCsv, "scrap_csv")) { if (e && e.preventDefault) e.preventDefault(); return; }
+    trackEvent("feature_use", { feature: "csv" });
   });
   $("#scrapInsightCopyBtn").addEventListener("click", () => {
     const list = scrapList();
@@ -4044,6 +4388,7 @@ function bind() {
   bindV71();
   bindAuth();
   bindLab();
+  bindOnboarding();
 }
 
 /* ---------------- keyboard shortcuts: / 검색, Esc 초기화 ---------------- */
@@ -4066,6 +4411,8 @@ function bindShortcuts() {
       if (rpEl && !rpEl.hidden) { closeReportModal(); return; }
       const pvEl = $("#privacyOverlay");
       if (pvEl && !pvEl.hidden) { closePrivacyModal(); return; }
+      const obEl = $("#onboardOverlay");
+      if (obEl && !obEl.hidden) { closeOnboarding(true); return; }
       const ovEl = $("#authOverlay");
       if (ovEl && !ovEl.hidden) { closeAuthModal(); return; }
       const inp = $("#searchInput");
@@ -4108,8 +4455,13 @@ function bindV80() {
       const t = e && e.target;
       if (!t || !t.closest) return;
       const ao = t.closest("[data-authopen]");
-      if (ao) { openAuthModal(AUTH_GATE_TEXT.db); return; }
-      if (t.closest("[data-dbretry]")) { if (isAuthed()) dbFetch(false); else { loadPreview().then(() => renderGrid()); } return; }
+      if (ao) {
+        const kind = ao.getAttribute ? (ao.getAttribute("data-authopen") || "1") : "1";
+        if (kind === "preview") openAuthModal(AUTH_GATE_TEXT.previewGate, "preview_gate");
+        else openAuthModal(AUTH_GATE_TEXT.db, "gate");
+        return;
+      }
+      if (t.closest("[data-dbretry]")) { if (isAuthed()) dbFetch(false); else if (PV_RPC_OK) previewFetch(); else { loadPreview().then(() => renderGrid()); } return; }
       if (t.closest("[data-statsretry]")) { retryStats(); return; }
       const cdb = t.closest("[data-caldaydb]");
       if (cdb) { const iso = cdb.dataset.caldaydb; setState({ month: null, keywords: [], category: null, brand: "", price: null, q: "", preset: null, season: null, itemType: null, subcat: null, dateFrom: iso, dateTo: iso }, { tab: "db" }); return; }
@@ -4121,6 +4473,10 @@ function bindV80() {
 async function boot() {
   THEME = themeRead();
   themeApply();
+  const anReturning = anWasReturning();
+  AN_RETURNING = anReturning;
+  anMarkSeen();
+  if (anReturning) trackEvent("return_visit", {});
   loadPins();
   loadTableCols();
   loadMyPresets();
