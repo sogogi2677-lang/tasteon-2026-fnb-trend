@@ -1,10 +1,11 @@
-/* TASTE ON · v7.3 최소 서비스워커
+/* TASTE ON · v8.0 최소 서비스워커 — 오프라인 셸(HTML·CSS·manifest·아이콘)만 캐시, Supabase 응답 캐시 0
    - 오프라인 셸(HTML·manifest·아이콘)만 캐시한다.
    - DB·인증·트렌드 등 외부 API 응답은 절대 캐시하지 않는다(항상 네트워크). */
-const CACHE_NAME = "tasteon-shell-v73";
+const CACHE_NAME = "tasteon-shell-v80";
 const SHELL = [
   "./",
   "./index.html",
+  "./styles.css",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png",
