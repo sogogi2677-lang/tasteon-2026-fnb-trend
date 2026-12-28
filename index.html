@@ -109,7 +109,7 @@ a{color:inherit}
 .chart-title{font-family:var(--serif);font-weight:800;font-size:18px;line-height:1.35;margin:0 0 3px;letter-spacing:-.01em}
 .chart-note{font-size:11.5px;line-height:1.55;color:var(--sub);margin:0 0 13px;word-break:keep-all}
 .chart-legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
-.lg-item{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 10px}
+.lg-item{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:999px;padding:0 12px;min-height:40px}
 .lg-item i{width:9px;height:9px;border-radius:3px;display:inline-block}
 .lg-item:hover,.lg-item.active{border-color:var(--ink)}
 .lg-item.active{background:var(--ink);color:#fff}
@@ -206,11 +206,11 @@ a{color:inherit}
 .active-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:0}
 .active-bar:empty{display:none}
 .ac-label{font-size:11px;font-weight:700;color:var(--sub);margin-right:2px}
-.ac-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700}
+.ac-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:0 12px;min-height:40px;font-size:12px;font-weight:700}
 .ac-chip span.x{font-family:var(--mono);font-weight:600;color:var(--accent-ink)}
 .ac-chip:hover{background:var(--ink);color:#fff}
 .ac-chip:hover span.x{color:#FF8A55}
-.ac-clear{border:0;background:transparent;color:var(--sub);font-size:12px;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:6px 4px}
+.ac-clear{border:0;background:transparent;color:var(--sub);font-size:12px;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:0 6px;min-height:40px}
 
 .result-bar{display:flex;justify-content:space-between;align-items:flex-end;gap:8px 14px;flex-wrap:wrap;margin:18px 2px 10px}
 .result-count{font-family:var(--serif);font-weight:700;font-size:17px;line-height:1.3}
@@ -248,7 +248,7 @@ a{color:inherit}
 /* ---------- table view ---------- */
 .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
 .db-table{width:100%;border-collapse:collapse;min-width:1000px;table-layout:fixed;font-size:12.5px}
-.db-table thead th:nth-child(1){width:42px}
+.db-table thead th:nth-child(1){width:48px}
 .db-table thead th:nth-child(2){width:74px}
 .db-table thead th:nth-child(3){width:96px}
 .db-table thead th:nth-child(4){width:100px}
@@ -321,13 +321,13 @@ a{color:inherit}
 .btn.disabled{opacity:.4;pointer-events:none}
 
 .card-brand .scrap-btn{margin-left:auto}
-.scrap-btn{width:34px;height:34px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--muted);font-size:16px;line-height:1;display:inline-flex;align-items:center;justify-content:center;padding:0;flex:0 0 auto}
+.scrap-btn{width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--muted);font-size:17px;line-height:1;display:inline-flex;align-items:center;justify-content:center;padding:0;flex:0 0 auto}
 .scrap-btn:hover{border-color:var(--accent);color:var(--accent)}
 .scrap-btn.on{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
-.db-table th.th-scrap{width:46px}
+.db-table th.th-scrap{width:48px}
 .db-table th .th-static{display:block;padding:11px 10px;color:var(--muted)}
-.db-table td.t-scrap{width:46px;text-align:center;padding-top:6px;padding-bottom:6px}
-.db-table td.t-scrap .scrap-btn{width:30px;height:30px;font-size:14px}
+.db-table td.t-scrap{width:48px;text-align:center;padding:4px}
+.db-table td.t-scrap .scrap-btn{width:40px;height:40px;font-size:16px}
 
 .cmp-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:0 0 14px}
 .cmp-field{display:flex;flex-direction:column;gap:5px;flex:1 1 190px;max-width:280px}
@@ -374,7 +374,7 @@ html{scroll-padding-top:118px}
 .sh-name{font-weight:800;letter-spacing:.02em;font-size:14.5px}
 .sh-sub{font-size:12.5px;font-weight:600;color:#A1A1AA;letter-spacing:-.005em}
 .year-chips{display:inline-flex;gap:5px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:3px}
-.year-chip{border:0;background:transparent;color:#A1A1AA;font-size:12px;font-weight:700;padding:7px 12px;border-radius:999px;white-space:nowrap;min-height:32px}
+.year-chip{border:0;background:transparent;color:#A1A1AA;font-size:12px;font-weight:700;padding:0 12px;border-radius:999px;white-space:nowrap;min-height:40px}
 .year-chip.active{background:#fff;color:var(--ink)}
 .year-chip:hover{color:#fff}
 .year-chip.active:hover{color:var(--ink)}
