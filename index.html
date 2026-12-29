@@ -81,6 +81,20 @@
       </div>
     </header>
 
+    <!-- ⓪ v8.7 최근 3일 신상 (오늘/최근 3일/7일 · 오늘 KST 제품 NEW 배지 상단 고정) -->
+    <section class="new3-sec" id="homeNew3" aria-labelledby="t-new3">
+      <div class="new3-head">
+        <h2 id="t-new3">🆕 최근 3일 신상</h2>
+        <div class="new3-seg" role="tablist" aria-label="신상 기간 선택">
+          <button type="button" class="new3-tab" data-new3="1" role="tab" aria-selected="false">오늘</button>
+          <button type="button" class="new3-tab active" data-new3="3" role="tab" aria-selected="true">최근 3일</button>
+          <button type="button" class="new3-tab" data-new3="7" role="tab" aria-selected="false">7일</button>
+        </div>
+      </div>
+      <div class="new3-list" id="new3List"><div class="new3-state">최근 신상 불러오는 중…</div></div>
+      <div class="new3-foot" id="new3Foot"></div>
+    </section>
+
     <!-- ① 10초 통합 검색 -->
     <section class="hero-search home-search" id="homeSearchZone" aria-label="10초 통합 검색">
       <form class="hs-box" id="heroSearchForm" role="search">
@@ -678,6 +692,10 @@
       <p>사이트 운영 대시보드와 일본·대만 편의점 선행 레이더 — 관리자 로그인 세션으로 서버에서 실시간으로 불러옵니다.</p>
     </div>
     <div class="lab-ops" id="labOps" aria-label="사이트 운영 대시보드">
+      <section class="lab-ops-card" id="labOpsStatus" aria-labelledby="labOpsStTitle">
+        <div class="lab-ops-head"><h3 id="labOpsStTitle">🛰️ 수집 · 운영 현황 <span class="lab-ops-tag">KST</span></h3><button type="button" class="btn lab-ops-refresh" data-labopsrefresh="1">새로고침</button></div>
+        <div class="lab-ops-body" id="labStatusBody"><div class="lab-state">불러오는 중…</div></div>
+      </section>
       <section class="lab-ops-card" id="labOpsAnalytics" aria-labelledby="labOpsAnTitle">
         <div class="lab-ops-head"><h3 id="labOpsAnTitle">📊 전환 · 행동 요약 <span class="lab-ops-tag">최근 7일</span></h3><button type="button" class="btn lab-ops-refresh" data-labopsrefresh="1">새로고침</button></div>
         <div class="lab-ops-body" id="labAnalyticsBody"><div class="lab-state">불러오는 중…</div></div>
@@ -845,10 +863,11 @@
 · 제품 DB 비로그인: GET /rest/v1/products → RLS 최신 20건 미리보기 + 로그인 안내
 · 제품 DB 로그인 회원: POST rpc/search_products_v2 (요청당 최대 50건 · 서버 검색/필터/정렬)
 · 브랜드 비교: rpc/get_brand_stats · 중복 검사: rpc/get_term_stats · Lab: 관리자 JWT 전용 테이블 */
-const REALTIME_LOCAL = {"updated_at":"2026-12-28T11:40:17+00:00","top_news_keywords":[{"keyword":"커피","count":14},{"keyword":"품절","count":11},{"keyword":"CU","count":8},{"keyword":"대란","count":8},{"keyword":"빵","count":8},{"keyword":"GS25","count":7},{"keyword":"딸기","count":7},{"keyword":"버터","count":7},{"keyword":"세븐일레븐","count":6},{"keyword":"치킨","count":5},{"keyword":"케이크","count":5},{"keyword":"투썸","count":5}],"news_articles_count":261,"google_trends_kr_count":10};
-const DATA_META = {"builtAt":"2026-12-29T08:44:42+09:00","tz":"Asia/Seoul","updatedLabel":"2026.12.29 08:34 KST","scopeLine":"수록 제품 4,531건 (2026년 집중 · 이전 출시품 일부 포함)","trendsUpdatedLabel":"2026.12.28 20:40 KST","trendsShort":"2026.12.28 20:40 KST 갱신","trendsWindow":"최근 7일","trendsArticles":261,"trendsKeywords":12,"products":4531};
+const REALTIME_LOCAL = {"updated_at":"2026-12-29T02:38:22+00:00","top_news_keywords":[{"keyword":"라면","count":17},{"keyword":"커피","count":14},{"keyword":"CU","count":12},{"keyword":"품절","count":12},{"keyword":"GS25","count":8},{"keyword":"대란","count":8},{"keyword":"빵","count":8},{"keyword":"버터","count":7},{"keyword":"딸기","count":5},{"keyword":"우유","count":5},{"keyword":"치킨","count":5},{"keyword":"투썸","count":5}],"news_articles_count":304,"google_trends_kr_count":10};
+const DATA_META = {"builtAt":"2026-12-29T11:42:18+09:00","tz":"Asia/Seoul","updatedLabel":"2026.12.29 08:34 KST","scopeLine":"수록 제품 4,531건 (2026년 집중 · 이전 출시품 일부 포함)","trendsUpdatedLabel":"2026.12.29 11:38 KST","trendsShort":"2026.12.29 11:38 KST 갱신","trendsWindow":"최근 7일","trendsArticles":304,"trendsKeywords":12,"products":4531};
 let STATS = null;
 let STATS_ERR = "";
+let COLLECTION = null;   /* v8.7: 마지막 정상 수집 성공 시각(KST) — 공개 RPC get_collection_status */
 let PREVIEW = [];
 let DATA = [];
 let DB_TOTAL = 0;
@@ -1846,11 +1865,7 @@ const SEASON_EVENTS = [
 ];
 const HIT_EXCLUDE = ["편의점 간편식·도시락", "카페·베이커리 신메뉴"];
 function ddayLabel(dateStr) {
-const p = String(dateStr).split("-").map(Number);
-const now = new Date();
-const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-const target = new Date(p[0], p[1] - 1, p[2]);
-const days = Math.round((target - today) / 86400000);
+const days = dateDiffDays(dateStr);
 if (days > 0) return { days: days, text: "D-" + days };
 if (days === 0) return { days: 0, text: "D-DAY" };
 return { days: days, text: "D+" + Math.abs(days) };
@@ -2677,15 +2692,29 @@ const mLatest = $("#monthlyLatest");
 if (mLatest) mLatest.innerHTML = latest.map(p => `<div class="mini-row"><div class="mr-l"><b>${esc(p.name)}</b><span>${esc(p.brand)} · ${esc(p.category)}${p.age19 ? " · 19세 이상" : ""}</span></div><div class="mr-r">${esc(p.dateLabel)}<br>${esc(p.price)}</div></div>`).join("");
 }
 /* ---------------- 🔒 Lab (관리자 전용 · 일본·대만 선행 레이더) ----------------
-· 탭·패널은 sogogi2677@gmail.com Supabase 로그인 상태에서만 노출된다.
+· 탭·패널은 관리자 계정 Supabase 로그인 상태에서만 노출된다.
+· 관리자 여부는 클라이언트에 이메일을 하드코딩하지 않고 서버 RPC is_admin() (auth.jwt()->>'email' 검증)로 확인한다.
 · 데이터는 공개 HTML/JS에 넣지 않고, 로그인 JWT로 REST에서 실시간 조회한다.
 · 서버 RLS가 비로그인·일반 회원에게 0행을 반환하므로 이중 잠금(UI는 보조). */
-const LAB_ADMIN_EMAIL = "sogogi2677@gmail.com";
 const LAB_TABLE = "global_" + "radar";
 const LAB = { rows: null, loading: false, loaded: false, error: "", country: "ALL", chain: "ALL" };
+let LAB_ADMIN_OK = false;
+let LAB_ADMIN_TOKEN = "";
+async function loadLabAdminFlag() {
+if (!isAuthed()) { LAB_ADMIN_OK = false; LAB_ADMIN_TOKEN = ""; refreshLabTab(); return false; }
+const tok = AUTH.session.access_token;
+if (LAB_ADMIN_TOKEN === tok) return LAB_ADMIN_OK;
+LAB_ADMIN_TOKEN = tok;
+try {
+const r = await sbRpc("is_admin", {}, true);
+LAB_ADMIN_OK = !!(r && r.ok && r.data === true);
+} catch (err) { LAB_ADMIN_OK = false; }
+refreshLabTab();
+if (LAB_ADMIN_OK && typeof location !== "undefined" && /[#&]tab=lab/.test(location.hash || "") && state.tab !== "lab") setTab("lab");
+return LAB_ADMIN_OK;
+}
 function isLabAdmin() {
-const em = String((AUTH.session && AUTH.session.email) || "").trim().toLowerCase();
-return !!(isAuthed() && em === LAB_ADMIN_EMAIL);
+return !!(isAuthed() && LAB_ADMIN_OK);
 }
 function refreshLabTab() {
 const on = isLabAdmin();
@@ -2694,8 +2723,8 @@ if (btn) btn.hidden = !on;
 if (!on) {
 /* 로그아웃 시 Lab 데이터(선행 레이더 + 운영 대시보드) 즉시 비움 */
 LAB.rows = null; LAB.loaded = false; LAB.error = "";
-LAB_OPS.an = null; LAB_OPS.fb = null; LAB_OPS.anLoaded = false; LAB_OPS.fbLoaded = false;
-LAB_OPS.anLoading = false; LAB_OPS.fbLoading = false; LAB_OPS.anError = ""; LAB_OPS.fbError = "";
+LAB_OPS.an = null; LAB_OPS.fb = null; LAB_OPS.st = null; LAB_OPS.anLoaded = false; LAB_OPS.fbLoaded = false; LAB_OPS.stLoaded = false;
+LAB_OPS.anLoading = false; LAB_OPS.fbLoading = false; LAB_OPS.stLoading = false; LAB_OPS.anError = ""; LAB_OPS.fbError = ""; LAB_OPS.stError = "";
 renderLabOps();
 }
 if (!on && state.tab === "lab") { state.tab = "home"; applyTabVisibility(); syncHash(); }
@@ -2785,7 +2814,7 @@ if (ro) { loadLabOps(true); return; }
 
 
 /* ---------------- v8.3 🔒 Lab 운영 대시보드 (관리자 전용 · 전환/행동 요약 + 접수된 제보·문의) ---------------- */
-const LAB_OPS = { an: null, anLoading: false, anLoaded: false, anError: "", fb: null, fbLoading: false, fbLoaded: false, fbError: "" };
+const LAB_OPS = { an: null, anLoading: false, anLoaded: false, anError: "", fb: null, fbLoading: false, fbLoaded: false, fbError: "", st: null, stLoading: false, stLoaded: false, stError: "" };
 const LAB_FEATURE_LABEL = { calendar: "캘린더", analytics: "분석 차트", compare: "브랜드 비교", dupe: "중복 검사", csv: "CSV 다운로드", scrap: "스크랩", png: "차트 PNG 저장", feedback: "제보·문의" };
 const LAB_FB_LABEL = { new_product: "신상 제보", error_report: "오류 신고", suggestion: "기능 건의", inquiry: "일반 문의" };
 function labPct(r) { const n = Number(r || 0); return (Math.round(n * 1000) / 10).toFixed(1) + "%"; }
@@ -2804,10 +2833,53 @@ const v = x && x.count != null ? x.count : 0;
 return `<span class="lab-op-chip"><b>${esc(k)}</b> ${fmt(Number(v) || 0)}</span>`;
 }).join("") + `</div>`;
 }
+function labStatusHTML(st) {
+const c = st.collection || {}, t = st.today || {}, q = st.quality || {}, ov = st.overseas || {}, cl = st.changelog || {};
+const num = (v) => v == null ? "—" : fmt(Number(v) || 0);
+const kk = (s) => s ? labKst(s) : "—";
+const stMap = { success: "성공", fail: "실패", skipped: "건너뜀" };
+const jobs = c.jobs || {};
+const jobRows = Object.keys(jobs).map(function(k) {
+const j = jobs[k];
+const nm = k === "trends" ? "뉴스·트렌드 수집" : (k === "snapshot" ? "일별 스냅샷" : k);
+return `<div class="lab-op-row"><span>${esc(nm)}</span><b>${esc(stMap[j.last_status] || j.last_status || "—")}</b><i>성공 ${esc(kk(j.last_success_kst))}${j.last_attempt_kst ? " · 최근 시도 " + esc(kk(j.last_attempt_kst)) : ""}</i></div>`;
+}).join("");
+const recent = (cl.recent || []).slice().reverse().map(function(x) {
+const sign = (Number(x.delta) > 0 ? "+" : "") + (Number(x.delta) || 0);
+return `<div class="lab-op-row"><span>${esc(kk(x.ts_kst).slice(5, 16))} · ${esc(x.action || "")}</span><b>${esc(sign)}</b><i>${esc(String(x.summary || "").slice(0, 70))}</i></div>`;
+}).join("") || `<p class="lab-op-empty">변경 이력 없음</p>`;
+const chk = (q.checks || []).filter(function(x) { return x.status !== "pass"; }).map(function(x) { return String(x.title || "") + " " + String(x.detail || ""); });
+const qLbl = q.status === "pass" ? "PASS" : q.status === "warn" ? "주의(WARN)" : q.status === "fail" ? "실패(FAIL)" : "—";
+const fbTotal = st.feedback && st.feedback.total != null ? st.feedback.total : (Array.isArray(LAB_OPS.fb) ? LAB_OPS.fb.length : null);
+return `<div class="lab-op-kpis">`
++ `<div class="lab-op-kpi"><span>오늘 신규 출시</span><b>${num(t.release_count)}</b><i>${esc(t.date_kst || "")} KST</i></div>`
++ `<div class="lab-op-kpi"><span>오늘 신규 등록</span><b>${num(t.added_count)}</b><i>DB 등록 기준</i></div>`
++ `<div class="lab-op-kpi"><span>총 수록 제품</span><b>${num(t.total_products)}</b><i>${num(t.total_brands)}개 브랜드</i></div>`
++ `<div class="lab-op-kpi"><span>해외 선행 레이더</span><b>${num(ov.total)}</b><i>🇯🇵 ${num(ov.jp)} · 🇹🇼 ${num(ov.tw)} · 한국 미출시 ${num(ov.kr_unreleased)}</i></div>`
++ `</div>`
++ `<div class="lab-op-funnel">`
++ `<div class="lab-op-row"><span>자동 수집 마지막 성공 (KST)</span><b>${esc(kk(c.last_success_kst))}</b></div>`
++ `<div class="lab-op-row"><span>마지막 시도</span><b>${esc(stMap[c.last_status] || c.last_status || "—")}</b><i>${esc(kk(c.last_attempt_kst))}${c.last_job ? " · " + esc(c.last_job) : ""}</i></div>`
++ jobRows
++ `</div>`
++ `<div class="lab-op-grid">`
++ `<div class="lab-op-block"><h4>수정 · 삭제 이력 <span class="lab-ops-tag">최근 ${num(cl.total)}건 중</span></h4>${recent}</div>`
++ `<div class="lab-op-block"><h4>품질 자동 점검</h4><div class="lab-op-row"><span>${esc(kk(q.checked_at_kst))}</span><b>${esc(qLbl)}</b><i>PASS ${num(q.pass)} · WARN ${num(q.warn)} · FAIL ${num(q.fail)}</i></div>${chk.length ? `<p class="lab-op-empty">${esc(chk.join(" / ").slice(0, 150))}</p>` : ""}</div>`
++ `<div class="lab-op-block"><h4>사용자 제보 · 문의</h4><div class="lab-op-row"><span>접수된 제보·문의</span><b>${fbTotal == null ? "—" : fmt(Number(fbTotal) || 0)}</b><i>아래 목록에서 상세 확인</i></div></div>`
++ `</div>`
++ `<p class="lab-op-foot">운영 현황 동기화 ${esc(kk(st.updated_at_kst))} KST</p>`;
+}
 function renderLabOps() {
-const aBox = $("#labAnalyticsBody"), fBox = $("#labFeedbackBody");
-if (!aBox && !fBox) return;
-if (!isLabAdmin()) { if (aBox) aBox.innerHTML = ""; if (fBox) fBox.innerHTML = ""; return; }
+const sBox = $("#labStatusBody"), aBox = $("#labAnalyticsBody"), fBox = $("#labFeedbackBody");
+if (!aBox && !fBox && !sBox) return;
+if (!isLabAdmin()) { if (sBox) sBox.innerHTML = ""; if (aBox) aBox.innerHTML = ""; if (fBox) fBox.innerHTML = ""; return; }
+if (sBox) {
+const st = LAB_OPS.st;
+if (LAB_OPS.stLoading && !st) sBox.innerHTML = '<div class="lab-state">불러오는 중…</div>';
+else if (LAB_OPS.stError && !st) sBox.innerHTML = '<div class="lab-state lab-err">' + esc(LAB_OPS.stError) + ' <button type="button" class="btn" data-labopsrefresh="1">다시 불러오기</button></div>';
+else if (!st) sBox.innerHTML = '<div class="lab-state">불러오는 중…</div>';
+else sBox.innerHTML = labStatusHTML(st);
+}
 if (aBox) {
 const a = LAB_OPS.an;
 if (LAB_OPS.anLoading && !a) aBox.innerHTML = '<div class="lab-state">불러오는 중…</div>';
@@ -2866,8 +2938,17 @@ async function loadLabOps(force) {
 if (!isLabAdmin()) return false;
 const tok = AUTH.session && AUTH.session.access_token;
 if (!tok) return false;
-if (force) { LAB_OPS.anLoaded = false; LAB_OPS.fbLoaded = false; LAB_OPS.anError = ""; LAB_OPS.fbError = ""; }
+if (force) { LAB_OPS.anLoaded = false; LAB_OPS.fbLoaded = false; LAB_OPS.stLoaded = false; LAB_OPS.anError = ""; LAB_OPS.fbError = ""; LAB_OPS.stError = ""; }
 const jobs = [];
+if (!LAB_OPS.stLoaded && !LAB_OPS.stLoading) {
+LAB_OPS.stLoading = true;
+jobs.push(authFetch("/rest/v1/ops_status?id=eq.1&select=payload,updated_at", { token: tok }).then(function(r) {
+LAB_OPS.stLoading = false;
+if (r && r.ok && Array.isArray(r.data) && r.data[0] && r.data[0].payload) { LAB_OPS.st = r.data[0].payload; LAB_OPS.stLoaded = true; LAB_OPS.stError = ""; }
+else LAB_OPS.stError = "서버에서 운영 현황을 불러오지 못했어요 (" + ((r && r.status) || "network") + ")";
+renderLabOps();
+}).catch(function() { LAB_OPS.stLoading = false; LAB_OPS.stError = "네트워크 연결을 확인한 뒤 다시 시도해 주세요"; renderLabOps(); }));
+}
 if (!LAB_OPS.anLoaded && !LAB_OPS.anLoading) {
 LAB_OPS.anLoading = true;
 jobs.push(authFetch("/rest/v1/rpc/get_analytics_summary", { method: "POST", token: tok, body: { p_days: 7 } }).then(function(r) {
@@ -2940,6 +3021,7 @@ if (tab === "scraps") renderScraps();
 else if (tab === "db") { scheduleDbFetch(); if (opts && opts.focusSearch) { const inp = $("#searchInput"); if (inp && inp.focus) inp.focus(); } }
 else if (tab === "report") { renderMonthlyReport(); applyRepTab(); }
 else if (tab === "calendar") renderCalendar();
+else if (tab === "home") { renderNew3(); if (!NEW3.cache[new3Key(NEW3.days)]) loadNew3(NEW3.days); }
 else if (tab === "lab") { renderLab(); if (isLabAdmin() && !LAB.loaded && !LAB.loading) loadLabRadar(false); if (isLabAdmin()) loadLabOps(false); }
 else if (tab === "charts") updateSwipeFades();
 if (tabChanged) {
@@ -3400,6 +3482,7 @@ if (el.classList) el.classList.toggle("gated", !on);
 if (el.setAttribute) el.setAttribute("data-gated", on ? "false" : "true");
 });
 refreshLabTab();
+if (on) loadLabAdminFlag(); else { LAB_ADMIN_OK = false; LAB_ADMIN_TOKEN = ""; }
 const was = AUTH._uiOn;
 AUTH._uiOn = on;
 if (was !== undefined && was !== on) {
@@ -3816,20 +3899,36 @@ return scored.slice(0, 5).map(o => o.x);
 }
 
 /* ---------- 6) 홈: 모닝 브리핑 벤토 5블록 ---------- */
-function todayISO() { const n = new Date(); return n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getDate()).padStart(2, "0"); }
-function isoDaysAgo(days) { const n = new Date(); const d = new Date(n.getFullYear(), n.getMonth(), n.getDate() - days); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+/* v8.7: 날짜 기준을 KST(UTC+9)로 통일 — 기기 시간대(호주 등)와 무관하게 한국 날짜를 쓴다 */
+function kstParts(shiftDays) { const k = new Date(Date.now() + 9 * 3600000 + (shiftDays || 0) * 86400000); return { y: k.getUTCFullYear(), m: k.getUTCMonth() + 1, d: k.getUTCDate() }; }
+function isoOfParts(p) { return p.y + "-" + String(p.m).padStart(2, "0") + "-" + String(p.d).padStart(2, "0"); }
+function todayISO() { return isoOfParts(kstParts(0)); }
+function isoDaysAgo(days) { return isoOfParts(kstParts(-(days || 0))); }
 function dateDiffDays(iso) {
 const p = String(iso).split("-").map(Number);
-const n = new Date(); const today = new Date(n.getFullYear(), n.getMonth(), n.getDate());
-const t = new Date(p[0], p[1] - 1, p[2]);
+const k = kstParts(0);
+const today = Date.UTC(k.y, k.m - 1, k.d);
+const t = Date.UTC(p[0], p[1] - 1, p[2]);
 return Math.round((t - today) / 86400000);
+}
+async function loadCollectionStatus() {
+try {
+const r = await sbRpc("get_collection_status", {}, false);
+if (r && r.ok && r.data && typeof r.data === "object") { COLLECTION = r.data; return true; }
+} catch (err) {}
+COLLECTION = null;
+return false;
 }
 function renderHomeMeta() {
 const el = $("#homeMeta"); if (!el) return;
 const m = (typeof DATA_META !== "undefined" && DATA_META) || {};
-const upd = (STATS && STATS.updated_at) ? kstLabel(STATS.updated_at) : (m.updatedLabel || "—");
+const cs = COLLECTION || {};
+/* v8.7: 화면 업데이트 시각 = 실제 마지막 정상 수집 성공 시각(KST). 수집 실패해도 성공 시각은 그대로 둔다. */
+const okLbl = cs.last_success_kst ? kstLabel(cs.last_success_kst) : "";
+const upd = okLbl || ((STATS && STATS.updated_at) ? kstLabel(STATS.updated_at) : (m.updatedLabel || "—"));
 const total = (STATS && STATS.total_products) ? fmt(STATS.total_products) : "4,531";
-el.innerHTML = `<span class="hm-dot" aria-hidden="true"></span>최종 업데이트 <b>${esc(upd)}</b><span class="sep">·</span>수록 제품 ${total}건 (2026년 집중 · 이전 출시품 일부 포함)`;
+const failNote = cs.last_status === "fail" ? ` <span class="hm-warn">⚠ 최근 수집 실패${cs.last_attempt_kst ? " (" + esc(kstLabel(cs.last_attempt_kst).replace(" KST", "")) + ")" : ""} — 마지막 성공 시각 표시 중</span>` : "";
+el.innerHTML = `<span class="hm-dot" aria-hidden="true"></span>최종 수집 성공 <b>${esc(upd)}</b>${failNote}<span class="sep">·</span>수록 제품 ${total}건 (2026년 집중 · 이전 출시품 일부 포함)`;
 }
 function kstLabel(iso) {
 const d = new Date(iso); if (isNaN(d.getTime())) return "";
@@ -3911,6 +4010,59 @@ box.innerHTML = `<div class="bento-head"><h3 class="bento-title">다음 시즌 D
 }
 function renderHomeBento() { renderHomeMeta(); renderBentoKeywords(); renderBentoNew(); renderBentoDday(); }
 
+/* ---------- v8.7 홈 상단 🆕 최근 3일 신상 (오늘/최근 3일/7일 · 오늘 KST 신상 NEW 배지 상단 고정) ---------- */
+let NEW3 = { days: 3, cache: {}, seq: 0, loading: false };
+function new3Range(days) { return { from: isoDaysAgo((days || 3) - 1), to: todayISO() }; }
+function new3Key(days) { const r = new3Range(days); return r.from + "|" + r.to; }
+async function loadNew3(days, force) {
+const d = days || NEW3.days; const range = new3Range(d); const key = range.from + "|" + range.to;
+if (!force && NEW3.cache[key]) { renderNew3(d); return; }
+const seq = ++NEW3.seq; NEW3.loading = true; renderNew3(d);
+try {
+const r = await sbRpc("search_products_preview", { p_date_from: range.from, p_date_to: range.to, p_sort: "recent", p_limit: 50 }, false);
+if (seq !== NEW3.seq) return;
+if (r && r.ok && r.data && Array.isArray(r.data.items)) {
+NEW3.cache[key] = { total: Number(r.data.total != null ? r.data.total : r.data.total_count) || 0, items: r.data.items.map(mapPreviewRow), error: false };
+} else { NEW3.cache[key] = { total: 0, items: [], error: true }; }
+} catch (err) { if (seq === NEW3.seq) NEW3.cache[key] = { total: 0, items: [], error: true }; }
+if (seq !== NEW3.seq) return;
+NEW3.loading = false; renderNew3(d);
+}
+function new3Sorted(items, today) {
+return items.slice().sort(function(a, b) {
+const at = a.date === today ? 1 : 0, bt = b.date === today ? 1 : 0;
+if (at !== bt) return bt - at;
+if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+return a.id < b.id ? 1 : -1;
+});
+}
+function new3RowHTML(p, isToday) {
+const badge = isToday ? ' <span class="new3-badge">NEW</span>' : "";
+const md = String(p.date || "").slice(5).replace("-", ".");
+return `<button type="button" class="new3-row" data-homeq="${esc(p.name)}" aria-label="${esc(p.brand)} ${esc(p.name)} 제품 DB에서 보기">
+      <span class="new3-date">${esc(md)}</span>
+      <span class="new3-main"><b class="new3-name">${esc(p.name)}${badge}</b><span class="new3-meta">${esc(p.brand)} · ${esc(p.category)}${p.price && p.price !== "미공개" ? " · " + esc(p.price) : ""}</span></span>
+      <span class="new3-go" aria-hidden="true">→</span>
+    </button>`;
+}
+function renderNew3(days) {
+const d = days || NEW3.days; const box = $("#new3List"), foot = $("#new3Foot"); if (!box) return;
+const tabs = document.querySelectorAll ? document.querySelectorAll("#homeNew3 .new3-tab") : [];
+for (let i = 0; i < tabs.length; i++) { const on = tabs[i].dataset.new3 === String(d); tabs[i].classList.toggle("active", on); tabs[i].setAttribute("aria-selected", on ? "true" : "false"); }
+const range = new3Range(d), key = range.from + "|" + range.to, c = NEW3.cache[key];
+if (!c) { box.innerHTML = `<div class="new3-state">최근 신상 불러오는 중…</div>`; if (foot) foot.innerHTML = ""; return; }
+if (c.error) { box.innerHTML = `<div class="new3-state">최근 신상을 불러오지 못했어요. <button type="button" class="btn" data-new3retry="1">다시 불러오기</button></div>`; if (foot) foot.innerHTML = ""; return; }
+if (!c.total || !c.items.length) {
+box.innerHTML = `<div class="new3-empty"><p>최근 집계 대기 중 — 최신 등록 제품 보기</p><button type="button" class="btn btn-accent new3-latest" data-new3latest="1">최신 등록 제품 보기 →</button></div>`;
+if (foot) foot.innerHTML = ""; return;
+}
+const today = todayISO();
+const list = new3Sorted(c.items, today);
+const shown = list.slice(0, 6);
+box.innerHTML = shown.map(function(p) { return new3RowHTML(p, p.date === today); }).join("");
+if (foot) foot.innerHTML = `<span class="new3-count">${d === 1 ? "오늘" : "최근 " + d + "일"} ${fmt(c.total)}건${c.total > shown.length ? " · 상위 " + shown.length + "건" : ""}</span><button type="button" class="new3-all" data-new3all="1" data-from="${range.from}" data-to="${range.to}">${fmt(c.total)}건 전체 보기 →</button>`;
+}
+
 function renderSeasonStrip() {
 const box = $("#seasonStrip"); if (!box) return;
 box.innerHTML = SEASON_META.map(s => {
@@ -3989,7 +4141,7 @@ if (d <= 14) return { cls: "free", text: "무료" };
 return { cls: "lock", text: "선점권 예고" };
 }
 function calendarShift(delta) {
-if (!state.calM) { const n = new Date(); state.calY = n.getFullYear(); state.calM = n.getMonth() + 1; }
+if (!state.calM) { const n = kstParts(0); state.calY = n.y; state.calM = n.m; }
 let idx = (state.calY - 2026) * 12 + (state.calM - 1) + delta;
 idx = Math.max(0, Math.min(calBoundsIdx(), idx));
 state.calY = 2026 + Math.floor(idx / 12); state.calM = (idx % 12) + 1;
@@ -3997,7 +4149,7 @@ renderCalendar();
 }
 function renderCalendar() {
 const grid = $("#calGrid"); if (!grid) return;
-if (!state.calY || !state.calM) { const n = new Date(); state.calY = Math.min(2027, Math.max(2026, n.getFullYear())); state.calM = n.getMonth() + 1; }
+if (!state.calY || !state.calM) { const n = kstParts(0); state.calY = Math.min(2027, Math.max(2026, n.y)); state.calM = n.m; }
 const y = state.calY, m = state.calM;
 const monthStr = String(m).padStart(2, "0"), prefix = y + "-" + monthStr;
 const label = $("#calMonthLabel"); if (label) label.textContent = `${y}년 ${m}월`;
@@ -4377,7 +4529,7 @@ setState({ itemType: state.itemType === v ? null : v });
 /* 캘린더 컨트롤 */
 const cp = $("#calPrev"); if (cp && cp.addEventListener) cp.addEventListener("click", () => calendarShift(-1));
 const cn = $("#calNext"); if (cn && cn.addEventListener) cn.addEventListener("click", () => calendarShift(1));
-const ct = $("#calTodayBtn"); if (ct && ct.addEventListener) ct.addEventListener("click", () => { const n = new Date(); state.calY = Math.min(2027, Math.max(2026, n.getFullYear())); state.calM = n.getMonth() + 1; renderCalendar(); });
+const ct = $("#calTodayBtn"); if (ct && ct.addEventListener) ct.addEventListener("click", () => { const n = kstParts(0); state.calY = Math.min(2027, Math.max(2026, n.y)); state.calM = n.m; renderCalendar(); });
 const cg = $("#calGridBtn"); if (cg && cg.addEventListener) cg.addEventListener("click", () => { state.calView = "grid"; renderCalendar(); });
 const cl = $("#calListBtn"); if (cl && cl.addEventListener) cl.addEventListener("click", () => { state.calView = "list"; renderCalendar(); });
 }
@@ -4865,6 +5017,15 @@ else openAuthModal(AUTH_GATE_TEXT.db, "gate");
 return;
 }
 if (t.closest("[data-dbretry]")) { if (isAuthed()) dbFetch(false); else if (PV_RPC_OK) previewFetch(); else { loadPreview().then(() => renderGrid()); } return; }
+/* v8.7: 홈 최근 3일 신상 — 세그먼트(오늘/3일/7일) · 전체 보기 · 최신 등록 제품 보기 */
+const n3t = t.closest("[data-new3]");
+if (n3t) { NEW3.days = Number(n3t.dataset.new3) || 3; renderNew3(NEW3.days); loadNew3(NEW3.days); return; }
+const n3r = t.closest("[data-new3retry]");
+if (n3r) { loadNew3(NEW3.days, true); return; }
+const n3a = t.closest("[data-new3all]");
+if (n3a) { setState({ month: null, keywords: [], category: null, brand: "", price: null, q: "", preset: null, season: null, itemType: null, subcat: null, noAlcohol: false, dateFrom: n3a.dataset.from, dateTo: n3a.dataset.to, sort: "date_desc" }, { tab: "db" }); return; }
+const n3l = t.closest("[data-new3latest]");
+if (n3l) { resetFilters(); setState({ sort: "date_desc" }, { tab: "db" }); return; }
 if (t.closest("[data-statsretry]")) { retryStats(); return; }
 const cdb = t.closest("[data-caldaydb]");
 if (cdb) { const iso = cdb.dataset.caldaydb; setState({ month: null, keywords: [], category: null, brand: "", price: null, q: "", preset: null, season: null, itemType: null, subcat: null, dateFrom: iso, dateTo: iso }, { tab: "db" }); return; }
@@ -4895,7 +5056,7 @@ handleAuthCallback();
 if (isAuthed()) { try { await fetchAuthUser(); } catch (err) {} }
 const hashHasView = typeof location !== "undefined" && /[#&]v=/.test(location.hash || "");
 if (!isAuthed() && !hashHasView && state.view === "table") state.view = "card";
-const res = await Promise.all([loadStats(), loadPreview(), fetchRealtimeTrends()]);
+const res = await Promise.all([loadStats(), loadPreview(), fetchRealtimeTrends(), loadCollectionStatus()]);
 REALTIME = res[2] || { top_news_keywords: [], news_articles_count: 0 };
 if (res[0] && STATS) { initStatsDerived(); renderStatsUI(); }
 else renderStatsError();
@@ -4907,6 +5068,8 @@ renderColConfig();
 renderAll();
 if (!STATS) renderCompare();
 renderMonthlyReport();
+renderNew3(3);
+loadNew3(3);
 applyTabVisibility();
 applyRepTab();
 updateSwipeFades();
