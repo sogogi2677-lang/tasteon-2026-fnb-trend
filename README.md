@@ -5,6 +5,14 @@
 
 > **바로 보기** → https://tasteon-kr.github.io/
 
+## v8.7 홈 🆕 최근 3일 신상 · KST 날짜 통일 · Lab 서버 검증·운영 현황 카드 · 최종 수집 성공 시각 (2026-12-29)
+
+- **홈 `🆕 최근 3일 신상`**: 홈 상단에 `오늘` / `최근 3일`(기본) / `7일` 세그먼트 — KST 오늘 기준 기간 조회(`search_products_preview`). 오늘 제품은 **NEW** 오렌지(`#FE5200`) 배지로 맨 위 고정, 클릭하면 제품 DB 해당 제품 검색 직행, `N건 전체 보기 →`는 기간 필터로 이동. 0건일 때만 `최근 집계 대기 중 — 최신 등록 제품 보기` 안내.
+- **KST(UTC+9) 날짜 통일**: `todayISO` · `isoDaysAgo` · `dateDiffDays` · 캘린더 기본 연·월을 기기 시간대와 무관하게 KST 기준으로 계산.
+- **최종 수집 성공 시각**: 수집 스크립트(`fetch_trends.py` · `snapshot_daily.py`)가 성공/실패/건너뜀을 `ops-status-log.jsonl`에 기록 → Supabase `ops_status`(1행 · 관리자 전용) → 공개 RPC `get_collection_status()`로 홈이 `최종 수집 성공 … KST` 표시(실패해도 성공 시각 유지 + 경고).
+- **🔒 Lab**: 관리자 판별을 공개 JS 이메일 비교 대신 서버 RPC `is_admin()`으로 전환(이메일 하드코딩 제거). `🛰️ 수집 · 운영 현황` 카드 추가 — 오늘 신규 · 총 수록 · 해외 레이더 · 자동 수집 마지막 성공/실패(KST) · 수정/삭제 이력 · 품질 자동 점검 · 제보·문의.
+- 데이터: `data-changelog.jsonl` · `data_quality_check.py`(품질 자동 점검 10종) · `ops_status.py` 추가 · Supabase `09_v87_ops_status.sql` 적용. 서비스워커 캐시 `tasteon-shell-v87`.
+
 ## v8.6.2 검색 정규화 · 노이즈 삭제 · 1클릭 검색 · 온보딩 직군 필수 (2026-12-29)
 
 - **검색어 정규화**: `public.tasteon_norm()` (소문자 + 하이픈 `-` · 가운뎃점 `·` 제거)을 `search_products_preview` · `search_products_v2` · `get_term_stats` 에 적용 — `코카콜라` · `코카-콜라` · `코카 콜라` 모두 **`코카-콜라 제로 레몬라임`(p1179)** 매칭. 질의 공백은 토큰 분리(AND)로 무시하고, 검색문자열의 공백은 단어 경계로 유지해 `우베`→`옐로우 배도담병` 같은 경계 넘는 오탐을 막았습니다. 프론트 `normQ()` 도 관련도 점수 · 별칭 판정에 같은 규칙 적용.
