@@ -5,7 +5,8 @@
 /* v8.6.1: 모바일(≤768px) 제품 DB 상단 드롭다운(브랜드·정렬) 글씨 잘림 수정 CSS 반영 */
 /* v8.6.2: 검색어 정규화(하이픈·공백·가운뎃점) · 노이즈 2건 삭제(4,531건) · 상단 2027 예정 단일 표기 · 중복검사 검색 1클릭 직행 · 온보딩 직군 필수 */
 /* v8.7: 홈 🆕 최근 3일 신상(오늘/최근 3일/7일 · 오늘 KST 제품 NEW 배지) · KST 날짜 통일 · Lab 서버 검증(is_admin) + 수집·운영 현황 카드 · 최종 수집 성공 시각 표시 */
-const CACHE_NAME = "tasteon-shell-v87";
+/* v8.8: 작성 기준 날짜 자동(DB 최신 updated_at·ops_status 기준) · 일별 DB 자동 동기화 반영(4,680건 · 361브랜드) */
+const CACHE_NAME = "tasteon-shell-v88";
 const SHELL = [
   "./",
   "./index.html",
