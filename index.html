@@ -913,6 +913,7 @@ function sbHeaders(token) {
 return { "apikey": AUTH_CFG.key, "Authorization": "Bearer " + (token || AUTH_CFG.key), "Accept": "application/json" };
 }
 async function sbRpc(fn, body, auth) {
+if (auth && DEVICE_LIMIT_ENABLED && !(await checkDevice())) return { ok:false, status:0, data:null };
 const url = AUTH_CFG.url + "/rest/v1/rpc/" + fn;
 const init = { method: "POST", headers: Object.assign(sbHeaders(sbToken(auth)), { "Content-Type": "application/json" }), body: JSON.stringify(body || {}) };
 const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
@@ -1926,7 +1927,7 @@ function ipCollabStats() {
 const s = (STATS && STATS.ip_collab) || {};
 const cats = CATS.map(c => ({ c: c, n: (s.by_category || {})[c] || 0 }));
 const brands = (s.top_brands || []).map(x => [x.brand, x.count]);
-return { total: s.total || 0, cats: cats, brands: brands, monthly: (s.by_month && s.by_month.length === 12) ? s.by_month : new Array(12).fill(0), brandCount: s.brand_count || 0, median: s.median, peakMonth: s.peak_month || 1 };
+return { total: s.total || 0, cats: cats, brands: brands, monthly: (s.by_month && s.by_month.length === 12) ? s.by_month : new Array(12).fill(0), brandCount: s.brand_count || 0, median: s.median ?? null, peakMonth: s.peak_month || 1 };
 }
 function renderIpRank() {
 const box = $("#ipCard"); if (!box) return;
@@ -2806,6 +2807,7 @@ syncScrapUI();
 
 /* ---------------- 스크랩 탭 렌더 ---------------- */
 async function renderScraps() {
+if (isAuthed() && DEVICE_LIMIT_ENABLED && !(await checkDevice())) return;
 const grid = $("#scrapGrid"); if (!grid) return;
 const ids = Array.from(SCRAPS);
 if (isAuthed()) {
@@ -3056,7 +3058,7 @@ const dayNote = days.length
 const priceNote = d.priceBasis==="plain"
     ? `신상품 중 한 가지 금액만 적힌 ${fmt(d.sample)}건으로 계산했습니다. 단품 정상가나 시장 전체를 대표하지 않습니다.`
     : "행사가·할인액·범위가 섞인 참고값으로 정상가 비교에는 적합하지 않습니다.";
-if (lead) lead.innerHTML = `수록월이 ${month}월인 제품은 <b>${fmt(d.count)}건</b>, <b>${d.brandCount}개 브랜드</b>입니다. 실제 출시 연월이 다르거나 미확인인 기록도 포함합니다.${dayNote} 가격 표기 ${fmt(d.priced)}건(${d.count ? (100*d.priced/d.count).toFixed(1)+"%" : "산출 보류"})입니다. ${priceNote} 중앙값은 <b>${d.median === null ? "-" : fmt(d.median) + "원"}</b>, 성과 배지 <b>${fmt(d.highlight)}건</b>, 19세 이상 <b>${fmt(d.age19)}건</b>, 가장 많이 등장한 브랜드는 <b>${esc(d.topBrands[0] ? d.topBrands[0][0] : "-")}(${fmt(d.topBrands[0] ? d.topBrands[0][1] : 0)}건)</b>입니다.`;
+if (lead) lead.innerHTML = `수록월이 ${month}월인 제품은 <b>${fmt(d.count)}건</b>, <b>${d.brandCount}개 브랜드</b>입니다. 실제 출시 연월이 다르거나 미확인인 기록도 포함합니다.${dayNote} 가격 표기 ${fmt(d.priced)}건(${d.count ? (100*d.priced/d.count).toFixed(1)+"%" : "산출 보류"})입니다. ${priceNote} 중앙값은 <b>${d.median === null ? "-" : fmt(d.median) + "원"}</b>, 성과 배지 <b>${d.highlight == null ? "미확인" : fmt(d.highlight) + "건"}</b>, 19세 이상 <b>${fmt(d.age19)}건</b>, 가장 많이 등장한 브랜드는 <b>${esc(d.topBrands[0] ? d.topBrands[0][0] : "-")}(${fmt(d.topBrands[0] ? d.topBrands[0][1] : 0)}건)</b>입니다.`;
 const kpis = $("#monthlyKpis");
 if (kpis) kpis.innerHTML = [
 [`${month}월 수록 제품`, `${fmt(d.count)}<small>건</small>`, "전체 연도 기준"],
@@ -3141,6 +3143,7 @@ renderLab(); renderLabOps();
 if (!on && state.tab === "lab") { state.tab = "home"; applyTabVisibility(); syncHash(); }
 }
 async function loadLabRadar(force) {
+if (DEVICE_LIMIT_ENABLED && isLabAdmin() && !(await checkDevice())) return false;
 if (!isLabAdmin() || LAB.loading) return false;
 if (LAB.loaded && !force) return true;
 const tok = AUTH.session.access_token;
@@ -3348,6 +3351,7 @@ mail +
 }
 }
 async function loadLabOps(force) {
+if (DEVICE_LIMIT_ENABLED && isLabAdmin() && !(await checkDevice())) return false;
 if (!isLabAdmin()) return false;
 const tok = AUTH.session && AUTH.session.access_token;
 if (!tok) return false;
@@ -3439,10 +3443,10 @@ state.tab = tab;
 applyTabVisibility();
 if (tab === "scraps") renderScraps();
 else if (tab === "db") { scheduleDbFetch(); if (opts && opts.focusSearch) { const inp = $("#searchInput"); if (inp && inp.focus) inp.focus(); } }
-else if (tab === "report") { renderMonthlyReport(); applyRepTab(); }
+else if (tab === "report") { if (DEVICE_LIMIT_ENABLED && isAuthed()) checkDevice(); renderMonthlyReport(); applyRepTab(); }
 else if (tab === "calendar") renderCalendar();
 else if (tab === "home") { renderNew3(); if (!NEW3.cache[new3Key(NEW3.days)]) loadNew3(NEW3.days); }
-else if (tab === "lab") { renderLab(); if (isLabAdmin() && !LAB.loaded && !LAB.loading) loadLabRadar(false); if (isLabAdmin()) loadLabOps(false); }
+else if (tab === "lab") { if (DEVICE_LIMIT_ENABLED) checkDevice(); renderLab(); if (isLabAdmin() && !LAB.loaded && !LAB.loading) loadLabRadar(false); if (isLabAdmin()) loadLabOps(false); }
 else if (tab === "charts") updateSwipeFades();
 if (tabChanged) {
 if (tab === "calendar") trackEvent("feature_use", { feature: "calendar" });
@@ -3704,7 +3708,122 @@ let authRole = "";
 let authSending = false;
 let authCallbackMsg = "";
 
-function isAuthed() { return !!(AUTH.session && AUTH.session.access_token); }
+/* Enable only for the approved release. A browser profile shares one device across tabs. */
+const DEVICE_LIMIT_ENABLED = false;
+const DEVICE_LIMIT_FALLBACK = 3;
+let checkedSession = null;
+let deviceFlight = null;
+let userFlight = null;
+function isAuthed() {
+return !!(AUTH.session?.access_token && (!DEVICE_LIMIT_ENABLED || checkedSession === AUTH.session));
+}
+function deviceHex(bytes) {
+return Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+}
+async function deviceDigest(token) {
+return deviceHex(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token))));
+}
+function deviceLabel() {
+const ua = navigator.userAgent;
+const os = /iPhone|iPad/.test(ua) ? "iOS" : /Android/.test(ua) ? "Android" :
+  /Windows/.test(ua) ? "Windows" : /Mac/.test(ua) ? "Mac" : "기타";
+const browser = /Edg/.test(ua) ? "Edge" : /Chrome|CriOS/.test(ua) ? "Chrome" :
+  /Firefox|FxiOS/.test(ua) ? "Firefox" : /Safari/.test(ua) ? "Safari" : "웹";
+return os + " · " + browser;
+}
+function deviceRpc(name, s, body) {
+return authFetch("/rest/v1/rpc/" + name, { method: "POST", token: s.access_token, body });
+}
+function currentLogin(s) {
+return !!s && s === AUTH.session && authRead()?.access_token === s.access_token;
+}
+function clearLogin(s, message, remote = false) {
+if (!s || AUTH.session !== s) return;
+checkedSession = null;
+AUTH.session = null;
+if (!remote && authRead()?.access_token === s.access_token) authSave(null);
+++DB_REQ;
+DATA = []; DATA_IDS.clear(); DB_TOTAL = 0; DB_SUMMARY = null; DB_LOADING = false;
+SCRAP_FETCHED = {};
+closeOnboarding();
+refreshAuthUI();
+if (message) toast(message);
+}
+async function checkThisDevice(s) {
+if (!currentLogin(s) || !s.user_id) return false;
+const cached = authRead();
+if (cached?.user_id === s.user_id && cached.session_token) {
+s.session_token = cached.session_token;
+s.device_registered = cached.device_registered;
+}
+if (!s.session_token) {
+s.session_token = deviceHex(crypto.getRandomValues(new Uint8Array(32)));
+s.device_registered = false;
+authSave(s); // Retrying a lost registration response must reuse the same token.
+}
+const hash = await deviceDigest(s.session_token);
+if (!currentLogin(s) || authRead()?.session_token !== s.session_token) return false;
+const name = s.device_registered ? "touch_user_session" : "register_user_session";
+const body = { p_token_hash: hash };
+if (!s.device_registered) body.p_device_label = deviceLabel();
+let r = await deviceRpc(name, s, body);
+if (r.status === 401 && currentLogin(s) && !s.refresh_token && r.data?.code === "PGRST303") {
+clearLogin(s, "로그인이 만료되었습니다. 다시 로그인해 주세요.");
+return false;
+}
+if (r.status === 401 && currentLogin(s) && await refreshAuthSession(false)) {
+if (!currentLogin(s)) return false;
+r = await deviceRpc(name, s, body);
+}
+if (!currentLogin(s) || !r.ok || !r.data) return false;
+const result = r.data;
+if (result.valid === false && ["revoked", "expired", "unknown"].includes(result.reason)) {
+const cap = Number.isSafeInteger(result.limit) && result.limit > 0 ? result.limit : DEVICE_LIMIT_FALLBACK;
+clearLogin(s, "최대 " + cap + "기기까지 동시 접속할 수 있어 가장 오래된 기기에서 로그아웃되었습니다.");
+authFetch("/auth/v1/logout?scope=local", { method: "POST", token: s.access_token }).catch(() => {});
+return false;
+}
+if (result.valid !== true) return false;
+if (!s.device_registered) {
+s.device_registered = true;
+authSave(s);
+}
+checkedSession = s;
+return true;
+}
+function checkDevice() {
+const s = AUTH.session;
+if (!DEVICE_LIMIT_ENABLED || !s) return Promise.resolve(isAuthed());
+if (deviceFlight?.session === s) return deviceFlight.promise;
+const job = { session: s };
+deviceFlight = job;
+job.promise = Promise.resolve().then(() => navigator.locks?.request
+ ? navigator.locks.request("tasteon-device", () => checkThisDevice(s))
+ : checkThisDevice(s)).catch(() => false).finally(() => {
+if (deviceFlight === job) deviceFlight = null;
+});
+return job.promise;
+}
+function startDeviceChecks() {
+if (!DEVICE_LIMIT_ENABLED) return;
+const resume = async () => {
+if (document.hidden || !AUTH.session) return;
+if (!isAuthed()) { await fetchAuthUser(); return; }
+await checkDevice();
+};
+setInterval(resume, 60000);
+document.addEventListener("visibilitychange", resume);
+window.addEventListener("pageshow", e => { if (e.persisted) resume(); });
+window.addEventListener("storage", e => {
+if (e.key !== AUTH_KEY && e.key !== null) return;
+const stored = authRead(), s = AUTH.session;
+if (!stored) { clearLogin(s, "", true); return; }
+if (stored.access_token === s?.access_token) return;
+if (s) clearLogin(s, "", true);
+AUTH.session = stored;
+resume();
+});
+}
 function authEmailPrefix(em) {
 const s = String(em || (AUTH.session && AUTH.session.email) || "");
 const at = s.indexOf("@");
@@ -3717,6 +3836,7 @@ const headers = Object.assign({
 "Authorization": "Bearer " + (opts.token || AUTH_CFG.key)
 }, opts.headers || {});
 const init = { method: opts.method || "GET", headers: headers };
+if (typeof AbortSignal !== "undefined" && AbortSignal.timeout) init.signal = AbortSignal.timeout(8000);
 if (opts.body !== undefined) {
 headers["Content-Type"] = "application/json";
 init.body = JSON.stringify(opts.body);
@@ -3759,22 +3879,23 @@ if (typeof location === "undefined") return false;
 const p = parseAuthHash(location.hash || "");
 if (!p) return false;
 if (p.access_token) {
-const prev = AUTH.session || {};
+const prev = AUTH.session;
 const exp = Number(p.expires_in || 3600);
 AUTH.session = {
 access_token: p.access_token,
 refresh_token: p.refresh_token || "",
 expires_at: Date.now() + (isFinite(exp) ? exp : 3600) * 1000,
-email: prev.email || "",
-role: prev.role || "",
-company: prev.company || "",
-marketing_opt_in: !!prev.marketing_opt_in
+email: "", role: "", company: "", marketing_opt_in: false
 };
+if (DEVICE_LIMIT_ENABLED && prev?.user_id && prev.session_token) {
+AUTH.session.user_id = prev.user_id;
+AUTH.session.session_token = prev.session_token;
+AUTH.session.device_registered = prev.device_registered;
+}
 authSave(AUTH.session);
 authStripHash();
 AN_UI.open = false;
 trackEvent("auth_complete", { method: anPopMethod() || "unknown" });
-fetchAuthUser();
 return true;
 }
 authStripHash();
@@ -3782,51 +3903,76 @@ authCallbackMsg = "로그인 링크가 만료됐어요. 다시 시도해 주세�
 return true;
 }
 function fetchAuthUser() {
-if (!isAuthed()) return Promise.resolve(false);
 const session = AUTH.session;
-return authFetch("/auth/v1/user", { token: session.access_token }).then(function(r) {
-if (session !== AUTH.session) return false;
+if (!session?.access_token) return Promise.resolve(false);
+if (userFlight?.session === session) return userFlight.promise;
+const job = { session };
+userFlight = job;
+job.promise = loadAuthUser(session).finally(() => { if (userFlight === job) userFlight = null; });
+return job.promise;
+}
+async function loadAuthUser(session) {
+try {
+let r = await authFetch("/auth/v1/user", { token: session.access_token });
+if (r.status === 401 && session === AUTH.session && await refreshAuthSession(false)) {
+r = await authFetch("/auth/v1/user", { token: session.access_token });
+}
+if (session !== AUTH.session || (DEVICE_LIMIT_ENABLED && !currentLogin(session))) return false;
+if (DEVICE_LIMIT_ENABLED && r.status === 401 && !session.refresh_token) {
+clearLogin(session, "로그인이 만료되었습니다. 다시 로그인해 주세요.");
+return false;
+}
 if (r && r.ok && r.data && r.data.email) {
 const u = r.data, md = u.user_metadata || {};
+if (DEVICE_LIMIT_ENABLED && session.user_id !== u.id) {
+delete session.session_token;
+delete session.device_registered;
+}
 AUTH.session.email = u.email;
 AUTH.session.user_id = u.id || AUTH.session.user_id || "";
 AUTH.session.role = md.role || AUTH.session.role || "";
 AUTH.session.company = md.company || AUTH.session.company || "";
 AUTH.session.marketing_opt_in = !!md.marketing_opt_in;
 authSave(AUTH.session);
+if (DEVICE_LIMIT_ENABLED && !(await checkDevice())) return false;
 refreshAuthUI();
 maybeShowOnboarding();
 return true;
 }
-if (r && r.status === 401 && AUTH.session && AUTH.session.refresh_token) return refreshAuthSession();
+} catch (err) {}
 return false;
-}).catch(function() { return false; });
 }
-function refreshAuthSession() {
+function refreshAuthSession(reloadUser = true) {
 if (!AUTH.session || !AUTH.session.refresh_token) return Promise.resolve(false);
 const session = AUTH.session;
 return authFetch("/auth/v1/token?grant_type=refresh_token", { method: "POST", body: { refresh_token: AUTH.session.refresh_token } })
 .then(function(r) {
-if (session !== AUTH.session) return false;
+if (session !== AUTH.session || (DEVICE_LIMIT_ENABLED && !currentLogin(session))) return false;
+if (DEVICE_LIMIT_ENABLED && [400,401,403].includes(r.status) &&
+    ["refresh_token_not_found","refresh_token_already_used","session_not_found","session_expired"].includes(r.data?.error_code || r.data?.code)) {
+clearLogin(session, "로그인이 만료되었습니다. 다시 로그인해 주세요.");
+return false;
+}
 if (r && r.ok && r.data && r.data.access_token) {
 AUTH.session.access_token = r.data.access_token;
 if (r.data.refresh_token) AUTH.session.refresh_token = r.data.refresh_token;
 AUTH.session.expires_at = Date.now() + Number(r.data.expires_in || 3600) * 1000;
 authSave(AUTH.session);
-return fetchAuthUser();
+return reloadUser ? fetchAuthUser() : true;
 }
 return false;
 }).catch(function() { return false; });
 }
-function authLogout() {
+async function authLogout() {
 const s = AUTH.session;
-AUTH.session = null;
-authSave(null);
-refreshAuthUI();
-toast("로그아웃했습니다");
-if (s && s.access_token) {
-authFetch("/auth/v1/logout", { method: "POST", token: s.access_token }).catch(function() {});
+if (!s) return;
+clearLogin(s, "로그아웃했습니다");
+if (DEVICE_LIMIT_ENABLED && s.session_token) {
+try {
+await deviceRpc("revoke_user_session", s, {p_token_hash: await deviceDigest(s.session_token)});
+} catch (err) {}
 }
+authFetch("/auth/v1/logout?scope=local", {method:"POST", token:s.access_token}).catch(() => {});
 }
 
 /* ---------- v8.2 10초 온보딩 (첫 로그인 후 user_metadata.role 비어 있으면 1회) ---------- */
@@ -5377,9 +5523,10 @@ copyText(base + serializeHash(), "필터 링크를 복사했습니다 — 동료
 
 // scraps tab actions
 if ($("#scrapToggleBtn")) $("#scrapToggleBtn").addEventListener("click", () => setTab("scraps"));
-$("#scrapCopyBtn").addEventListener("click", () => {
+$("#scrapCopyBtn").addEventListener("click", async () => {
 if (SCRAPS.size === 0) { toast("스크랩한 제품이 아직 없어요 — 카드의 ★를 눌러 담아 보세요"); return; }
 if (!requireAuth(AUTH_GATE_TEXT.scrapCopy, "scrap_copy")) return;
+if (DEVICE_LIMIT_ENABLED && !(await checkDevice())) return;
 copyText(scrapSummaryText(), `스크랩 ${fmt(SCRAPS.size)}건을 카톡용으로 복사했습니다`);
 });
 $("#scrapClearBtn").addEventListener("click", () => {
@@ -5390,9 +5537,17 @@ if (!ok) return;
 SCRAPS.clear(); saveScraps(); toast("스크랩함을 비웠습니다");
 if (state.tab === "scraps") renderScraps(); else syncScrapUI();
 });
-$("#scrapCsvBtn").addEventListener("click", e => {
+$("#scrapCsvBtn").addEventListener("click", async e => {
 if (SCRAPS.size === 0) { if (e && e.preventDefault) e.preventDefault(); toast("스크랩한 제품이 아직 없어요"); return; }
 if (!requireAuth(AUTH_GATE_TEXT.scrapCsv, "scrap_csv")) { if (e && e.preventDefault) e.preventDefault(); return; }
+if (DEVICE_LIMIT_ENABLED) {
+e.preventDefault();
+if (!(await checkDevice())) return;
+const link = document.createElement("a");
+link.href = $("#scrapCsvBtn").href;
+link.download = $("#scrapCsvBtn").download;
+link.click();
+}
 trackEvent("feature_use", { feature: "csv" });
 });
 $("#scrapInsightCopyBtn").addEventListener("click", () => {
@@ -5630,7 +5785,8 @@ const kpi0 = $("#kpi");
 if (kpi0 && !STATS) kpi0.innerHTML = `<div class="kpi"><div class="kpi-label">서버 통계를 불러오는 중…</div></div>`;
 
 handleAuthCallback();
-if (isAuthed()) { try { await fetchAuthUser(); } catch (err) {} }
+startDeviceChecks();
+if (AUTH.session) await fetchAuthUser();
 const hashHasView = typeof location !== "undefined" && /[#&]v=/.test(location.hash || "");
 if (!isAuthed() && !hashHasView && state.view === "table") state.view = "card";
 const res = await Promise.all([loadStats(), loadPreview(), fetchRealtimeTrends(), loadCollectionStatus()]);
