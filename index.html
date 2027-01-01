@@ -56,6 +56,7 @@
       <button type="button" class="tab-btn" data-tab="db" role="tab" aria-selected="false">제품 DB</button>
       <button type="button" class="tab-btn" data-tab="report" role="tab" aria-selected="false">리포트</button>
       <button type="button" class="tab-btn" data-tab="scraps" role="tab" aria-selected="false">스크랩<span class="tab-count" id="scrapTabLabel">0</span></button>
+      <button type="button" class="tab-btn" data-tab="radar" role="tab" aria-selected="false">레이더</button>
       <button type="button" class="tab-btn tab-lab" id="labTabBtn" data-tab="lab" role="tab" aria-selected="false" hidden>🔒 Lab</button>
     </nav>
   </div>
@@ -76,7 +77,11 @@
           <span>국내 제품 · 출시 예정 포함</span>
           <span id="basisDate">작성 기준 2026.12.29</span>
         </div>
-        <section class="kpi-grid" id="kpi" aria-label="핵심 지표"></section>
+        <section class="kpi-grid kpi-loading" id="kpi" aria-label="핵심 지표" aria-busy="true"><div class="kpi kpi-skel"><div class="kpi-label">수록 제품</div><div class="kpi-value">0<small>건</small></div><div class="kpi-sub">2026년 중심 · 출시 예정 포함</div></div><div class="kpi kpi-skel"><div class="kpi-label">수록 브랜드</div><div class="kpi-value">0<small>개</small></div><div class="kpi-sub">편의점 4사 · 카페 · QSR · 식품</div></div><div class="kpi kpi-skel"><div class="kpi-label">트렌드 키워드</div><div class="kpi-value">0<small>개</small></div><div class="kpi-sub">핵심 12 + 확장 4 (다중 태그)</div></div><div class="kpi kpi-skel"><div class="kpi-label">성과 배지</div><div class="kpi-value">0<small>건</small></div><div class="kpi-sub">19세 이상 주류 0건 별도 표기</div></div></section>
+        <section class="pd-strip" id="pdStrip" aria-label="공공데이터 자동 수집 현황">
+          <div class="pd-head"><span class="pd-title">PUBLIC DATA</span><span class="pd-upd">공공데이터 불러오는 중…</span></div>
+          <div class="pd-items pd-skel" aria-hidden="true"><span class="pd-tile"></span><span class="pd-tile"></span><span class="pd-tile"></span><span class="pd-tile"></span></div>
+        </section>
       </div>
     </header>
 
@@ -90,7 +95,7 @@
           <button type="button" class="new3-tab" data-new3="7" role="tab" aria-selected="false">7일</button>
         </div>
       </div>
-      <div class="new3-list" id="new3List"><div class="new3-state">최근 신상 불러오는 중…</div></div>
+      <div class="new3-list" id="new3List"><div class="new3-row new3-skel" aria-hidden="true"><span class="new3-date sk"></span><span class="new3-main"><span class="sk sk1"></span><span class="sk sk2"></span></span><span class="new3-go"></span></div><div class="new3-row new3-skel" aria-hidden="true"><span class="new3-date sk"></span><span class="new3-main"><span class="sk sk1"></span><span class="sk sk2"></span></span><span class="new3-go"></span></div><div class="new3-row new3-skel" aria-hidden="true"><span class="new3-date sk"></span><span class="new3-main"><span class="sk sk1"></span><span class="sk sk2"></span></span><span class="new3-go"></span></div><div class="new3-row new3-skel" aria-hidden="true"><span class="new3-date sk"></span><span class="new3-main"><span class="sk sk1"></span><span class="sk sk2"></span></span><span class="new3-go"></span></div><div class="new3-row new3-skel" aria-hidden="true"><span class="new3-date sk"></span><span class="new3-main"><span class="sk sk1"></span><span class="sk sk2"></span></span><span class="new3-go"></span></div><div class="new3-row new3-skel" aria-hidden="true"><span class="new3-date sk"></span><span class="new3-main"><span class="sk sk1"></span><span class="sk sk2"></span></span><span class="new3-go"></span></div></div>
       <div class="new3-foot" id="new3Foot"></div>
     </section>
 
@@ -106,7 +111,7 @@
     </section>
 
     <!-- ② 3단 벤토 카드 -->
-    <section class="bento-3" id="homeBento" aria-label="오늘의 모닝 브리핑 벤토">
+    <section class="bento-3 is-loading" id="homeBento" aria-label="오늘의 모닝 브리핑 벤토">
       <article class="bento-card" id="bentoKeywords" aria-label="최근 뉴스 언급 키워드 TOP 5"></article>
       <article class="bento-card" id="bentoNew" aria-label="이번 주 신상 TOP 5"></article>
       <article class="bento-card" id="bentoDday" aria-label="다음 시즌 D-Day"></article>
@@ -706,6 +711,63 @@
     </div>
   </section>
 
+    <!-- ⑧ 🔭 출시 전 레이더 (공공데이터 별도 테이블 · 매일 06:15 KST 자동 증분 수집 · products 미접촉) -->
+  <section class="tab-panel" id="tab-radar" data-panel="radar" role="tabpanel" aria-label="출시 전 레이더" hidden>
+    <div class="panel-head">
+      <h2>🔭 출시 전 레이더</h2>
+      <p>식약처·관세청·aT KAMIS·KIPRIS 공공데이터 별도 테이블에서 매일 자동 수집한 <b>출시 전 선행 신호</b>입니다. <b>보고일·수입신고일·출원일·조사일은 출시일이 아닙니다.</b> 제품 DB와 별도로 집계합니다.</p>
+    </div>
+    <p class="rd-upd" id="rdUpdated">공공데이터 불러오는 중…</p>
+    <div class="rd-stats" id="rdStats"></div>
+    <div class="rd-state" id="rdState" hidden></div>
+
+    <section class="rd-sec rd-ins-sec" aria-labelledby="rdInsightT">
+      <div class="sec-head"><h2 id="rdInsightT">공공데이터 트렌드 인사이트</h2><span class="idx">별도 테이블 집계 · <b>출시일 아님</b></span></div>
+      <div class="rd-ins-grid" id="rdInsightGrid"><div class="rd-loading">불러오는 중…</div></div>
+    </section>
+
+    <section class="rd-sec" aria-labelledby="rdTradeT">
+      <div class="sec-head"><h2 id="rdTradeT">수출입 실적</h2><span class="idx">관세청 · F&amp;B 8개 품목 · <b>기준월</b></span></div>
+      <div class="rd-trade" id="rdTrade"></div>
+      <p class="rd-note" id="rdTradeNote"></p>
+    </section>
+
+    <section class="rd-sec" aria-labelledby="rdTmT">
+      <div class="sec-head"><h2 id="rdTmT">상표 출원 속보</h2><span class="idx">KIPRIS Plus · <b>출원일</b> 기준</span></div>
+      <div class="rd-list" id="rdTrademarks"><div class="rd-loading">불러오는 중…</div></div>
+      <p class="rd-note">출원은 출시 확정이 아닙니다. KIPRIS 원본 데이터의 재판매·상업적 재배포는 금지되어, 최신 출원 정보만 요약해 표시합니다.</p>
+    </section>
+
+    <section class="rd-sec" aria-labelledby="rdMfgT">
+      <div class="sec-head"><h2 id="rdMfgT">품목제조보고 신상</h2><span class="idx">식약처 I1250 · <b>보고일</b> 기준</span></div>
+      <div class="rd-list" id="rdManufactures"><div class="rd-loading">불러오는 중…</div></div>
+    </section>
+
+    <section class="rd-sec" aria-labelledby="rdImpT">
+      <div class="sec-head"><h2 id="rdImpT">수입신고 신상</h2><span class="idx">식약처 수입식품 · <b>수입신고일</b> 기준</span></div>
+      <div class="rd-list" id="rdImportPermits"><div class="rd-loading">불러오는 중…</div></div>
+    </section>
+
+    <div class="rd-two">
+      <section class="rd-sec" aria-labelledby="rdRawT">
+        <div class="sec-head"><h2 id="rdRawT">원재료 · 건강기능식품</h2><span class="idx">식약처 C002 · C003 · <b>보고일</b></span></div>
+        <div class="rd-list" id="rdRawMaterials"></div>
+      </section>
+      <section class="rd-sec" aria-labelledby="rdKamisT">
+        <div class="sec-head"><h2 id="rdKamisT">농수산물 시세</h2><span class="idx">aT KAMIS · 서울 소매 · <b>조사일</b></span></div>
+        <div class="rd-kamis" id="rdKamis"></div>
+      </section>
+    </div>
+
+    <section class="rd-sec" aria-labelledby="rdImpChkT">
+      <div class="sec-head"><h2 id="rdImpChkT">수입식품 검사 · 규격</h2><span class="idx">수입신고 <b>처리일</b> · 규격 참고표</span></div>
+      <div class="rd-list" id="rdImports"></div>
+      <div class="rd-standards" id="rdStandards"></div>
+    </section>
+
+    <p class="rd-foot" id="rdFoot"></p>
+  </section>
+
   <!-- ⑦ 🔒 Lab (관리자 전용 · 로그인 시에만 표시) -->
   <section class="tab-panel" id="tab-lab" data-panel="lab" role="tabpanel" aria-label="🔒 Lab" hidden>
     <div class="panel-head lab-head">
@@ -1134,7 +1196,16 @@ async function termStatsApi(term) {
 const r = await sbRpc("get_term_stats", { p_term: term }, false);
 return (r.ok && r.data) ? r.data : null;
 }
-async function fetchRealtimeTrends() { return REALTIME_LOCAL; }
+async function fetchRealtimeTrends() {
+const d = await fetchRadarFeed("public_radar_summary.json");
+if (d) {
+RADAR.summary = d; RADAR.sumErr = "";
+if (d.news && Array.isArray(d.news.top_news_keywords) && d.news.top_news_keywords.length) {
+return { updated_at: d.news.updated_at || "", top_news_keywords: d.news.top_news_keywords, news_articles_count: d.news.news_articles_count || 0 };
+}
+} else { RADAR.sumErr = "공공데이터 요약을 불러오지 못했어요"; }
+return REALTIME_LOCAL;
+}
 function findProduct(id) {
 if (!id) return null;
 let p = DATA.filter(x => x.id === id)[0] || PV_ITEMS.filter(x => x.id === id)[0] || PREVIEW.filter(x => x.id === id)[0];
@@ -1247,7 +1318,7 @@ const MONTH_SUMMARY = {
 12:"머랭롤이 3주 만에 편의점에 상륙(CU·세븐일레븐 각 4,900원)하고, 딸기 시즌·연말 IP 총공세(해리포터·산리오·치이카와·리센느)와 GS25 카페25 1,500원 인하 예고."
 };
 const PAGE = 36;
-const TABS = ["home","calendar","charts","db","report","scraps","lab"];
+const TABS = ["home","calendar","charts","db","report","scraps","radar","lab"];
 const REP_TABS = ["annual","monthly","upcoming"];
 const SORT_VALUES = ["relevance","date_asc","date_desc","price_asc","price_desc","brand","category","name"];
 let SORT_MANUAL = false;   /* v8.6: 사용자가 정렬을 직접 고르면 검색어 입력 시 자동 관련도순 전환을 하지 않는다 */
@@ -1342,6 +1413,7 @@ else if (el.hasAttribute("data-brands")) el.textContent = b;
 function renderKPI() {
 if (!STATS) return;
 const kb = KW.length;
+const kpiEl = $("#kpi"); if (kpiEl && kpiEl.classList) { kpiEl.classList.remove("kpi-loading"); kpiEl.removeAttribute("aria-busy"); }
 $("#kpi").innerHTML = [
 ["수록 제품", `${fmt(STATS.total_products)}<small>건</small>`, "2026년 중심 · 출시 예정 포함"],
 ["수록 브랜드", `${fmt(STATS.total_brands)}<small>개</small>`, "편의점 4사 · 카페 · QSR · 식품"],
@@ -3448,6 +3520,7 @@ else if (tab === "calendar") renderCalendar();
 else if (tab === "home") { renderNew3(); if (!NEW3.cache[new3Key(NEW3.days)]) loadNew3(NEW3.days); }
 else if (tab === "lab") { if (DEVICE_LIMIT_ENABLED) checkDevice(); renderLab(); if (isLabAdmin() && !LAB.loaded && !LAB.loading) loadLabRadar(false); if (isLabAdmin()) loadLabOps(false); }
 else if (tab === "charts") updateSwipeFades();
+else if (tab === "radar") { renderRadar(); if (!RADAR.latest && !RADAR.latLoading) loadRadarLatest(false); }
 if (tabChanged) {
 if (tab === "calendar") trackEvent("feature_use", { feature: "calendar" });
 else if (tab === "charts") trackEvent("feature_use", { feature: "analytics" });
@@ -3563,6 +3636,7 @@ applyRepTab();
 if (state.tab === "scraps") renderScraps();
 else if (state.tab === "report") renderMonthlyReport();
 else if (state.tab === "calendar") renderCalendar();
+else if (state.tab === "radar") { renderRadar(); if (!RADAR.latest && !RADAR.latLoading) loadRadarLatest(false); }
 else if (state.tab === "lab") { renderLab(); if (isLabAdmin() && !LAB.loaded && !LAB.loading) loadLabRadar(false); if (isLabAdmin()) loadLabOps(false); }
 return true;
 }
@@ -3709,7 +3783,7 @@ let authSending = false;
 let authCallbackMsg = "";
 
 /* Enable only for the approved release. A browser profile shares one device across tabs. */
-const DEVICE_LIMIT_ENABLED = true;
+const DEVICE_LIMIT_ENABLED = false; /* 2027-01-01 승현 님 결정: 1/8 무료 베타 전까지 OFF — 기기 제한 로직·RPC·테이블은 그대로 보존, 재개 시 true 한 줄만 */
 const DEVICE_LIMIT_FALLBACK = 3;
 let checkedSession = null;
 let deviceFlight = null;
@@ -4657,7 +4731,7 @@ box.innerHTML = `<div class="bento-head"><h3 class="bento-title">다음 시즌 D
       <button type="button" class="dday-btn" data-gocal="1">캘린더에서 2027 시즌 일정 보기 →</button>
     </div>`;
 }
-function renderHomeBento() { renderHomeMeta(); renderBentoKeywords(); renderBentoNew(); renderBentoDday(); }
+function renderHomeBento() { const hb = $("#homeBento"); if (hb && hb.classList) hb.classList.remove("is-loading"); renderHomeMeta(); renderBentoKeywords(); renderBentoNew(); renderBentoDday(); }
 
 /* ---------- v8.7 홈 상단 🆕 최근 3일 신상 (오늘/최근 3일/7일 · 오늘 KST 신상 NEW 배지 상단 고정) ---------- */
 let NEW3 = { days: 3, cache: {}, seq: 0, loading: false };
@@ -4708,7 +4782,7 @@ if (heading) heading.textContent = d === 1 ? "🆕 오늘 신상" : `🆕 최근
 const tabs = document.querySelectorAll ? document.querySelectorAll("#homeNew3 .new3-tab") : [];
 for (let i = 0; i < tabs.length; i++) { const on = tabs[i].dataset.new3 === String(d); tabs[i].classList.toggle("active", on); tabs[i].setAttribute("aria-selected", on ? "true" : "false"); }
 const range = new3Range(d), key = range.from + "|" + range.to, c = NEW3.cache[key];
-if (!c) { box.innerHTML = `<div class="new3-state">최근 신상 불러오는 중…</div>`; if (foot) foot.innerHTML = ""; return; }
+if (!c) { box.innerHTML = new3SkeletonHTML(); if (foot) foot.innerHTML = ""; return; }
 if (c.error) { box.innerHTML = `<div class="new3-state">최근 신상을 불러오지 못했어요. <button type="button" class="btn" data-new3retry="1">다시 불러오기</button></div>`; if (foot) foot.innerHTML = ""; return; }
 if (!c.total || !c.items.length) {
 box.innerHTML = `<div class="new3-empty"><p>최근 집계 대기 중 — 최신 등록 제품 보기</p><button type="button" class="btn btn-accent new3-latest" data-new3latest="1">최신 등록 제품 보기 →</button></div>`;
@@ -4732,23 +4806,247 @@ return `<button type="button" class="ss-seg ss-${s.id}" data-hseason="${s.id}" a
     </button>`;
 }).join("");
 }
+/* ---------- v9.1: 공공데이터 출시 전 레이더 (정적 JSON 피드 · 매일 06:15 KST 자동 갱신) ----------
+   · 원천: Supabase 공공데이터 별도 테이블(products 미접촉) → auto-pipeline 이 public_radar_*.json 생성·배포
+   · 날짜 라벨은 반드시 보고일·수입신고일·출원일·조사일 등 원천 날짜로만 표기한다(출시일 아님)
+   · 금지 브랜드어 2종은 표시 전 필터링한다(소스에 단어를 남기지 않는다) */
+const RADAR = { summary: null, latest: null, sumErr: "", latErr: "", sumLoading: false, latLoading: false };
+const RADAR_BAN = ["\uBD88\uB2ED", "\uC0BC\uC591"];
+const CAL_NAMES = {}; let CAL_FETCH_SEQ = 0, CAL_MONTH = "";
+function radarBan(s) { const t = String(s == null ? "" : s); for (let i = 0; i < RADAR_BAN.length; i++) if (t.indexOf(RADAR_BAN[i]) >= 0) return true; return false; }
+function radarList(list) { return (Array.isArray(list) ? list : []).filter(x => !radarBan(JSON.stringify(x))); }
+function radarVer() { try { return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10).replace(/-/g, ""); } catch (err) { return "1"; } }
+async function fetchRadarFeed(name) {
+try {
+const res = await fetch(name + "?v=" + radarVer(), { cache: "no-store" });
+if (!res || !res.ok) return null;
+const data = await res.json();
+return data && data.schema === "tasteon.public-radar.v1" ? data : null;
+} catch (err) { return null; }
+}
+async function loadRadarSummary() {
+if (RADAR.sumLoading) return false;
+RADAR.sumLoading = true;
+const d = await fetchRadarFeed("public_radar_summary.json");
+RADAR.sumLoading = false;
+if (d) { RADAR.summary = d; RADAR.sumErr = ""; } else { RADAR.sumErr = "공공데이터 요약을 불러오지 못했어요"; }
+renderPublicData(); renderLaunchRadar();
+if (state.tab === "radar") renderRadar();
+return !!d;
+}
+async function loadRadarLatest(force) {
+if (RADAR.latLoading) return false;
+if (RADAR.latest && !force) return true;
+RADAR.latLoading = true;
+const d = await fetchRadarFeed("public_radar_latest.json");
+RADAR.latLoading = false;
+if (d) { RADAR.latest = d; RADAR.latErr = ""; } else { RADAR.latErr = "공공데이터 목록을 불러오지 못했어요"; }
+if (state.tab === "radar") renderRadar();
+return !!d;
+}
+function rdDot(v) { const t = String(v == null ? "" : v).replace(/-/g, ""); if (/^\d{8}$/.test(t)) return t.slice(0, 4) + "." + t.slice(4, 6) + "." + t.slice(6, 8); if (/^\d{6}$/.test(t)) return t.slice(0, 4) + "." + t.slice(4, 6); return String(v == null ? "" : v).replace(/-/g, "."); }
+function rdTotal(summary, key) { const arr = (summary && summary.totals) || []; for (let i = 0; i < arr.length; i++) if (arr[i].key === key) return arr[i]; return null; }
+function rdUsd(v) { const n = Number(v) || 0; if (Math.abs(n) >= 1e9) return "$" + (n / 1e9).toFixed(2) + "B"; if (Math.abs(n) >= 1e6) return "$" + (n / 1e6).toFixed(1) + "M"; return "$" + fmt(Math.round(n)); }
+function renderPublicData() {
+const box = $("#pdStrip"); if (!box) return;
+const s = RADAR.summary;
+if (!s) {
+if (RADAR.sumErr) box.innerHTML = `<div class="pd-head"><span class="pd-title">PUBLIC DATA</span><span class="pd-upd">${esc(RADAR.sumErr)}</span><button type="button" class="pd-retry" data-radarretry="summary">다시 불러오기</button></div>`;
+return;
+}
+const keys = ["manufacture", "materials", "import", "trademark"];
+const tiles = keys.map(k => rdTotal(s, k)).filter(Boolean).map(t => `<button type="button" class="pd-tile" data-gotab="radar" aria-label="${esc(t.label)} ${fmt(t.count)}건 — 출시 전 레이더 보기"><span class="pd-k">${esc(t.label)}</span><span class="pd-v">${fmt(t.count)}<small>건</small></span><span class="pd-s">${esc(t.date_label || "누적")}${t.latest_label ? " " + esc(t.latest_label) : ""}</span></button>`).join("");
+box.innerHTML = `<div class="pd-head"><span class="pd-title">PUBLIC DATA</span><span class="pd-upd"><span class="pd-dot" aria-hidden="true"></span>최종 자동 수집 <b>${esc(s.generated_label || "—")}</b> · ${fmt(s.dataset_count || 0)}종 ${fmt(s.total_rows || 0)}건</span><button type="button" class="pd-more" data-gotab="radar">출시 전 레이더 →</button></div><div class="pd-items">${tiles}</div>`;
+}
+function rdRow(badge, cls, dateLabel, dateVal, name, sub, age19, extra) {
+return `<div class="rd-row"><div class="rd-top"><span class="rd-badge ${cls}">${esc(badge)}</span><span class="rd-date">${esc(dateLabel)} <b>${esc(rdDot(dateVal))}</b></span></div><b class="rd-name">${esc(name)}${age19 ? ' <span class="age19">19+</span>' : ""}</b><span class="rd-sub">${esc(sub)}</span>${extra ? `<span class="rd-extra">${esc(extra)}</span>` : ""}</div>`;
+}
+function rdEmpty(msg) { return `<div class="rd-loading">${esc(msg || "표시할 항목이 없습니다.")}</div>`; }
+function rdBarList(items, valFn, labelFn) {
+const vals = items.map(x => Number(valFn(x)) || 0);
+const max = Math.max(1, Math.max.apply(null, vals));
+return items.map((x, i) => `<div class="rd-bar-row"><span class="rd-bar-rank">${i + 1}</span><span class="rd-bar-name">${esc(x.name)}${x.age19 ? ' <span class="age19">19+</span>' : ""}</span><span class="rd-bar-n">${labelFn ? labelFn(x) : fmt(vals[i])}</span><span class="rd-bar-track" aria-hidden="true"><i style="width:${Math.max(4, Math.round(vals[i] / max * 100))}%"></i></span></div>`).join("");
+}
+function rdPct(v) { return (v == null) ? "—" : ((v > 0 ? "+" : "") + Number(v).toFixed(1) + "%"); }
+function rdChgCls(v) { return v == null ? "" : (v > 0 ? "up" : (v < 0 ? "down" : "flat")); }
+function renderRadarInsights(L) {
+const insEl = $("#rdInsightGrid"); if (!insEl) return;
+const ins = (L && L.insights) || {};
+const mfg = ins.manufacturers, tmi = ins.trademark_applicants, ipm = ins.import_permits, itp = ins.import_types;
+const km = (L && L.kamis) || {}, nat = (L && L.customs && L.customs.nation) || null;
+const cards = [];
+if (mfg && mfg.items && mfg.items.length) {
+cards.push(`<article class="rd-ins-card"><div class="rd-ins-head"><h3>① 제조사별 신제품 준비</h3><span>${esc(mfg.window_label || "")}</span></div><p class="rd-ins-lead">최근 30일 품목제조보고 <b>${fmt(mfg.total_recent || 0)}건</b> · 제조사 <b>${fmt(mfg.makers || 0)}곳</b></p><div class="rd-bars">${rdBarList(radarList(mfg.items), x => x.count, x => fmt(x.count || 0) + "건")}</div><p class="rd-ins-note">${esc(mfg.note || "")}</p></article>`);
+}
+if (tmi && tmi.items && tmi.items.length) {
+cards.push(`<article class="rd-ins-card"><div class="rd-ins-head"><h3>② 상표 출원 활발 출원인</h3><span>${esc(tmi.window_label || "")}</span></div><p class="rd-ins-lead">수집 표본 <b>${fmt(tmi.total || 0)}건</b> · 최근 30일 출원 <b>${fmt(tmi.recent_30d || 0)}건</b></p><div class="rd-bars">${rdBarList(radarList(tmi.items), x => x.count, x => fmt(x.count || 0) + "건")}</div><p class="rd-ins-note">${esc(tmi.note || "")}</p></article>`);
+}
+if (ipm && ipm.items && ipm.items.length) {
+const it3 = radarList(ipm.items), co3 = radarList(ipm.countries || []), ty3 = radarList((itp && itp.items) || []);
+cards.push(`<article class="rd-ins-card"><div class="rd-ins-head"><h3>③ 수입식품 허가·유형 트렌드</h3><span>수입신고 ${fmt(ipm.total || 0)}건 · 최근 7일 검사 ${fmt((itp && itp.total) || 0)}건</span></div><div class="rd-ins-cols"><div class="rd-ins-col"><h4>수입신고 주요 품목</h4><div class="rd-bars">${rdBarList(it3, x => x.count, x => fmt(x.count || 0) + (x.share_pct != null ? " · " + x.share_pct + "%" : ""))}</div></div><div class="rd-ins-col"><h4>주요 수입국 비중</h4><div class="rd-bars">${rdBarList(co3, x => x.share_pct != null ? x.share_pct : x.count, x => (x.share_pct != null ? x.share_pct + "%" : fmt(x.count || 0)))}</div><h4>최근 7일 수입검사 품목유형</h4><div class="rd-bars">${rdBarList(ty3, x => x.count, x => fmt(x.count || 0) + (x.share_pct != null ? " · " + x.share_pct + "%" : ""))}</div></div></div><p class="rd-ins-pill"><span class="age19">19+</span> 수입신고 주류 ${fmt(ipm.alcohol_count || 0)}건 · ${esc(String(ipm.alcohol_pct != null ? ipm.alcohol_pct : "—"))}%</p><p class="rd-ins-note">${esc(ipm.note || "")}${itp && itp.note ? " / " + esc(itp.note) : ""}</p></article>`);
+}
+if (km.items && km.items.length) {
+const k4 = radarList(km.items);
+cards.push(`<article class="rd-ins-card"><div class="rd-ins-head"><h3>④ 농수산물 원재료 가격</h3><span>조사일 ${esc(km.survey_label || rdDot(km.survey_date))} · 서울 소매</span></div><div class="rd-kamis rd-kamis-ins">${k4.map(x => `<div class="rd-krow rd-krow4"><span class="rd-kname">${esc(x.item)}</span><span class="rd-kprice">${x.price_krw != null ? fmt(x.price_krw) + "원" : "—"}</span><span class="rd-kunit">/ ${esc(x.unit_label || "")}</span><span class="rd-kchg ${rdChgCls(x.change_pct)}">전일 ${esc(rdPct(x.change_pct))}</span><span class="rd-kchg ${rdChgCls(x.change_30d_pct)}">30일 ${esc(rdPct(x.change_30d_pct))}</span></div>`).join("")}</div><p class="rd-ins-note">aT KAMIS · 조사일 기준 · 전일(${esc(km.prev_label || "—")}) / 30일 전(${esc(km.base30_label || "—")}) 대비 · 원재료 참고용</p></article>`);
+}
+if (nat) {
+const ni = radarList(nat.top_import || []), ne = radarList(nat.top_export || []), ti = radarList(nat.top_items_import || []);
+cards.push(`<article class="rd-ins-card rd-ins-wide"><div class="rd-ins-head"><h3>⑤ 수출입 흐름 요약</h3><span>관세청 · ${esc(nat.period || "")} · 전 세계 ${fmt(nat.countries || 0)}개국</span></div><p class="rd-ins-lead">수출 <b>${rdUsd(nat.exp_usd)}</b> · 수입 <b>${rdUsd(nat.imp_usd)}</b> · 무역수지 <b>${rdUsd(nat.bal_usd)}</b></p><div class="rd-ins-cols"><div class="rd-ins-col"><h4>최신월 수입 상위 품목</h4><div class="rd-bars">${rdBarList(ti, x => x.usd, x => rdUsd(x.usd))}</div></div><div class="rd-ins-col"><h4>수입 상위 국가 (비중)</h4><div class="rd-bars">${rdBarList(ni, x => x.share_pct != null ? x.share_pct : x.usd, x => (x.share_pct != null ? x.share_pct + "%" : rdUsd(x.usd)))}</div><h4>수출 상위 국가 (비중)</h4><div class="rd-bars">${rdBarList(ne, x => x.share_pct != null ? x.share_pct : x.usd, x => (x.share_pct != null ? x.share_pct + "%" : rdUsd(x.usd)))}</div></div></div><p class="rd-ins-note">관세청 품목별·국가별 수출입실적(GW) · 기준월 ${esc(nat.period || "")} · 금액 US$ · 월 실적은 다음 달 중순경 공표됩니다.</p></article>`);
+}
+insEl.innerHTML = cards.length ? cards.join("") : rdEmpty();
+}
+function renderRadar() {
+const upd = $("#rdUpdated"), stats = $("#rdStats"), stateEl = $("#rdState");
+const S = RADAR.summary, L = RADAR.latest;
+if (upd) {
+if (S) upd.innerHTML = `<span class="rd-live" aria-hidden="true"></span>최종 자동 수집 <b>${esc(S.generated_label)}</b><span class="sep">·</span>${esc(S.cadence_label || "")}<span class="sep">·</span>${fmt(S.dataset_count || 0)}종 ${fmt(S.total_rows || 0)}건 누적 · 제품 DB 별도`;
+else upd.textContent = RADAR.sumErr ? RADAR.sumErr : "공공데이터 불러오는 중…";
+}
+if (stats) {
+if (S) {
+const keys = ["manufacture", "materials", "hff", "import", "trademark", "imports"];
+stats.innerHTML = keys.map(k => rdTotal(S, k)).filter(Boolean).map(t => {
+const rc = (t.recent != null && (t.key === "manufacture" || t.key === "trademark" || t.key === "imports")) ? ` · 최근 ${t.recent_days || 7}일 +${fmt(t.recent)}` : "";
+return `<div class="rd-stat"><span class="rd-stat-k">${esc(t.label)}</span><span class="rd-stat-v">${fmt(t.count)}<small>건</small></span><span class="rd-stat-s">${t.date_label ? esc(t.date_label) + " " : ""}${esc(t.latest_label || "누적")}${rc}</span></div>`;
+}).join("");
+} else stats.innerHTML = "";
+}
+if (!L) {
+const ig0 = $("#rdInsightGrid"); if (ig0) ig0.innerHTML = `<div class="rd-loading">${RADAR.latErr ? "불러오지 못했어요." : "불러오는 중…"}</div>`;
+if (stateEl) { stateEl.hidden = false; stateEl.innerHTML = RADAR.latErr ? `${esc(RADAR.latErr)} <button type="button" class="btn" data-radarretry="latest">다시 불러오기</button>` : `<span class="rd-loading">공공데이터 목록 불러오는 중…</span>`; }
+return;
+}
+if (stateEl) { stateEl.hidden = true; stateEl.innerHTML = ""; }
+renderRadarInsights(L);
+
+/* 수출입 실적 (관세청) */
+const trade = $("#rdTrade"), tradeNote = $("#rdTradeNote");
+if (trade && L.customs) {
+const fnb = radarList(L.customs.fnb);
+trade.innerHTML = fnb.length ? fnb.map(f => `<div class="rd-tcard"><span class="rd-tcard-l">${esc(f.label)}</span><span class="rd-tcard-n"><span><i>수입</i>${rdUsd(f.imp_usd)}</span><span><i>수출</i>${rdUsd(f.exp_usd)}</span></span><span class="rd-tcard-s">최대 수입국 ${esc(f.top_country || "—")}${f.top_share != null ? " " + esc(f.top_share) + "%" : ""} · ${esc((f.months || "").replace(/-/g, "."))}</span></div>`).join("") : rdEmpty();
+}
+if (tradeNote) tradeNote.textContent = L.customs && L.customs.nation ? `전체 국가 수출입(${L.customs.nation.period}) ${fmt(L.customs.nation.countries || 0)}개국 · 수출 ${rdUsd(L.customs.nation.exp_usd)} · 수입 ${rdUsd(L.customs.nation.imp_usd)} · 무역수지 ${rdUsd(L.customs.nation.bal_usd)}. 금액 US$ · 중량 kg. 월별 실적은 다음 달 중순경 공표됩니다.` : "";
+
+/* 상표 출원 속보 (KIPRIS) */
+const tmEl = $("#rdTrademarks");
+if (tmEl && L.trademarks) {
+const items = radarList(L.trademarks.items);
+tmEl.innerHTML = items.length ? items.map(x => {
+const cls = String(x.classes || "").split("|").filter(Boolean).map(c => c + "류").join("·");
+const nm = x.name ? x.name : "명칭 미공개(도형 상표)";
+return rdRow("상표출원", "b-tm", "출원일", x.date, nm, [x.applicant || "출원인 미상", cls, x.status].filter(Boolean).join(" · "), x.age19);
+}).join("") : rdEmpty();
+}
+
+/* 품목제조보고 (I1250) */
+const mfgEl = $("#rdManufactures");
+if (mfgEl && L.manufactures) {
+const items = radarList(L.manufactures.items);
+mfgEl.innerHTML = items.length ? items.map(x => rdRow("품목제조보고", "b-mfg", "보고일", x.date, x.name || "제품명 없음", [x.maker || "제조사 미상", x.type].filter(Boolean).join(" · "), x.age19)).join("") : rdEmpty();
+}
+
+/* 수입신고 (식약처 수입식품 허가) */
+const impEl = $("#rdImportPermits");
+if (impEl && L.import_permits) {
+const items = radarList(L.import_permits.items);
+impEl.innerHTML = items.length ? items.map(x => rdRow("수입신고", "b-imp", "수입신고일", x.date, x.name || "제품명 없음", [x.importer, x.item, x.country].filter(Boolean).join(" · "), x.age19)).join("") : rdEmpty();
+}
+
+/* 원재료 C002 · 건강기능식품 C003 */
+const rawEl = $("#rdRawMaterials");
+if (rawEl) {
+const raw = radarList((L.raw_materials && L.raw_materials.items) || []).slice(0, 8);
+const hff = radarList((L.hff && L.hff.items) || []).slice(0, 4);
+const rows = [];
+raw.forEach(x => rows.push(rdRow("원재료", "b-raw", "보고일", x.date, x.name || "제품명 없음", [x.maker, x.type].filter(Boolean).join(" · "), false, x.materials ? "원재료: " + x.materials : "")));
+hff.forEach(x => rows.push(rdRow("건기식", "b-hff", "보고일", x.date, x.name || "제품명 없음", [x.maker, x.shape].filter(Boolean).join(" · "), false, x.materials ? "원재료: " + x.materials : "")));
+rawEl.innerHTML = rows.length ? rows.join("") : rdEmpty();
+}
+
+/* 농수산물 시세 (KAMIS) */
+const kmEl = $("#rdKamis");
+if (kmEl) {
+const k = L.kamis || {}; const kitems = radarList(k.items || []);
+if (!kitems.length) kmEl.innerHTML = rdEmpty();
+else kmEl.innerHTML = `<p class="rd-khead">조사일 <b>${esc(k.survey_label || rdDot(k.survey_date))}</b>${k.prev_label ? " · 전일(" + esc(k.prev_label) + ") 대비" : ""} · 서울 소매 · 단위당 평균가</p>` + kitems.map(x => {
+const ch = x.change_pct;
+const cls = ch == null ? "" : (ch > 0 ? "up" : (ch < 0 ? "down" : "flat"));
+const chTxt = ch == null ? "" : ((ch > 0 ? "+" : "") + Number(ch).toFixed(1) + "%");
+return `<div class="rd-krow"><span class="rd-kname">${esc(x.item)}</span><span class="rd-kprice">${x.price_krw != null ? fmt(x.price_krw) + "원" : "—"}</span><span class="rd-kunit">/ ${esc(x.unit_label || "")}</span><span class="rd-kchg ${cls}">${esc(chTxt)}</span></div>`;
+}).join("");
+}
+
+/* 수입식품 검사(처리일) · 규격 참고표 */
+const imsEl = $("#rdImports");
+if (imsEl && L.imports) {
+const items = radarList(L.imports.items).slice(0, 8);
+imsEl.innerHTML = items.length ? items.map(x => rdRow("수입검사", "b-imp", "처리일", x.date, x.name || "제품명 없음", [x.importer, x.type, x.country].filter(Boolean).join(" · "), false)).join("") : rdEmpty();
+}
+const stdEl = $("#rdStandards");
+if (stdEl && L.standards) {
+const items = radarList(L.standards.items || []).slice(0, 6);
+stdEl.innerHTML = items.length ? `<p class="rd-std-head">수입식품 품목별 규격 참고표 <span>${esc(L.standards.note || "")}</span></p>` + items.map(x => `<div class="rd-std-row"><span class="rd-std-g">${esc(x.group || "")}</span><b>${esc(x.item || "")}</b><span>${esc([x.kind, x.test].filter(Boolean).join(" · "))}</span><em>${esc(x.value || "")}</em></div>`).join("") : "";
+}
+const foot = $("#rdFoot");
+if (foot) foot.textContent = `출처: 식약처(식품안전나라·수입식품) · 관세청 · aT KAMIS · KIPRIS Plus — 공공데이터 별도 테이블에서 매일 06:15 KST 자동 증분 수집합니다. 이 화면의 날짜는 보고일·수입신고일·출원일·조사일 등 원천 날짜이며 출시일이 아닙니다.`;
+}
+
+function kpiSkeletonHTML() {
+const rows = [["수록 제품", "0<small>건</small>", "2026년 중심 · 출시 예정 포함"], ["수록 브랜드", "0<small>개</small>", "편의점 4사 · 카페 · QSR · 식품"], ["트렌드 키워드", "0<small>개</small>", "핵심 12 + 확장 4 (다중 태그)"], ["성과 배지", "0<small>건</small>", "19세 이상 주류 0건 별도 표기"]];
+return rows.map(r => `<div class="kpi kpi-skel"><div class="kpi-label">${r[0]}</div><div class="kpi-value">${r[1]}</div><div class="kpi-sub">${r[2]}</div></div>`).join("");
+}
+function new3SkeletonHTML() {
+let h = "";
+for (let i = 0; i < 6; i++) h += `<div class="new3-row new3-skel" aria-hidden="true"><span class="new3-date sk"></span><span class="new3-main"><span class="sk sk1"></span><span class="sk sk2"></span></span><span class="new3-go"></span></div>`;
+return h;
+}
+/* v9.1: 캘린더 리스트 — PREVIEW(최신 20건)만으로는 지난달 제품명이 비어 날짜별 미리보기를 지연 조회한다(비회원 preview RPC) */
+function loadCalNames(prefix, isos) {
+const seq = CAL_FETCH_SEQ;
+isos.forEach(iso => { CAL_NAMES["!" + iso] = 1; });
+let idx = 0, active = 0, done = 0; const total = isos.length;
+const finishOne = (iso, ok, data) => {
+active--; done++;
+if (ok) { CAL_NAMES[iso] = { total: Number(data.total != null ? data.total : data.total_count) || 0, items: data.items.map(mapPreviewRow) }; }
+else { CAL_NAMES[iso] = { total: 0, items: [], err: true }; }
+delete CAL_NAMES["!" + iso];
+if (seq !== CAL_FETCH_SEQ) return;
+if (done >= total) { if (state.tab === "calendar" && state.calView === "list") renderCalendar(); }
+else next();
+};
+const next = () => {
+if (seq !== CAL_FETCH_SEQ) return;
+while (active < 4 && idx < total) {
+const iso = isos[idx++]; active++;
+sbRpc("search_products_preview", { p_date_from: iso, p_date_to: iso, p_sort: "recent", p_limit: 8 }, false)
+.then(r => finishOne(iso, !!(r && r.ok && r.data && Array.isArray(r.data.items)), r && r.data ? r.data : {}))
+.catch(() => finishOne(iso, false, {}));
+}
+};
+next();
+}
+
 function renderLaunchRadar() {
 const box = $("#launchRadar"); if (!box) return;
 const total = (STATS && STATS.total_products) || 0, dec = (STATS && STATS.by_month && STATS.by_month["12"]) || 0;
+const S = RADAR.summary;
+const tm = rdTotal(S, "trademark"), mf = rdTotal(S, "manufacture"), im = rdTotal(S, "import");
+const whenOf = t => (t && t.latest_label) ? ("최근 " + (t.date_label || "") + " " + t.latest_label) : "집계 대기";
 const stages = [
-{ key: "tm", tag: "상표", name: "상표 출원", when: "일정 미정", api: "연결 준비 중", desc: "상표 출원만으로 제품 출시 여부나 시점을 알 수 없습니다.", ready: false },
-{ key: "mf", tag: "품목", name: "제조보고", when: "일정 미정", api: "연결 준비 중", desc: "품목제조보고와 실제 시장 출시일은 별도 자료로 확인해야 합니다.", ready: false },
-{ key: "of", tag: "제품", name: "제품 DB", when: "출시 예정 포함", api: `${fmt(total)}건 수록 · 12월 ${fmt(dec)}건`, desc: "출시 정보가 수록된 제품 — 누르면 제품 DB로 이동", ready: true }
+{ key: "tm", tag: "상표", name: "상표 출원", when: whenOf(tm), api: tm ? `상표출원 ${fmt(tm.count)}건` : "연결 준비 중", desc: "출원은 출시 확정이 아니며 출원일은 출시일이 아닙니다.", ready: !!(tm && tm.count), go: "radar" },
+{ key: "mf", tag: "품목", name: "제조보고", when: whenOf(mf), api: mf ? `품목제조보고 ${fmt(mf.count)}건` : "연결 준비 중", desc: "품목제조보고일은 실제 시장 출시일과 다릅니다.", ready: !!(mf && mf.count), go: "radar" },
+{ key: "im", tag: "수입", name: "수입신고", when: whenOf(im), api: im ? `수입신고 ${fmt(im.count)}건` : "연결 준비 중", desc: "통관·수입신고일은 출시일이 아닙니다.", ready: !!(im && im.count), go: "radar" },
+{ key: "of", tag: "제품", name: "제품 DB", when: "출시 예정 포함", api: `${fmt(total)}건 수록 · 12월 ${fmt(dec)}건`, desc: "출시 정보가 수록된 제품 — 누르면 제품 DB로 이동", ready: true, go: "db" }
 ];
-box.innerHTML = stages.map((s, i) => `<button type="button" class="radar-stage ${s.ready ? "ready" : "waiting"}" ${s.ready ? 'data-radardb="1"' : 'data-radarsoon="1"'} aria-label="${s.name} ${esc(s.api)}">
+box.innerHTML = stages.map((s, i) => `<button type="button" class="radar-stage ${s.ready ? "ready" : "waiting"}" ${s.ready ? (s.go === "db" ? 'data-radardb="1"' : `data-gotab="${s.go}"`) : 'data-radarsoon="1"'} aria-label="${esc(s.name)} ${esc(s.api)}">
       <span class="rs-tag">${s.tag}</span>
       <span class="rs-name">${s.name}</span>
-      <span class="rs-when">${s.when}</span>
+      <span class="rs-when">${esc(s.when)}</span>
       <span class="rs-api">${esc(s.api)}</span>
       <span class="rs-desc">${esc(s.desc)}</span>
     </button>${i < stages.length - 1 ? '<span class="radar-arrow" aria-hidden="true">·</span>' : ""}`).join("");
 const note = $("#radarNote");
-if (note) note.textContent = "상표 출원과 제조보고는 준비 중입니다. 제품 DB에는 출시 예정 제품도 포함됩니다.";
+if (note) note.textContent = S ? `공공데이터는 매일 06:15 KST 자동 수집 · 최종 반영 ${S.generated_label} — 상표 출원·품목제조보고·수입신고는 출시 전 선행 신호이며 출시일이 아닙니다.` : "상표 출원·품목제조보고 데이터를 불러오는 중입니다. 제품 DB에는 출시 예정 제품도 포함됩니다.";
 }
 function monthlyTotals() { const m = new Array(12).fill(0); const bm = (STATS && STATS.by_month) || {}; for (let i = 1; i <= 12; i++) m[i - 1] = bm[String(i)] || 0; return m; }
 function renderPulse() {
@@ -4857,12 +5155,17 @@ const b = calendarBadge(ev.date), dd = ddayLabel(ev.date);
 return `<div class="cal-list-ev"><span class="cal-list-date">${ev.date.replace(/-/g, ".")}</span><b>${esc(ev.name)}</b><span class="cal-badge-b ${b.cls}">${b.text}</span><span class="cal-list-dday">${dd.text}</span></div>`;
 }).join("") + `</div>`;
 }
+if (dateKeys.length && CAL_MONTH !== prefix) { CAL_MONTH = prefix; CAL_FETCH_SEQ++; }
 if (dateKeys.length) {
+const needNames = dateKeys.filter(iso => !CAL_NAMES[iso] && !CAL_NAMES["!" + iso]);
+if (needNames.length) loadCalNames(prefix, needNames);
 lh += `<div class="cal-list-sec"><h4>출시 일정</h4>` + dateKeys.map(iso => {
 const relN = RELEASE_BY_DATE[iso] || 0;
-const relItems = PREVIEW.filter(p => p.date === iso);
+const cn = CAL_NAMES[iso];
+const relItems = cn ? cn.items : PREVIEW.filter(p => p.date === iso);
 const shownN = Math.min(relItems.length, 4);
 const names = (relItems.slice(0, 4).map(p => `<button type="button" class="cal-prod" data-homeq="${esc(p.name)}">${esc(p.brand)} · ${esc(p.name)}</button>`).join("") +
+(!cn ? `<span class="cal-list-wait">불러오는 중…</span>` : "") +
 (relN > shownN ? `<button type="button" class="cal-more" data-calday="${iso}" aria-controls="calDayDetail" aria-expanded="false" aria-label="${iso} 출시 제품 ${fmt(relN)}건">${shownN ? "외 " : ""}${fmt(relN - shownN)}건 보기</button>` : ""));
 return `<div class="cal-list-row"><button type="button" class="cal-list-date" data-calday="${iso}">${Number(iso.slice(5, 7))}.${iso.slice(8, 10)}</button><span class="cal-list-count">${fmt(relN)}건</span><span class="cal-list-names">${names}</span></div>`;
 }).join("") + `</div>`;
@@ -5142,7 +5445,7 @@ if (hs) { setState({ season: hs.dataset.hseason, month: null, keywords: [], cate
 const rd = t.closest("[data-radardb]");
 if (rd) { setState({ month: null, keywords: [], category: null, brand: "", price: null, q: "", preset: null, season: null, itemType: null, subcat: null }, { tab: "db" }); return; }
 const rs = t.closest("[data-radarsoon]");
-if (rs) { toast("상표 출원과 제조보고는 준비 중입니다"); return; }
+if (rs) { toast("공공데이터 집계를 불러오는 중입니다"); return; }
 const rb = t.closest("[data-report]");
 if (rb) { openReportProduct(rb.dataset.report); return; }
 if (t.closest("#reportOpenBtn") || t.closest("#headReportBtn") || t.closest("#dbReportBtn")) { openReportModal(null); return; }
@@ -5166,6 +5469,8 @@ setTab("calendar"); return;
 }
 const gt = t.closest("[data-gotab]");
 if (gt && gt.dataset.gotab) { setTab(gt.dataset.gotab); return; }
+const rr = t.closest("[data-radarretry]");
+if (rr) { if (rr.dataset.radarretry === "latest") loadRadarLatest(true); else loadRadarSummary(); return; }
 if (t.closest("#privacyOpenBtn")) { openPrivacyModal(); return; }
 const pb = t.closest("[data-pinbrand]");
 if (pb) { const v = pb.dataset.pinbrand; setState({ brand: state.brand === v ? "" : v }); return; }
@@ -5717,7 +6022,7 @@ if (inp.blur) inp.blur();
 async function retryStats() {
 STATS_ERR = "";
 const kpi = $("#kpi");
-if (kpi) kpi.innerHTML = `<div class="kpi"><div class="kpi-label">서버 통계를 불러오는 중…</div></div>`;
+if (kpi) { kpi.classList.add("kpi-loading"); kpi.setAttribute("aria-busy", "true"); kpi.innerHTML = kpiSkeletonHTML(); }
 const ok = await loadStats();
 if (ok) { initStatsDerived(); renderStatsUI(); renderAll(); loadBentoNew(true); }
 else renderStatsError();
@@ -5782,7 +6087,7 @@ renderChartThemeSwitch();
 renderHeroSearchChips();
 renderDupeChips();
 const kpi0 = $("#kpi");
-if (kpi0 && !STATS) kpi0.innerHTML = `<div class="kpi"><div class="kpi-label">서버 통계를 불러오는 중…</div></div>`;
+if (kpi0 && !STATS && !kpi0.children.length) { kpi0.classList.add("kpi-loading"); kpi0.setAttribute("aria-busy", "true"); kpi0.innerHTML = kpiSkeletonHTML(); }
 
 handleAuthCallback();
 startDeviceChecks();
@@ -5793,6 +6098,7 @@ const res = await Promise.all([loadStats(), loadPreview(), fetchRealtimeTrends()
 REALTIME = res[2] || { top_news_keywords: [], news_articles_count: 0 };
 if (res[0] && STATS) { initStatsDerived(); renderStatsUI(); }
 else renderStatsError();
+renderPublicData();
 
 if (typeof location !== "undefined" && location.hash) applyHash(location.hash);
 renderPinBar();
@@ -5817,6 +6123,7 @@ if (authCallbackMsg) { toast(authCallbackMsg); authCallbackMsg = ""; }
 if (state.tab === "scraps") renderScraps();
 if (state.tab === "calendar") renderCalendar();
 if (state.tab === "report") renderMonthlyReport();
+if (state.tab === "radar") { renderRadar(); if (!RADAR.latest && !RADAR.latLoading) loadRadarLatest(false); }
 if (state.tab === "lab") { renderLab(); if (isLabAdmin() && !LAB.loaded && !LAB.loading) loadLabRadar(false); if (isLabAdmin()) loadLabOps(false); }
 syncHash();
 bindShortcuts();
