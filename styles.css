@@ -210,3 +210,37 @@ html[data-theme="dark"] .rd-stat,html[data-theme="dark"] .rd-row,html[data-theme
 html[data-theme="dark"] .rd-ins-card{background:#151a20;border-color:#2a3039}
 html[data-theme="dark"] .rd-kamis-ins{background:transparent;border:0}
 html[data-theme="dark"] .rd-bar-track{background:#2a3039}
+
+/* ============ v9.2: WCAG AA(4.5:1) 대비 보정 · 미공개 가격 칩 · 제품 상세 링크 복사 ============ */
+:root{--muted:#6a6c71} /* 라이트 보조 회색: #f4f4f4 위 4.78:1 · 흰 카드 위 5.25:1 (기존 #8e8e8e는 2.98~3.28:1) */
+/* 라이트 표면 위에 #8e8e8e를 직접 쓰던 보조 텍스트 → --muted (다크에서는 #7f8792로 자동 전환) */
+.hero .byline,.hero-slim .kpi-sub,.auth-close,.auth-label span,.auth-hint,.auth-check em,.auth-oauth-note,.auth-email-sum::after,.tc-num,.rep-kicker,.rt-card .rt-h em,.rq-card .rq-h em,.rt-card .rt-lbl,.rep-fine,.rk-badge.flat,.hs-input::placeholder,.hs-chips .lbl,.sz-month,.sz-chip b,.ip-m span,.sd-date,.dupe-hint,.foot-meta{color:var(--muted)}
+/* 주황 강조 텍스트: #fe5200(흰 바탕 3.27:1) → accent-ink #c2410c(흰 바탕 5.17:1 · #f4f4f4 위 4.70:1). 다크는 #ff8a55 */
+.kw-hot-row:first-child .kw-hot-rank,.gate-kicker,.ra-num,.cmp-vs{color:var(--accent-ink)}
+/* 주황 채움 위 흰 글씨: #fe5200(3.27:1) → #c2410c(5.17:1) */
+.btn-accent,html[data-theme="dark"] .btn-accent{background:#c2410c;border-color:#c2410c;color:#fff}
+.new3-tab.active,html[data-theme="dark"] .new3-tab.active{background:#c2410c;color:#fff}
+.new3-badge,.cal-badge-b.free{background:#c2410c;color:#fff}
+/* 별표(스크랩) 아이콘: #b0b3b8(2.1:1) → --muted */
+.scrap-btn{color:var(--muted)}
+/* 헤더 스크랩 카운트 배지(어두운 헤더 위): #8e8e8e 3.98:1 → #c7c7ce */
+.tab-count{color:#c7c7ce}
+/* 다크: 홈 KPI 라벨·단위 (2.69:1 → 5.7:1) */
+html[data-theme="dark"] .kpi-label,html[data-theme="dark"] .hero-slim .kpi-value small{color:#a3a9b4}
+/* 다크: 라이트용 리터럴 #5c5e62를 그대로 쓰던 차트·캘린더·리포트 보조 텍스트 (2.52~2.91:1 → 5.5:1 이상) */
+html[data-theme="dark"] .ct-label,html[data-theme="dark"] .ct-btn,html[data-theme="dark"] .sub-head .sub-note,html[data-theme="dark"] .sz-total,html[data-theme="dark"] .gap-colhead,html[data-theme="dark"] .gap-legend,html[data-theme="dark"] .ip-kpi .k,html[data-theme="dark"] .ip-kpi .v small,html[data-theme="dark"] .ip-bar-n,html[data-theme="dark"] .ip-note,html[data-theme="dark"] .sd-hits,html[data-theme="dark"] .dupe-head span,html[data-theme="dark"] .dupe-stat .k,html[data-theme="dark"] .dupe-stat .v small,html[data-theme="dark"] .ra-ev,html[data-theme="dark"] .rg-s,html[data-theme="dark"] .rm-item .rm-date,html[data-theme="dark"] .cmp-kpi .v small{color:#a3a9b4}
+/* 다크: 본문 #374151이 그대로 남던 리포트 항목 */
+html[data-theme="dark"] .ra-item p,html[data-theme="dark"] .tc-line{color:#b4bac4}
+/* 다크: 흰 배경으로 남아 흰 글씨가 보이지 않던 카드·버튼 */
+html[data-theme="dark"] .gate-card,html[data-theme="dark"] .sz-card,html[data-theme="dark"] .gap-scroll,html[data-theme="dark"] .cmp-kpi{background:#151a20;border-color:#2a3039}
+html[data-theme="dark"] #moreBtn{background:#151a20;border-color:#3a424e;color:#f4f4f4}
+html[data-theme="dark"] #moreBtn:hover{background:#f4f4f4;border-color:#f4f4f4;color:#171a20}
+/* 제품 상세: 링크 복사 + 스크랩 나란히 */
+.pd-actions{display:flex;gap:8px}
+.pd-actions .btn{flex:1 1 0;min-width:0;min-height:46px}
+.pd-actions #productSave{width:auto}
+/* 미공개 가격: 14px/600 본문 대신 작고 차분한 회색 칩 */
+.card-price .price-unpub{display:inline-block;padding:1px 7px;border:1px solid var(--line);border-radius:4px;background:var(--surface-2);color:var(--sub);font-size:11.5px;font-weight:500;line-height:1.45;letter-spacing:0}
+/* 장식 구분점·빈 히트맵 칸(0건 표시)도 같은 보조 회색으로 — 1.39~2.74:1 → 4.55:1 이상 */
+.result-conds .sep,.home-meta .sep,.rd-upd .sep,.radar-arrow{color:var(--muted)}
+.hm-cell.zero,html[data-theme="dark"] .hm-cell.zero{color:var(--muted)}

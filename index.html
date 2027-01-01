@@ -113,7 +113,7 @@
     <!-- ② 3단 벤토 카드 -->
     <section class="bento-3 is-loading" id="homeBento" aria-label="오늘의 모닝 브리핑 벤토">
       <article class="bento-card" id="bentoKeywords" aria-label="최근 뉴스 언급 키워드 TOP 5"></article>
-      <article class="bento-card" id="bentoNew" aria-label="이번 주 신상 TOP 5"></article>
+      <article class="bento-card" id="bentoNew" aria-label="최근 7일 신상 TOP 5"></article>
       <article class="bento-card" id="bentoDday" aria-label="다음 시즌 D-Day"></article>
     </section>
 
@@ -735,7 +735,7 @@
     <section class="rd-sec" aria-labelledby="rdTmT">
       <div class="sec-head"><h2 id="rdTmT">상표 출원 속보</h2><span class="idx">KIPRIS Plus · <b>출원일</b> 기준</span></div>
       <div class="rd-list" id="rdTrademarks"><div class="rd-loading">불러오는 중…</div></div>
-      <p class="rd-note">출원은 출시 확정이 아닙니다. KIPRIS 원본 데이터의 재판매·상업적 재배포는 금지되어, 최신 출원 정보만 요약해 표시합니다.</p>
+      <p class="rd-note">출원은 출시 확정이 아닙니다. 개별 상표 원본(명칭·출원일·분류·상태)은 정책상 표시하지 않고, 출원인별·월별 건수 집계만 제공합니다.</p>
     </section>
 
     <section class="rd-sec" aria-labelledby="rdMfgT">
@@ -799,7 +799,10 @@
 <dialog id="productDetail" aria-labelledby="productTitle">
   <form method="dialog"><button autofocus aria-label="제품 상세 닫기">×</button></form>
   <div id="productContent"></div>
-  <button type="button" class="btn btn-dark" id="productSave" aria-pressed="false">스크랩</button>
+  <div class="pd-actions">
+    <button type="button" class="btn" id="productCopyLink">링크 복사</button>
+    <button type="button" class="btn btn-dark" id="productSave" aria-pressed="false">스크랩</button>
+  </div>
 </dialog>
 
 <footer class="foot">
@@ -1295,7 +1298,16 @@ return "#" + c.map(v => (v < 16 ? "0" : "") + v.toString(16).toUpperCase()).join
 function heatBg(t) {
 const st = chartTheme().heat, x = Math.max(0, Math.min(1, t)) * (st.length - 1);
 const i = Math.min(st.length - 2, Math.floor(x));
-return hexMix(st[i], st[i + 1], x - i);
+let bg = hexMix(st[i], st[i + 1], x - i);
+/* v9.2: AA 대비 — 흰 글씨(≤0.183)로도 검은 글씨(≥0.22)로도 4.5:1을 못 내는 중간 밝기대(0.184~0.225)는 어두운 쪽으로 살짝 밀어 흰 글씨로 표시 */
+const L = relLum(bg);
+if (L >= 0.184 && L < 0.225) {
+for (let k = 0.08; k <= 0.8; k += 0.08) {
+const mix = hexMix(bg, "#171A20", k);
+if (relLum(mix) <= 0.18) { bg = mix; break; }
+}
+}
+return bg;
 }
 function relLum(hex) {
 const c = hexToRgb(hex).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
@@ -2243,12 +2255,12 @@ function renderChips() {
 if (!STATS) return;
 const counts = STATS.by_keyword || {};
 $("#kwChips").innerHTML = KW.map(k =>
-`<button type="button" class="chip${state.keywords.includes(k)?" active":""}" data-chipkw="${esc(k)}" aria-pressed="${state.keywords.includes(k)}" title="${esc(k)}"><span>${esc(k)}</span><span class="n">${counts[k] || 0}</span></button>`
+`<button type="button" class="chip${state.keywords.includes(k)?" active":""}" data-chipkw="${esc(k)}" aria-pressed="${state.keywords.includes(k)}" title="${esc(k)}"><span>${esc(k)}</span><span class="n">${fmt(counts[k] || 0)}</span></button>`
 ).join("");
 $("#catTabs").innerHTML = [`<button type="button" class="cat-tab${state.category===null?" active":""}" data-cattab="">전체<span class="n">${fmt(STATS.total_products)}</span></button>`]
-.concat(CATS.map(c => `<button type="button" class="cat-tab${state.category===c?" active":""}" data-cattab="${esc(c)}">${esc(c)}<span class="n">${CAT_COUNTS[c] || 0}</span></button>`)).join("");
+.concat(CATS.map(c => `<button type="button" class="cat-tab${state.category===c?" active":""}" data-cattab="${esc(c)}">${esc(c)}<span class="n">${fmt(CAT_COUNTS[c] || 0)}</span></button>`)).join("");
 const brands = Array.from(BRAND_COUNTS.entries()).sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0], "ko"));
-$("#brandSelect").innerHTML = `<option value="">전체 브랜드 (${brands.length})</option>` + brands.map(([b,n]) => `<option value="${esc(b)}">${esc(b)} (${n})</option>`).join("");
+$("#brandSelect").innerHTML = `<option value="">전체 브랜드 (${brands.length})</option>` + brands.map(([b,n]) => `<option value="${esc(b)}">${esc(b)} (${fmt(n)})</option>`).join("");
 $("#brandSelect").value = state.brand;
 $("#releaseYear").value = state.releaseYear || "";
 $("#releaseScope").textContent = state.dateFrom || state.dateTo ? "연도 선택 시 일자 조건 해제" : "출시 일정 기준 · 예정 포함";
@@ -2370,8 +2382,9 @@ function isFiltered() {
 return !!(state.releaseYear || state.month || state.dateFrom || state.dateTo || state.season || state.keywords.length || state.category || state.brand || state.price || state.q.trim() || state.preset || state.noAlcohol || state.subcat || state.itemType);
 }
 /* ---------- v8.6: 검색 관련도(정확도) 점수 · 정렬 ----------
-· 제목(name): 원문구 완전 일치/포함 +100 · 전체 토큰 일치(별칭 포함) +30 (일부는 비례)
-· 브랜드(brand) 일치 +50
+· v9.2: 브랜드·제품명 정확 일치 > 접두 일치 > 부분 포함 순으로 우선
+· 제목(name): 완전 일치 +140 · 접두 일치 +120 · 부분 포함 +100 · 전체 토큰 일치(별칭 포함) +30 비례
+· 브랜드(brand): 완전 일치 +90 · 접두 일치 +70 · 부분 포함 +55 · 별칭·토큰 일치 +50 — 예: '코카콜라' → 코카-콜라 제품이 최상단, 세트 구성으로만 언급된 제품은 뒤로
 · 원본 검색어 직접 포함(별칭 확장보다 우선) +40 — 예: '컵라면' 직접 포함 > '용기면'(별칭) > '매운'+'라면' 설명 매칭
 · 태그/카테고리 일치 +15 · 설명(desc/요약)에만 매칭 +5
 · 동점은 최신순(date desc → id desc) */
@@ -2388,11 +2401,16 @@ const hasAny = (hay, t) => hay.indexOf(t) >= 0 || aliasExpand(t).some(a => { con
 const hitCount = hay => toks.filter(t => hasAny(hay, t)).length;
 const litCount = hay => toks.filter(t => hay.indexOf(t) >= 0).length;
 let s = 0;
-/* 1) 제목(name) — 원문구 완전 일치·포함 +100, 전체/일부 토큰 일치 +30 비례 */
-if (name === raw || name.indexOf(raw) >= 0) s += 100;
+/* 1) 제목(name) — 완전 일치 > 접두 일치 > 부분 포함, 그 밖엔 전체/일부 토큰 일치 +30 비례 */
+if (name === raw) s += 140;
+else if (name.indexOf(raw) === 0) s += 120;
+else if (name.indexOf(raw) >= 0) s += 100;
 else { const nh = hitCount(name); if (nh > 0) s += Math.round(30 * nh / toks.length); }
-/* 2) 브랜드 일치 +50 */
-if (brand && (brand.indexOf(raw) >= 0 || hitCount(brand) > 0)) s += 50;
+/* 2) 브랜드 일치 — 완전 일치 > 접두 일치 > 부분 포함 + 별칭·토큰 일치 */
+if (brand && brand === raw) s += 90;
+else if (brand && brand.indexOf(raw) === 0) s += 70;
+else if (brand && brand.indexOf(raw) >= 0) s += 55;
+else if (brand && hitCount(brand) > 0) s += 50;
 /* 3) 원본 검색어 직접 포함(별칭 확장보다 우선) +40 — 제목·태그·설명 전체에서 원문 토큰 문자 그대로 포함 */
 const lit = litCount(name + " " + tags + " " + dsc);
 if (lit > 0) s += Math.round(40 * lit / toks.length);
@@ -2609,14 +2627,22 @@ return `<a class="src-link" href="${esc(url.href)}" target="_blank" rel="noopene
 } catch {}
 return missing;
 }
+let DETAIL_ID = "", DETAIL_SEQ = 0, DETAIL_SHOWN = "";
 function closeProductDetail() {
 const dialog = $("#productDetail");
 if (dialog && dialog.open) dialog.close();
 }
-function openProductDetail(trigger) {
-const id = trigger.dataset.detail;
-const p = trigger.closest("#scrapGrid") ? scrapList().find(x => x.id === id) : DATA.find(x => x.id === id);
-if (!p) { toast("목록이 바뀌었습니다. 다시 선택해 주세요."); return; }
+function productDetailLink(id) {
+const base = (typeof location !== "undefined" && location.href) ? location.href.split("#")[0] : "";
+return base + "#p=" + encodeURIComponent(id);
+}
+/* v9.2: 제품 상세 모달 — URL 해시에 #p=<id> 반영 · 링크로 직접 진입하면 해당 모달 자동 오픈 */
+function showProductDetail(p) {
+if (!p) return false;
+DETAIL_SEQ++;
+const id = p.id;
+DETAIL_ID = String(id || "");
+DETAIL_SHOWN = DETAIL_ID;
 const dialog = $("#productDetail"), save = $("#productSave");
 const monthOnly = p.date_precision === "month" || /^\d{4}-\d{2}$/.test(p.date);
 const date = releaseLabel(p) + (monthOnly && p.date && !p.month_basis_unknown && !isCollectionMonth(p) ? " · 일자 미확인" : "");
@@ -2648,8 +2674,47 @@ const on = toggleScrap(id);
 showSaved(on);
 if (!on && state.tab === "scraps") { dialog.close(); $("#scrapTabLabel").closest("button").focus(); }
 };
-dialog.showModal();
+if (!dialog.open) dialog.showModal();
 dialog.scrollTop = 0;
+syncHash();
+return true;
+}
+function openProductDetail(trigger) {
+const id = trigger.dataset.detail;
+const p = trigger.closest("#scrapGrid") ? scrapList().find(x => x.id === id) : (DATA.find(x => x.id === id) || findProduct(id));
+if (!p) { toast("목록이 바뀌었습니다. 다시 선택해 주세요."); return; }
+showProductDetail(p);
+}
+async function openProductDetailById(id) {
+const key = String(id || "").trim();
+if (!key) return false;
+const dlg = $("#productDetail");
+if (dlg && dlg.open && DETAIL_SHOWN === key) return true; /* 이미 그 제품이 열려 있음 */
+const seq = ++DETAIL_SEQ;
+DETAIL_ID = key; /* 조회 중에도 URL 해시의 p=<id> 를 유지한다 */
+let p = findProduct(key) || SCRAP_SNAP[key] || null;
+if (!p) {
+if (isAuthed()) {
+const r = await searchV2({ p_ids: [key], p_limit: 1, p_sort: "recent" });
+if (seq !== DETAIL_SEQ) return false;
+if (r && Array.isArray(r.items) && r.items.length) p = r.items.find(x => x.id === key) || r.items[0];
+}
+if (!p) {
+const r = await sbRpc("search_products_preview", { p_ids: [key], p_limit: 1, p_sort: "recent" }, false).catch(() => null);
+if (seq !== DETAIL_SEQ) return false;
+const row = r && r.ok && r.data && Array.isArray(r.data.items) ? (r.data.items.find(x => x.id === key) || r.data.items[0]) : null;
+if (row) p = mapPreviewRow(row);
+}
+}
+if (seq !== DETAIL_SEQ) return false;
+if (!p) { if (DETAIL_ID === key) { DETAIL_ID = ""; syncHash(); } closeProductDetail(); toast("제품을 찾을 수 없어요. 목록에서 다시 선택해 주세요."); return false; }
+return showProductDetail(p);
+}
+/* v9.2: 미공개 가격은 14px 굵은 글씨 대신 작고 차분한 회색 칩으로 표기 */
+function priceHTML(price) {
+const v = String(price == null ? "" : price).trim();
+if (!v || v === "미공개") return `<div class="card-price"><span class="price-unpub">미공개</span></div>`;
+return `<div class="card-price">${esc(v)}</div>`;
 }
 function cardHTML(p) {
 const tags = (p.keywords || []).map(k => `<span class="tag-kw">${esc(k)}</span>`).join("");
@@ -2660,7 +2725,7 @@ const kws = tags ? `<div class="card-kws">${tags}</div>` : "";
 return `<article class="card" id="${esc(p.id)}" data-id="${esc(p.id)}" data-month="${p.month}" data-cat="${esc(p.category)}" data-brand="${esc(p.brand)}" data-kw="${esc((p.keywords || []).join("|"))}">` +
 `<div class="card-meta"><span class="date">${esc(releaseLabel(p))}</span><span class="cat">${esc(p.category)}</span></div>` +
 `<div class="card-brand"><span class="brand">${esc(p.brand)}</span>${a19}<button type="button" class="scrap-btn" data-scrap="${esc(p.id)}" aria-pressed="${SCRAPS.has(p.id) ? "true" : "false"}" aria-label="${esc(p.name)} 스크랩" title="스크랩 ★">★</button></div>` +
-`<h3 class="card-name">${productLink(p)}</h3><div class="card-price">${esc(p.price)}</div>${kws}${hl}<p class="card-desc">${esc(p.desc)}</p>${ip}` +
+`<h3 class="card-name">${productLink(p)}</h3>${priceHTML(p.price)}${kws}${hl}<p class="card-desc">${esc(p.desc)}</p>${ip}` +
 `<div class="card-foot"><button type="button" class="report-btn" data-report="${esc(p.id)}" title="오류 신고">오류 신고</button>` +
 `${productSource(p)}</div></article>`;
 }
@@ -3105,7 +3170,7 @@ function monthlySummaryText() {
 const month = state.reportMonth;
 const d = decStats(month);
 const topB = d.topBrands.slice(0, 5).map(([b,n]) => `${b} ${fmt(n)}`).join(" / ");
-const topK = KW.slice().sort((a,b) => (d.kc[b]||0)-(d.kc[a]||0)).slice(0, 5).map(k => `${KW_META[KW_INDEX[k]].short} ${fmt(d.kc[k]||0)}`).join(" / ");
+const topK = KW.slice().filter(k => (d.kc[k] || 0) > 0).sort((a,b) => (d.kc[b]||0)-(d.kc[a]||0)).slice(0, 5).map(k => `${KW_META[KW_INDEX[k]].short} ${fmt(d.kc[k]||0)}`).join(" / ");
 return [
 `[TASTE ON] ${month}월 수록 현황 (전체 연도)`,
 `· 수록 ${fmt(d.count)}건 · 브랜드 ${d.brandCount}개 · 중앙값(${d.priceBasis==="plain" ? "신상품 단일 금액" : "행사·범위 등 혼합"} ${fmt(d.sample)}건) ${d.median === null ? "-" : fmt(d.median) + "원"} · 성과 문구 수록 ${d.highlight == null ? "집계 미확인" : fmt(d.highlight) + "건"} (실적 발생월과 다를 수 있음) · 19+ ${fmt(d.age19)}건`,
@@ -3146,10 +3211,10 @@ const maxB = topB.length ? topB[0][1] : 1;
 const mBrands = $("#monthlyBrands");
 if (mBrands) mBrands.innerHTML = topB.map(([b, n]) => { const dl = month === 12 ? rankDelta(b) : null; return `<div class="mini-bar-row"><span class="mini-bar-name">${esc(b)}</span><span class="mini-bar-track"><span class="mini-bar-fill" style="width:${(n/maxB*100).toFixed(1)}%"></span></span><span class="mini-bar-n">${fmt(n)} <em>· ${(n/(d.count||1)*100).toFixed(1)}%</em>${dl ? `<span class="rk-badge ${dl.dir}">${esc(dl.text)}</span>` : ""}</span></div>`; }).join("") || `<div class="mini-row">${month}월 브랜드 데이터가 없습니다.</div>`;
 
-const topK = KW.slice().sort((a,b) => (d.kc[b]||0)-(d.kc[a]||0) || a.localeCompare(b, "ko"));
+const topK = KW.slice().filter(k => (d.kc[k] || 0) > 0).sort((a,b) => (d.kc[b]||0)-(d.kc[a]||0) || a.localeCompare(b, "ko"));
 const maxK = d.kc[topK[0]] || 1;
 const mKw = $("#monthlyKeywords");
-if (mKw) mKw.innerHTML = topK.map(k => `<div class="mini-bar-row"><span class="mini-bar-name">${esc(KW_META[KW_INDEX[k]].short)}</span><span class="mini-bar-track"><span class="mini-bar-fill" style="width:${((d.kc[k]||0)/maxK*100).toFixed(1)}%"></span></span><span class="mini-bar-n">${fmt(d.kc[k]||0)}</span></div>`).join("");
+if (mKw) mKw.innerHTML = topK.length ? topK.map(k => `<div class="mini-bar-row"><span class="mini-bar-name">${esc(KW_META[KW_INDEX[k]].short)}</span><span class="mini-bar-track"><span class="mini-bar-fill" style="width:${((d.kc[k]||0)/maxK*100).toFixed(1)}%"></span></span><span class="mini-bar-n">${fmt(d.kc[k]||0)}</span></div>`).join("") : `<div class="mini-row">${month}월 키워드 데이터가 없습니다.</div>`;
 
 const mCats = $("#monthlyCats");
 if (mCats) mCats.innerHTML = CATS.map(c => { const n = d.cc[c] || 0; return `<div class="mini-bar-row"><span class="mini-bar-name">${esc(c)}</span><span class="mini-bar-track"><span class="mini-bar-fill" style="width:${(n/(d.count||1)*100).toFixed(1)}%"></span></span><span class="mini-bar-n">${(n/(d.count||1)*100).toFixed(1)}% <em>· ${fmt(n)}건</em></span></div>`; }).join("");
@@ -3466,8 +3531,9 @@ return true;
 }
 
 /* ---------------- 탭 & URL 해시 ---------------- */
-function applyTabVisibility() {
-closeProductDetail();
+function applyTabVisibility(keepDetail) {
+/* v9.2: 해시 #p=<id> 딜링크로 상세를 여는 중에는 닫지 않는다 */
+if (!keepDetail) closeProductDetail();
 const tip = $("#tip");
 if (tip) tip.hidden = true;
 TABS.forEach(t => {
@@ -3553,6 +3619,8 @@ if (CMP.a !== CMP_DEFAULT.a || CMP.b !== CMP_DEFAULT.b) {
 parts.push("c1=" + encodeURIComponent(CMP.a));
 parts.push("c2=" + encodeURIComponent(CMP.b));
 }
+/* v9.2: 열려 있는 제품 상세는 #p=<id> 로 공유·복원한다 (가격대 필터 p=1~2천 같은 값과는 값 모양으로 구분) */
+if (DETAIL_ID) parts.push("p=" + encodeURIComponent(DETAIL_ID));
 return "#" + parts.join("&");
 }
 function parseHash(hash) {
@@ -3563,7 +3631,7 @@ if (h.indexOf("=") < 0) {
 const legacy = { explore:"db", charts:"charts", timeline:"home", lifespan:"charts", compare:"charts", report:"report", scraps:"scraps", overview:"home", home:"home", calendar:"calendar" };
 return legacy[h] ? { tab: legacy[h] } : null;
 }
-const out = { tab:"home", repTab:"annual", reportMonth:12, month:null, releaseYear:null, dateFrom:null, dateTo:null, keywords:[], category:null, brand:"", price:null, q:"", season:null, preset:null, noAlcohol:false, view:null, sort:"date_asc", sortExplicit:false, cmpA:null, cmpB:null, subcat:null, itemType:null, exact:false };
+const out = { tab:"home", repTab:"annual", reportMonth:12, month:null, releaseYear:null, dateFrom:null, dateTo:null, keywords:[], category:null, brand:"", price:null, q:"", season:null, preset:null, noAlcohol:false, view:null, sort:"date_asc", sortExplicit:false, cmpA:null, cmpB:null, subcat:null, itemType:null, exact:false, product:"" };
 h.split("&").forEach(pair => {
 const eq = pair.indexOf("=");
 if (eq < 0) return;
@@ -3580,7 +3648,7 @@ else if (k === "to") { if (/^\d{4}-\d{2}-\d{2}$/.test(v)) out.dateTo = v; }
 else if (k === "k") { out.keywords = v ? v.split("|").filter(s => KW.indexOf(s) >= 0) : []; }
 else if (k === "c") { if (CATS.indexOf(v) >= 0) out.category = v; }
 else if (k === "b") { if (BRAND_COUNTS.has(v)) out.brand = v; }
-else if (k === "p") { if (PRICE_BUCKETS.indexOf(v) >= 0) out.price = v; }
+else if (k === "p") { if (PRICE_BUCKETS.indexOf(v) >= 0) out.price = v; else if (/^[A-Za-z0-9][A-Za-z0-9_-]{1,39}$/.test(v)) out.product = v; }
 else if (k === "q") out.q = v;
 else if (k === "x") out.exact = v === "1";
 else if (k === "se") { if (SEASON_MONTHS[v]) out.season = v; }
@@ -3629,15 +3697,20 @@ CMP.a = h.cmpA || CMP_DEFAULT.a;
 CMP.b = h.cmpB || CMP_DEFAULT.b;
 state.limit = PAGE;
 const inp = $("#searchInput"); if (inp) inp.value = state.q;
+/* v9.2: 해시에 제품 상세 p=<id> 가 있으면 렌더 전에 잡아 두어 조회 중에도 URL 해시가 유지되게 한다 */
+if (h.product) DETAIL_ID = h.product;
 renderAll();
 renderCompare();
-applyTabVisibility();
+applyTabVisibility(!!h.product);
 applyRepTab();
 if (state.tab === "scraps") renderScraps();
 else if (state.tab === "report") renderMonthlyReport();
 else if (state.tab === "calendar") renderCalendar();
 else if (state.tab === "radar") { renderRadar(); if (!RADAR.latest && !RADAR.latLoading) loadRadarLatest(false); }
 else if (state.tab === "lab") { renderLab(); if (isLabAdmin() && !LAB.loaded && !LAB.loading) loadLabRadar(false); if (isLabAdmin()) loadLabOps(false); }
+/* v9.2: #p=<id> 직접 진입 — 해당 제품 상세 모달 자동 오픈, 해시에 제품이 없으면 닫기 */
+if (h.product) openProductDetailById(h.product);
+else { const hadDetail = !!DETAIL_ID; DETAIL_ID = ""; DETAIL_SEQ++; closeProductDetail(); if (hadDetail) syncHash(); }
 return true;
 }
 function syncHash(push = false) {
@@ -3783,7 +3856,7 @@ let authSending = false;
 let authCallbackMsg = "";
 
 /* Enable only for the approved release. A browser profile shares one device across tabs. */
-const DEVICE_LIMIT_ENABLED = false; /* 2027-01-01 승현 님 결정: 1/8 무료 베타 전까지 OFF — 기기 제한 로직·RPC·테이블은 그대로 보존, 재개 시 true 한 줄만 */
+const DEVICE_LIMIT_ENABLED = false; /* 2027-01-01 결정: 1/8 무료 베타 전까지 OFF — 기기 제한 로직·RPC·테이블은 그대로 보존, 재개 시 true 한 줄만 */
 const DEVICE_LIMIT_FALLBACK = 3;
 let checkedSession = null;
 let deviceFlight = null;
@@ -4127,8 +4200,8 @@ if (chip) { onboardSetRole(chip.dataset.orole); const err = $("#onboardError"); 
 }
 
 /* 헤더 로그인 상태 · 잠금 해제 */
-function refreshAuthUI() {
-closeProductDetail();
+function refreshAuthUI(keepDetail) {
+if (!keepDetail) closeProductDetail();
 const on = isAuthed();
 const slot = $("#authSlot");
 if (slot) {
@@ -4688,16 +4761,16 @@ const box = $("#bentoNew"); if (!box) return;
 const r = bentoWeekRange();
 const start = r.from, end = r.to;
 const short = iso => iso.slice(5).replace("-", ".");
-const head = `<div class="bento-head"><h3 class="bento-title">이번 주 신상 <span class="bento-top5">TOP 5</span></h3><span class="bento-sub">${short(start)} — ${short(end)}</span></div>`;
+const head = `<div class="bento-head"><h3 class="bento-title">최근 7일 신상 <span class="bento-top5">TOP 5</span></h3><span class="bento-sub">${short(start)} — ${short(end)}</span></div>`;
 if (NEW_WEEK.from !== start || NEW_WEEK.to !== end) { NEW_WEEK.from = start; NEW_WEEK.to = end; }
 if (NEW_WEEK.items === null || NEW_WEEK.loading) {
 box.innerHTML = `${head}
-    <div class="new-list"><p class="bento-empty">이번 주 신상을 불러오는 중…</p></div>`;
+    <div class="new-list"><p class="bento-empty">최근 7일 신상을 불러오는 중…</p></div>`;
 return;
 }
 if (NEW_WEEK.error) {
 box.innerHTML = `${head}
-    <div class="new-list"><p class="bento-empty">이번 주 신상을 불러오지 못했어요. <button type="button" class="btn" data-newmoretry="1">다시 불러오기</button></p></div>`;
+    <div class="new-list"><p class="bento-empty">최근 7일 신상을 불러오지 못했어요. <button type="button" class="btn" data-newmoretry="1">다시 불러오기</button></p></div>`;
 return;
 }
 const list = NEW_WEEK.items.filter(p => /^\d{4}-\d{2}-\d{2}$/.test(p.date || "") && p.date >= start && p.date <= end).slice().sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : (a.id < b.id ? 1 : -1)));
@@ -4709,8 +4782,8 @@ const rows = top.map(p => `<button type="button" class="new-row" data-homeq="${e
       <span class="new-body"><b class="new-name">${esc(p.name)}</b><span class="new-meta">${esc(p.brand)} · ${esc(p.category)}${p.price && p.price !== "미공개" ? " · " + esc(p.price) : ""}</span></span>
     </button>`).join("");
 box.innerHTML = `${head}
-    <div class="new-list">${rows || `<p class="bento-empty">이번 주 출시 데이터가 없습니다.</p>`}</div>
-    <button type="button" class="new-more" data-newmore="1" data-from="${start}" data-to="${end}">이번 주 ${fmt(totalWeek)}건 전체 보기 →</button>`;
+    <div class="new-list">${rows || `<p class="bento-empty">최근 7일 출시 데이터가 없습니다.</p>`}</div>
+    <button type="button" class="new-more" data-newmore="1" data-from="${start}" data-to="${end}">최근 7일 ${fmt(totalWeek)}건 전체 보기 →</button>`;
 }
 function nextSeasonEvent() {
 let best = null;
@@ -4927,15 +5000,24 @@ trade.innerHTML = fnb.length ? fnb.map(f => `<div class="rd-tcard"><span class="
 }
 if (tradeNote) tradeNote.textContent = L.customs && L.customs.nation ? `전체 국가 수출입(${L.customs.nation.period}) ${fmt(L.customs.nation.countries || 0)}개국 · 수출 ${rdUsd(L.customs.nation.exp_usd)} · 수입 ${rdUsd(L.customs.nation.imp_usd)} · 무역수지 ${rdUsd(L.customs.nation.bal_usd)}. 금액 US$ · 중량 kg. 월별 실적은 다음 달 중순경 공표됩니다.` : "";
 
-/* 상표 출원 속보 (KIPRIS) */
+/* 상표 출원 속보 (KIPRIS) — 원본 목록은 정책상 미노출, 파생 집계만 표시 */
 const tmEl = $("#rdTrademarks");
 if (tmEl && L.trademarks) {
-const items = radarList(L.trademarks.items);
-tmEl.innerHTML = items.length ? items.map(x => {
+const tm = L.trademarks, items = radarList(tm.items);
+if (items.length) {
+tmEl.innerHTML = items.map(x => {
 const cls = String(x.classes || "").split("|").filter(Boolean).map(c => c + "류").join("·");
 const nm = x.name ? x.name : "명칭 미공개(도형 상표)";
 return rdRow("상표출원", "b-tm", "출원일", x.date, nm, [x.applicant || "출원인 미상", cls, x.status].filter(Boolean).join(" · "), x.age19);
-}).join("") : rdEmpty();
+}).join("");
+} else {
+const tma = radarList(tm.applicants || []), tmm = radarList(tm.monthly || []).map(m => ({ name: m.label || m.month || "", count: Number(m.count) || 0 }));
+const r7 = Number(tm.recent) || 0, r30 = Number(tm.recent_30d) || 0, rd7 = Number(tm.recent_days) || 7;
+const cols = [];
+if (tma.length) cols.push(`<div class="rd-ins-col"><h4>출원인별 건수 TOP ${tma.length}</h4><div class="rd-bars">${rdBarList(tma, x => x.count, x => fmt(x.count || 0) + "건")}</div></div>`);
+if (tmm.length) cols.push(`<div class="rd-ins-col"><h4>월별 출원 건수 추이</h4><div class="rd-bars">${rdBarList(tmm, x => x.count, x => fmt(x.count || 0) + "건")}</div></div>`);
+tmEl.innerHTML = `<article class="rd-ins-card" style="grid-column:1/-1"><p class="rd-ins-lead">원본 목록은 정책상 미노출 · 출원인별/월별 선행 신호 집계만 제공</p><p class="rd-ins-lead">누적 출원 <b>${fmt(tm.total || 0)}건</b> · 최근 ${esc(String(rd7))}일 <b>${fmt(r7)}건</b> · 최근 30일 <b>${fmt(r30)}건</b></p>${cols.length ? `<div class="rd-ins-cols">${cols.join("")}</div>` : ""}<p class="rd-ins-note">${esc(tm.notice || "출원은 출시 확정이 아닙니다.")}</p></article>`;
+}
 }
 
 /* 품목제조보고 (I1250) */
@@ -5453,7 +5535,7 @@ if (t.closest("#reportCloseBtn") || t.closest("#reportDoneClose") || t.closest("
 if (t.id === "reportOverlay") { closeReportModal(); return; }
 const nm = t.closest("[data-newmore]");
 if (nm) {
-/* v7.2: 홈의 “이번 주 신상 N건 전체 보기” — 그 주간 기간 필터를 그대로 제품 DB로 넘긴다 (N == DB 결과 건수) */
+/* v7.2: 홈의 “최근 7일 신상 N건 전체 보기” — 그 7일 기간 필터를 그대로 제품 DB로 넘긴다 (N == DB 결과 건수) */
 const f = nm.dataset.from || (NEW_WEEK && NEW_WEEK.from) || null;
 const to = nm.dataset.to || (NEW_WEEK && NEW_WEEK.to) || null;
 setState({ month: null, keywords: [], category: null, brand: "", price: null, q: "", preset: null, season: null, itemType: null, subcat: null, noAlcohol: false, dateFrom: f, dateTo: to }, { tab: "db" });
@@ -5564,6 +5646,15 @@ pd.addEventListener("close", () => {
 if (pd.open) return;
 $("#productContent").textContent = "";
 $("#productSave").onclick = null;
+if (DETAIL_ID) { DETAIL_ID = ""; syncHash(); }
+DETAIL_SHOWN = "";
+DETAIL_SEQ++;
+});
+/* v9.2: 제품 상세 링크 복사 — https://tasteon-kr.github.io/#p=<id> */
+const pcl = $("#productCopyLink");
+if (pcl && pcl.addEventListener) pcl.addEventListener("click", () => {
+if (!DETAIL_ID) return;
+copyText(productDetailLink(DETAIL_ID), "제품 링크를 복사했습니다 — 붙여넣으면 바로 열립니다");
 });
 const reportMonth = $("#reportMonth");
 for (let m = 1; m <= 12; m++) reportMonth.add(new Option(m + "월", m));
@@ -5732,7 +5823,7 @@ for (const year of RELEASE_YEARS) releaseSelect.add(new Option(year + "년", yea
 releaseSelect.value = state.releaseYear || "";
 releaseSelect.addEventListener("change", e => setState({releaseYear:e.target.value}));
 $("#brandSelect").addEventListener("change", e => setState({brand: e.target.value}));
-$("#sortSelect").addEventListener("change", e => { SORT_MANUAL = true; setState({sort: e.target.value}, {keepLimit:true}); });
+$("#sortSelect").addEventListener("change", e => { /* v9.2: 검색어가 없을 때 고른 정렬은 다음 검색의 관련도순을 막지 않는다 */ SORT_MANUAL = !!state.q.trim(); setState({sort: e.target.value}, {keepLimit:true}); });
 $("#searchInput").addEventListener("input", e => {
 clearTimeout(searchTimer);
 const v = e.target.value;
@@ -6110,7 +6201,7 @@ renderMonthlyReport();
 renderNew3(3);
 loadNew3(3);
 loadBentoNew();
-applyTabVisibility();
+applyTabVisibility(!!DETAIL_ID);
 applyRepTab();
 updateSwipeFades();
 bind();
@@ -6118,7 +6209,7 @@ bindV80();
 CHART_COMPACT_LAST = isCompactChart();
 bindV83();
 syncScrapUI();
-refreshAuthUI();
+refreshAuthUI(true);
 if (authCallbackMsg) { toast(authCallbackMsg); authCallbackMsg = ""; }
 if (state.tab === "scraps") renderScraps();
 if (state.tab === "calendar") renderCalendar();
